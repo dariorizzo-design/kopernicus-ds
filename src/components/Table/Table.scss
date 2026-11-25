@@ -1,0 +1,115 @@
+// Table del DS Kopernicus (Figma: Table, Table Column, Table Cell).
+// - celle: padding spacer/2 (8), righe alte 49 px, niente linee tra le righe;
+// - intestazione: h6 (16 px medium, interlinea 1.2) body-color su body-bg; icona di ordinamento 16 px a 8 px dal testo;
+// - dati: body (16 px, interlinea 1.5) body-color-secondary;
+// - righe alternate dalla prima (Style = striped): body-tertiary-bg; hover: body-tertiary-bg sulle righe bianche,
+//   body-secondary-bg su quelle alternate (Figma: State = hover);
+// - importi a destra (anche l'intestazione), azioni al centro (Icon Button a 4 px) con il titolo solo per gli screen
+//   reader, colonna checkbox larga 32 px;
+// - Pagination Compact sotto, a destra, a 16 px (spacer/3).
+
+.kp-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-3);
+  min-width: 0;
+}
+
+.kp-table .kp-table__scroll {
+  overflow-x: auto;
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+
+.kp-table .kp-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--bs-body-font-family);
+  font-size: var(--kp-font-size-base);
+
+  th,
+  td {
+    height: 49px; // come in Figma
+    padding: var(--kp-spacer-2);
+    vertical-align: middle;
+    border: 0;
+  }
+
+  th {
+    font-weight: var(--kp-font-weight-medium);
+    line-height: var(--kp-line-height-heading);
+    color: var(--bs-body-color);
+    text-align: left;
+    white-space: nowrap;
+    background-color: var(--bs-body-bg);
+  }
+
+  td {
+    font-weight: var(--kp-font-weight-normal);
+    line-height: var(--kp-line-height-base);
+    color: var(--bs-secondary-color);
+    background-color: var(--bs-body-bg);
+  }
+
+  // Righe alternate e hover
+  tbody tr:nth-child(odd) td { background-color: var(--bs-tertiary-bg); }
+  tbody tr:hover td { background-color: var(--bs-tertiary-bg); }
+  tbody tr:nth-child(odd):hover td { background-color: var(--bs-secondary-bg); }
+  tbody tr.kp-table__empty td,
+  tbody tr.kp-table__empty:hover td {
+    text-align: center;
+    background-color: var(--bs-body-bg);
+  }
+
+  // Allineamenti
+  .kp-table__th-right,
+  .kp-table__td-right {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .kp-table__td-actions { text-align: center; }
+
+  // Colonna checkbox: 16 px di casella + 8 px per lato
+  .kp-table__check {
+    width: 2rem;
+    // la label è solo per gli screen reader: niente spazio tra casella e label
+    .kp-check.form-check { display: inline-flex; gap: 0; vertical-align: middle; }
+    .kp-check__input { margin-top: 0; }
+  }
+}
+
+// Titolo ordinabile: un bottone con il testo e l'icona (Show Sort)
+.kp-table .kp-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-spacer-2);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: var(--kp-border-radius-sm);
+  cursor: pointer;
+
+  svg { flex-shrink: 0; }
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+
+.kp-table .kp-table__actions {
+  display: inline-flex;
+  gap: var(--kp-spacer-1);
+  vertical-align: middle;
+}
+
+.kp-table .kp-table__footer {
+  display: flex;
+  justify-content: flex-end;
+}

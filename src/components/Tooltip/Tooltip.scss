@@ -1,0 +1,66 @@
+// Tooltip del DS Kopernicus (Figma: Tooltip). Non usa il JavaScript di Bootstrap (che richiede Popper):
+// posizione con Floating UI, colori e misure dai token, come in Figma.
+// - corpo emphasis-color (nero; Dark bianco) con testo body-bg, pieno (senza l'opacità .9 di Bootstrap);
+// - testo "small": font-size/sm, line-height base; padding spacer/1 spacer/2; raggio tooltip/border-radius;
+// - largo quanto il testo, fino a tooltip/max-width (200 px): oltre va a capo;
+// - freccia 8 × 4, la punta a 4 px dall'elemento.
+
+$arrow-w: 8px;
+$arrow-h: 4px;
+
+.kp-tooltip {
+  z-index: 1080; // come i tooltip di Bootstrap ($zindex-tooltip)
+  max-width: var(--kp-tooltip-max-width);
+  font-family: var(--bs-body-font-family);
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-normal);
+  line-height: var(--kp-line-height-base);
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kp-tooltip-in .15s linear;
+  }
+}
+
+.kp-tooltip .kp-tooltip__body {
+  padding: var(--kp-spacer-1) var(--kp-spacer-2);
+  color: var(--bs-body-bg);
+  background-color: var(--bs-emphasis-color);
+  border-radius: var(--kp-tooltip-border-radius);
+}
+
+.kp-tooltip .kp-tooltip__arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent;
+}
+
+// Freccia sul lato verso l'elemento; la posizione lungo il lato la calcola Floating UI (left / top)
+.kp-tooltip.kp-tooltip-top .kp-tooltip__arrow {
+  bottom: -$arrow-h;
+  border-width: $arrow-h ($arrow-w * .5) 0;
+  border-top-color: var(--bs-emphasis-color);
+}
+.kp-tooltip.kp-tooltip-bottom .kp-tooltip__arrow {
+  top: -$arrow-h;
+  border-width: 0 ($arrow-w * .5) $arrow-h;
+  border-bottom-color: var(--bs-emphasis-color);
+}
+.kp-tooltip.kp-tooltip-left .kp-tooltip__arrow {
+  right: -$arrow-h;
+  border-width: ($arrow-w * .5) 0 ($arrow-w * .5) $arrow-h;
+  border-left-color: var(--bs-emphasis-color);
+}
+.kp-tooltip.kp-tooltip-right .kp-tooltip__arrow {
+  left: -$arrow-h;
+  border-width: ($arrow-w * .5) $arrow-h ($arrow-w * .5) 0;
+  border-right-color: var(--bs-emphasis-color);
+}
+
+@keyframes kp-tooltip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,87 @@
+@use '../Checkbox/check-box';
+
+// Dropdown del DS Kopernicus (Figma: Dropdown Menu + Dropdown Item).
+// Selettori "classe base + modificatore", con il prefisso kp- (non usa .dropdown-menu di Bootstrap,
+// che è pensato per i menu di azioni e si mostra solo con .show).
+
+// Menu: padding 8, 4 tra le voci, raggio dropdown/border-radius, bordo border-color-translucent, ombra "shadow".
+// Altezza massima di 6 voci (6 × 36 + 5 × 4 + 2 × 8 + 2 di bordo = 254 px), poi scorre.
+// Larghezza: almeno dropdown/min-width (200 px); sopra si adatta alla voce più lunga (hug),
+// senza superare lo spazio disponibile. Nel Select il minimo diventa la larghezza del campo.
+.kp-dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: var(--kp-dropdown-min-width);
+  max-width: 100%;
+  gap: var(--kp-spacer-1);
+  max-height: calc(6 * (var(--kp-font-size-base) * var(--kp-line-height-base) + 2 * var(--kp-spacer-1-5)) + 5 * var(--kp-spacer-1) + 2 * var(--kp-spacer-2) + 2 * var(--kp-border-width-default));
+  padding: var(--kp-spacer-2);
+  overflow-y: auto;
+  background-color: var(--bs-body-bg);
+  border: var(--kp-border-width-default) solid var(--bs-border-color-translucent);
+  border-radius: var(--kp-dropdown-border-radius);
+  box-shadow: var(--bs-box-shadow);
+}
+
+// Voce: padding 6/12, 12 tra gli elementi, raggio border-radius/lg, testo 16 px interlinea 1.5
+.kp-dropdown-item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--kp-spacer-2-5);
+  padding: var(--kp-spacer-1-5) var(--kp-spacer-2-5);
+  font-size: var(--kp-font-size-base);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border-radius: var(--kp-border-radius-lg);
+  cursor: pointer;
+  user-select: none;
+
+  // hover del mouse e voce evidenziata: grigio chiaro body-secondary-bg (gray/200; Dark gray/800), come l'hover del Calendar
+  &:hover,
+  &.kp-dropdown-item-active { background-color: var(--bs-secondary-bg); }
+
+  .kp-dropdown-item__icon { flex-shrink: 0; }
+  // Il testo resta su una riga; se il menu è più stretto dello schermo va con i puntini
+  .kp-dropdown-item__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// Voce scelta senza checkbox (scelta singola): primary pieno con testo e icona bianchi (4,5:1), uguale anche in hover.
+// Con la checkbox (scelta multipla) la voce scelta si riconosce dalla spunta e lo sfondo resta quello normale,
+// così più voci scelte non formano un blocco blu.
+.kp-dropdown-item.kp-dropdown-item-selected:not(.kp-dropdown-item-with-check),
+.kp-dropdown-item.kp-dropdown-item-selected:not(.kp-dropdown-item-with-check):hover,
+.kp-dropdown-item.kp-dropdown-item-selected.kp-dropdown-item-active:not(.kp-dropdown-item-with-check) {
+  color: var(--kp-color-white);
+  background-color: var(--bs-primary);
+}
+
+// Voce raggiunta con la tastiera: anello di focus pieno da 2px, all'interno della voce
+// (tra le voci ci sono solo 4 px: un anello esterno toccherebbe la voce vicina)
+.kp-dropdown-item.kp-dropdown-item-focused {
+  outline: 2px solid var(--kp-focus-ring-color);
+  outline-offset: -2px;
+}
+
+// Sulla voce scelta piena l'anello blu non si vedrebbe: anello body-bg staccato di 4 px dal bordo
+.kp-dropdown-item.kp-dropdown-item-selected.kp-dropdown-item-focused:not(.kp-dropdown-item-with-check) {
+  outline-color: var(--bs-body-bg);
+  outline-offset: -4px;
+}
+
+// Checkbox solo visiva: la stessa casella del componente Checkbox (stili condivisi in Checkbox/_check-box.scss)
+.kp-dropdown-item .kp-dropdown-item__check {
+  @include check-box.box;
+
+  &.kp-dropdown-item__check-checked {
+    @include check-box.box-on;
+    background-image: check-box.$check-icon;
+  }
+}

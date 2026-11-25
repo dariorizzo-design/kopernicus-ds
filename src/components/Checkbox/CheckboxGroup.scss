@@ -1,0 +1,47 @@
+// Gruppo di checkbox e di radio (Figma: Checkbox Group, Radio Group), su <fieldset> / <legend>.
+// Al massimo 4 opzioni; in inline restano su una riga.
+// Misure Figma: etichetta form-label (16 px, interlinea 1.2) senza rientro, 8 px sopra le checkbox (4 + 4);
+// checkbox a 8 px in colonna (stack) o a 16 px in riga (inline); testo d'aiuto form-text 4 px sotto.
+// Selettori "classe base + modificatore": battono legend e .form-text di Bootstrap in qualunque ordine.
+
+.kp-check-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  // legend di Bootstrap ha float e font-size grande: qui torna allo stile form-label
+  .kp-check-group__label {
+    float: none;
+    width: 100%;
+    margin: 0 0 var(--kp-spacer-1);
+    padding: 0 0 var(--kp-spacer-1);
+    font-size: var(--kp-font-size-base);
+    font-weight: 400;
+    line-height: var(--kp-line-height-heading);
+    color: var(--bs-body-color);
+  }
+
+  .kp-check-group__options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kp-spacer-2); // 8 px
+  }
+
+  .kp-check-group__help {
+    margin: var(--kp-spacer-1) 0 0;
+    font-size: var(--kp-font-size-sm);
+    line-height: var(--kp-line-height-base);
+    color: var(--bs-secondary-color);
+  }
+}
+
+// Inline: le opzioni (al massimo 4) restano sempre su una riga, anche il testo di ognuna
+.kp-check-group.kp-check-group-inline .kp-check-group__options {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: var(--kp-spacer-3);
+
+  .kp-check { flex-shrink: 0; }
+  .kp-check__label { white-space: nowrap; }
+}

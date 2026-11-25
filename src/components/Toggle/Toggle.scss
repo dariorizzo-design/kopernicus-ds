@@ -1,0 +1,26 @@
+// Toggle del DS Kopernicus (Figma: Toggle), sopra .form-switch di Bootstrap 5.3.
+// Usa la struttura e gli stati del Checkbox (.kp-check, vedi Checkbox.scss) e cambia la casella in un binario:
+// 32 × 16 arrotondato, pallino da 12 px a 2 px dal bordo.
+// Il pallino è un radial-gradient (non un'immagine SVG) così può usare i token, che cambiano tra Light e Dark:
+// spento form/switch/knob-color, con il focus form/focus/border-color, acceso bianco.
+
+.kp-check.form-check.kp-check-switch .kp-check__input {
+  --kp-switch-knob: var(--kp-form-switch-knob-color);
+  width: 2rem;
+  border-radius: 50rem;
+  // area interna 30 × 14: il pallino da 12 px sta a 1 px dal bordo interno, a 2 px da quello esterno
+  background-image: radial-gradient(circle, var(--kp-switch-knob) 6px, transparent 6.5px);
+  background-position: left center;
+  background-size: calc(1rem - 2 * var(--kp-border-width-default)) calc(1rem - 2 * var(--kp-border-width-default));
+  transition: background-position .15s ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+
+  &:focus-visible:not(:checked) { --kp-switch-knob: var(--kp-form-focus-border-color); }
+
+  &:checked {
+    --kp-switch-knob: var(--kp-color-white);
+    background-image: radial-gradient(circle, var(--kp-switch-knob) 6px, transparent 6.5px);
+    background-position: right center;
+  }
+}

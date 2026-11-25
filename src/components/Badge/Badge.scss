@@ -1,0 +1,39 @@
+// Badge del DS Kopernicus (Figma: Badge), costruito sopra .badge di Bootstrap 5.3.
+// Differenze rispetto a Bootstrap (decise nel DS): stile tenue come gli alert (sfondo *-bg-subtle, bordo 1px
+// *-border-subtle, testo *-text-emphasis) invece del colore pieno; testo regular a 14 / 16 px invece del grassetto
+// a .75em; raggio border-radius/default invece della pillola; icona Lucide opzionale a sinistra (4 px dal testo).
+// I selettori partono da .kp-badge + modificatore: vincono sulle regole di .badge qualunque sia l'ordine dei CSS.
+
+.kp-badge.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-spacer-1);
+  font-weight: var(--kp-font-weight-normal);
+  line-height: var(--kp-line-height-base);
+  vertical-align: middle;
+  border: var(--kp-border-width-default) solid var(--kp-badge-border-color);
+  border-radius: var(--kp-border-radius-default);
+  color: var(--kp-badge-color);
+  background-color: var(--kp-badge-bg);
+
+  .kp-badge__icon { flex-shrink: 0; }
+}
+
+// Taglie Figma: sm 23 px (testo 14, padding 0 8), md 26 px (testo 16, padding 0 12)
+.kp-badge.kp-badge-sm {
+  padding: 0 var(--kp-spacer-2);
+  font-size: var(--kp-font-size-sm);
+}
+.kp-badge.kp-badge-md {
+  padding: 0 var(--kp-spacer-2-5);
+  font-size: var(--kp-font-size-base);
+}
+
+// Colori Figma: primary, secondary, success, danger, warning
+@each $c in primary, secondary, success, danger, warning {
+  .kp-badge.kp-badge-#{$c} {
+    --kp-badge-color: var(--bs-#{$c}-text-emphasis);
+    --kp-badge-bg: var(--bs-#{$c}-bg-subtle);
+    --kp-badge-border-color: var(--bs-#{$c}-border-subtle);
+  }
+}

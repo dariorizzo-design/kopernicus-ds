@@ -1,0 +1,43 @@
+// Breadcrumbs del DS Kopernicus (Figma: Breadcrumbs), costruite sopra .breadcrumb di Bootstrap 5.3.
+// - testo "small" (font-size/sm, interlinea base): voci body-color-secondary, pagina corrente body-color;
+// - hover: testo body-color sottolineato; focus da tastiera: anello pieno 2px staccato di 2px (focus-ring-color),
+//   raggio border-radius/sm;
+// - separatore "/" body-color-tertiary con 8 px per lato (spacer/2); niente margine sotto (in Figma non c'è).
+
+.kp-breadcrumbs .breadcrumb {
+  --bs-breadcrumb-margin-bottom: 0;
+  --bs-breadcrumb-font-size: var(--kp-font-size-sm);
+  --bs-breadcrumb-item-padding-x: var(--kp-spacer-2);
+  --bs-breadcrumb-divider-color: var(--bs-tertiary-color);
+  --bs-breadcrumb-item-active-color: var(--bs-body-color);
+  line-height: var(--kp-line-height-base);
+}
+
+// Separatore "/" (Breadcrumb Separator): sempre la barra, anche se la pagina cambia --bs-breadcrumb-divider
+.kp-breadcrumbs .breadcrumb-item + .breadcrumb-item::before {
+  content: '/';
+}
+
+.kp-breadcrumbs .kp-breadcrumbs__link {
+  padding: 0;
+  font: inherit;
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: var(--kp-border-radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--bs-body-color);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+
+// "…" del percorso compresso: stesso colore delle voci
+.kp-breadcrumbs .kp-breadcrumbs__ellipsis:hover { text-decoration: none; }

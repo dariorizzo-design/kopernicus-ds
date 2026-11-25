@@ -1,0 +1,23 @@
+// Date Picker del DS Kopernicus: Input Group + DateCalendar in una finestra sotto il campo (8 px, come il Select).
+
+// Largo quanto il contenuto (come in Figma): il campo è largo quanto la data, 10 caratteri "gg/mm/aaaa"
+// (23 per l'intervallo "gg/mm/aaaa – gg/mm/aaaa"), più i padding (e l'icona di validazione) del campo.
+.kp-date-picker {
+  display: inline-block;
+  max-width: 100%;
+
+  .kp-input-group.input-group > .kp-field {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .kp-field__control {
+    box-sizing: content-box;
+    width: 10ch;
+  }
+}
+.kp-date-picker.kp-date-picker-range .kp-field__control { width: 23ch; }
+
+.kp-date-picker .kp-date-picker__dialog {
+  z-index: 1000; // come i menu a tendina di Bootstrap ($zindex-dropdown)
+}

@@ -1,0 +1,27 @@
+// Casella della checkbox (Figma: Checkbox / Box), condivisa da Checkbox e dalla checkbox disegnata del Dropdown.
+// 16 px, raggio border-radius/sm, bordo form/border-color; spuntata: primary con la spunta bianca.
+// Spunta e trattino sono SVG bianchi (color/white è uguale in Light e Dark), come in Bootstrap.
+
+$check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+$dash-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+
+@mixin box {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  appearance: none;
+  background-color: var(--bs-body-bg);
+  background-image: none;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border: var(--kp-border-width-default) solid var(--kp-form-border-color);
+  border-radius: var(--kp-border-radius-sm);
+}
+
+/** Casella piena (spuntata o indeterminata) del colore indicato. */
+@mixin box-on($color: var(--bs-primary)) {
+  background-color: $color;
+  border-color: $color;
+}

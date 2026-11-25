@@ -1,0 +1,33 @@
+// Struttura comune di Input Text, Select e Textarea: label, campo, riga d'aiuto/feedback.
+// Misure dal componente Figma Input Text: 4 px tra le righe, label e aiuto rientrati di 4 px,
+// riga d'aiuto alta 21 px (14 px × 1.5), presente solo quando ha un testo.
+// Selettori "classe base + modificatore": battono .form-label / .form-text di Bootstrap in qualunque ordine.
+
+.kp-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-1);
+}
+
+// Label: stile di testo Figma form-label (16 px, interlinea 1.2), colore body-color anche da disabled
+.kp-form-field .kp-form-field__label {
+  margin: 0;
+  padding: 0 var(--kp-spacer-1) var(--kp-spacer-1);
+  font-size: var(--kp-font-size-base);
+  font-weight: 400;
+  line-height: var(--kp-line-height-heading); // 1.2, come form-label in Figma
+  color: var(--bs-body-color);
+}
+
+// Riga d'aiuto: stile di testo Figma form-text (14 px, interlinea 1.5)
+.kp-form-field .kp-form-field__help {
+  margin: 0;
+  padding: 0 var(--kp-spacer-1);
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-secondary-color);
+}
+
+// Feedback di validazione (al posto dell'aiuto)
+.kp-form-field .kp-form-field__help.kp-form-field__help-valid { color: var(--kp-form-valid-color); }
+.kp-form-field .kp-form-field__help.kp-form-field__help-invalid { color: var(--kp-form-invalid-color); }

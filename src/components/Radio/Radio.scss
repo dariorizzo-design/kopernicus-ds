@@ -1,0 +1,10 @@
+// Radio del DS Kopernicus: usa la struttura e gli stati del Checkbox (.kp-check, vedi Checkbox.scss)
+// e cambia solo la casella: cerchio da 16 px; scelto = primary con il pallino bianco da 8 px (Figma: Dot).
+
+$dot-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+
+.kp-check.form-check.kp-check-radio .kp-check__input {
+  border-radius: 50%;
+
+  &:checked { background-image: $dot-icon; }
+}

@@ -1,0 +1,9 @@
+// Lista aperta del Select: il Dropdown Menu, posizionato da Floating UI sotto (o sopra) il campo.
+.kp-dropdown-menu.kp-select__menu {
+  z-index: 1000; // come i menu a tendina di Bootstrap ($zindex-dropdown)
+  // Mai più alta dello spazio libero nello schermo (calcolato da Floating UI); il massimo resta 6 voci
+  max-height: min(
+    calc(6 * (var(--kp-font-size-base) * var(--kp-line-height-base) + 2 * var(--kp-spacer-1-5)) + 5 * var(--kp-spacer-1) + 2 * var(--kp-spacer-2) + 2 * var(--kp-border-width-default)),
+    var(--kp-select-available-height, 100vh)
+  );
+}

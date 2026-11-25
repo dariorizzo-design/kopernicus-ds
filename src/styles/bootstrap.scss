@@ -1,0 +1,39 @@
+// Bootstrap 5.3 compilato con le impostazioni del DS Kopernicus.
+// I colori NON si impostano qui: arrivano a runtime da tokens.css (variabili --bs-* e --kp-*),
+// così Light/Dark e i token restano allineati a Figma.
+// Qui si impostano solo i valori che Bootstrap usa in fase di compilazione.
+
+// Tipografia (stili di testo Figma: Roboto, Roboto Mono)
+$font-family-sans-serif: "Roboto", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "Roboto Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+$headings-font-weight: 500;   // h1–h6: Roboto Medium
+$display-font-weight: 300;    // display-1–6: Roboto Light
+$lead-font-weight: 300;       // lead: Roboto Light
+$headings-line-height: 1.2;   // line-height/heading
+
+// Spaziature (spacer/* in Figma): 0, 2, 4, 6, 8, 12, 16, 24, 48 px
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  "0-5": $spacer * .125,
+  1: $spacer * .25,
+  "1-5": $spacer * .375,
+  2: $spacer * .5,
+  "2-5": $spacer * .75,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+);
+
+// Raggi (border-radius/* in Figma)
+$border-radius-sm: .25rem;   // 4
+$border-radius: .375rem;     // 6
+$border-radius-lg: .5rem;    // 8
+$border-radius-xl: 1rem;     // 16
+$border-radius-xxl: 2rem;    // 32
+
+// Ombre (effect style shadow-sm, shadow)
+$box-shadow-sm: 0 2px 4px rgba(0, 0, 0, .075);
+$box-shadow: 0 8px 16px rgba(0, 0, 0, .15);
+
+@import "bootstrap/scss/bootstrap";

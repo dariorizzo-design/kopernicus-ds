@@ -1,0 +1,34 @@
+// Notification Badge del DS Kopernicus (Figma: Notification Badge).
+// - number: pillola alta 20 px e larga almeno 20 (border-radius/pill), padding 0 spacer/1-5, sfondo danger,
+//   bordo 1 px color/white, numero bianco font-size/xs in grassetto (stile "badge-count", interlinea 1);
+// - dot: pallino da 12 px danger con bordo 1 px color/white.
+// Il bordo è bianco anche in Dark, come in Figma (color/white è un primitivo).
+// Da solo sta in linea con il testo; la posizione sull'angolo la danno i componenti che lo usano (Button).
+
+.kp-notification-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  background-color: var(--bs-danger);
+  border: var(--kp-border-width-default) solid var(--kp-color-white);
+}
+
+.kp-notification-badge.kp-notification-badge-number {
+  min-width: 1.25rem; // 20 px, come in Figma
+  height: 1.25rem;
+  padding: 0 var(--kp-spacer-1-5);
+  border-radius: var(--kp-border-radius-pill);
+  color: var(--kp-color-white);
+  font-family: var(--bs-body-font-family);
+  font-size: var(--kp-font-size-xs);
+  font-weight: var(--kp-font-weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.kp-notification-badge.kp-notification-badge-dot {
+  width: .75rem; // 12 px, come in Figma
+  height: .75rem;
+  border-radius: 50%;
+}

@@ -1,0 +1,38 @@
+// Pagination del DS Kopernicus (Figma: Pagination Compact). Riga alta 31 px (taglia sm) con 8 px tra le parti:
+// - Page size: Select sm largo 160 px, senza label visibile e senza riga d'aiuto;
+// - Range: riquadro con bordo border-color e raggio pagination/border-radius, padding 0 12 (alto 31 come il campo sm),
+//   "1-25" small-strong (14 medium, body-color) e "di 4585" small (body-color-secondary), 4 px tra i due;
+// - Navigation: due Icon Button secondary outline sm (pagina precedente / successiva), 4 px tra i due.
+
+.kp-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-spacer-2);
+}
+
+.kp-pagination .kp-pagination__size {
+  width: 10rem; // 160 px, come in Figma (il campo non ha aiuto né feedback, quindi niente riga d'aiuto)
+}
+
+.kp-pagination .kp-pagination__range {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-spacer-1);
+  // 4 + 21 + 4 + bordo = 31 px, l'altezza del campo sm
+  padding: var(--kp-spacer-1) var(--kp-spacer-2-5);
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+  white-space: nowrap;
+  border: var(--kp-border-width-default) solid var(--bs-border-color);
+  border-radius: var(--kp-pagination-border-radius);
+}
+.kp-pagination .kp-pagination__current {
+  font-weight: var(--kp-font-weight-medium);
+  color: var(--bs-body-color);
+}
+.kp-pagination .kp-pagination__total { color: var(--bs-secondary-color); }
+
+.kp-pagination .kp-pagination__nav {
+  display: inline-flex;
+  gap: var(--kp-spacer-1);
+}

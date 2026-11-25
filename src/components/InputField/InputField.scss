@@ -1,0 +1,160 @@
+// Input Field del DS Kopernicus, costruito sopra .form-control / .form-select di Bootstrap 5.3.
+// Il contenitore .kp-field porta taglia, tipo e stato; il controllo nativo ha la classe .kp-field__control.
+// I selettori partono sempre da .kp-field + modificatore: hanno specificità più alta delle regole di
+// Bootstrap (.form-control:focus, .form-select:disabled, ...), qualunque sia l'ordine dei CSS.
+// Differenze rispetto a Bootstrap (decise nel DS):
+// - bordo form/border-color (gray/550, almeno 3:1) e raggio form/border-radius in tutte le taglie;
+// - focus: bordo form/focus/border-color e alone di 3px attorno al campo (form/focus/shadow-color);
+//   gli altri controlli (bottoni, checkbox, radio, toggle) usano invece l'anello pieno focus-ring-color;
+// - disabled: testo e icone form/disabled-color; readonly: sfondo body-tertiary-bg, senza bordo né freccia;
+// - icone (a sinistra, validazione, freccia del select) come icone Lucide colorate con i token,
+//   al posto delle immagini di sfondo di Bootstrap.
+
+// Taglie Figma: padding verticale/orizzontale, dimensione testo, lato delle icone
+$kp-field-sizes: (
+  sm: (py: var(--kp-spacer-1),   px: var(--kp-spacer-2),   fs: var(--kp-font-size-sm),   icon: 14px),
+  md: (py: var(--kp-spacer-1-5), px: var(--kp-spacer-2-5), fs: var(--kp-font-size-base), icon: 16px),
+  lg: (py: var(--kp-spacer-2),   px: var(--kp-spacer-3),   fs: var(--kp-font-size-lead), icon: 20px),
+);
+
+.kp-field {
+  position: relative;
+  display: block;
+  --kp-field-gap: var(--kp-spacer-2);
+  --kp-field-end-count: 0;
+
+  .kp-field__control {
+    padding: var(--kp-field-py) var(--kp-field-px);
+    padding-right: calc(var(--kp-field-px) + var(--kp-field-end-count) * (var(--kp-field-icon) + var(--kp-field-gap)));
+    font-size: var(--kp-field-fs);
+    line-height: var(--kp-line-height-base);
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    background-image: none; // niente freccia/icone di validazione di Bootstrap
+    border: var(--kp-border-width-default) solid var(--kp-form-border-color);
+    border-radius: var(--kp-form-border-radius);
+    box-shadow: none;
+
+    &::placeholder {
+      color: var(--bs-secondary-color);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--kp-form-focus-border-color);
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--kp-form-focus-shadow-color);
+    }
+  }
+
+  // Icone dentro il campo: non intercettano i click (il click sulla freccia apre comunque il select)
+  .kp-field__icon {
+    flex-shrink: 0;
+    color: var(--bs-body-color);
+    pointer-events: none;
+  }
+
+  .kp-field__start {
+    position: absolute;
+    top: 50%;
+    left: var(--kp-field-px);
+    transform: translateY(-50%);
+  }
+
+  .kp-field__end {
+    position: absolute;
+    top: 0;
+    right: var(--kp-field-px);
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--kp-field-gap);
+    pointer-events: none;
+  }
+}
+
+@each $size, $s in $kp-field-sizes {
+  .kp-field.kp-field-#{$size} {
+    --kp-field-py: #{map-get($s, py)};
+    --kp-field-px: #{map-get($s, px)};
+    --kp-field-fs: #{map-get($s, fs)};
+    --kp-field-icon: #{map-get($s, icon)};
+  }
+}
+
+// Icona a sinistra (select con Show Icon)
+.kp-field.kp-field-with-icon .kp-field__control {
+  padding-left: calc(var(--kp-field-px) + var(--kp-field-icon) + var(--kp-field-gap));
+}
+
+// Spazio a destra per le icone di validazione e la freccia
+.kp-field.kp-field-end-1 { --kp-field-end-count: 1; }
+.kp-field.kp-field-end-2 { --kp-field-end-count: 2; }
+
+// Select: è un pulsante "combobox" con l'aspetto di .form-select; il testo va su una riga sola
+.kp-field.kp-field-select {
+  button.kp-field__control {
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kp-field__value {
+    display: block;
+    min-height: calc(var(--kp-field-fs) * var(--kp-line-height-base)); // alto una riga anche se vuoto
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Senza valore mostra il placeholder, con il suo colore
+  .kp-field__placeholder { color: var(--bs-secondary-color); }
+}
+
+// Textarea: altezza da `rows`, si ridimensiona solo in verticale; le icone stanno sulla prima riga
+.kp-field.kp-field-textarea {
+  .kp-field__control {
+    min-height: 0;
+    resize: vertical;
+  }
+
+  .kp-field__end {
+    top: calc(var(--kp-field-py) + var(--kp-border-width-default));
+    bottom: auto;
+    height: calc(var(--kp-field-fs) * var(--kp-line-height-base));
+  }
+}
+
+// Validazione: bordo e icona con i token form/valid|invalid/border-color (il testo resta body-color)
+.kp-field.kp-field-valid {
+  .kp-field__control { border-color: var(--kp-form-valid-border-color); }
+  .kp-field__validation { color: var(--kp-form-valid-border-color); }
+}
+.kp-field.kp-field-invalid {
+  .kp-field__control { border-color: var(--kp-form-invalid-border-color); }
+  .kp-field__validation { color: var(--kp-form-invalid-border-color); }
+}
+
+// Disabilitato: sfondo body-secondary-bg, bordo border-color, testo e icone form/disabled-color
+.kp-field.kp-field-disabled {
+  .kp-field__control {
+    color: var(--kp-form-disabled-color);
+    background-color: var(--bs-secondary-bg);
+    border-color: var(--bs-border-color);
+    opacity: 1;
+
+    &::placeholder { color: var(--kp-form-disabled-color); }
+  }
+
+  .kp-field__icon,
+  .kp-field__placeholder { color: var(--kp-form-disabled-color); }
+
+  button.kp-field__control { cursor: default; }
+}
+
+// Sola lettura: valore a contrasto pieno su body-tertiary-bg, senza bordo, non ridimensionabile.
+// Resta focusabile: con il focus compare l'alone, il bordo resta trasparente.
+.kp-field.kp-field-readonly .kp-field__control {
+  background-color: var(--bs-tertiary-bg);
+  border-color: transparent;
+  resize: none;
+}

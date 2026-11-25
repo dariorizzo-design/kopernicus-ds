@@ -1,0 +1,137 @@
+// DateCalendar del DS Kopernicus (Figma: Calendar + Day Cell).
+// Pannello: padding 16, 8 px tra intestazione, giorni della settimana e giorni; raggio datepicker/border-radius,
+// bordo border-color-translucent, ombra "shadow" (come il Dropdown). Celle 36 × 36 (mesi e anni 84 × 44),
+// 4 px tra le righe, testo 14 px, raggio day-cell/border-radius. Settimana da lunedì.
+
+.kp-date-calendar {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-2);
+  padding: var(--kp-spacer-3);
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: var(--kp-border-width-default) solid var(--bs-border-color-translucent);
+  border-radius: var(--kp-datepicker-border-radius);
+  box-shadow: var(--bs-box-shadow);
+}
+
+.kp-date-calendar .kp-date-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Titolo (Figma: stile h6, 16 px medium): è un bottone che passa ai mesi e agli anni
+.kp-date-calendar .kp-date-calendar__title {
+  padding: var(--kp-spacer-1) var(--kp-spacer-2);
+  font-size: var(--kp-font-size-h6);
+  font-weight: 500;
+  line-height: var(--kp-line-height-heading);
+  color: var(--bs-body-color);
+  background: none;
+  border: 0;
+  border-radius: var(--kp-button-border-radius);
+}
+.kp-date-calendar .kp-date-calendar__title-button {
+  cursor: pointer;
+
+  &:hover { background-color: var(--bs-secondary-bg); }
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+
+.kp-date-calendar .kp-date-calendar__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-1);
+}
+
+.kp-date-calendar .kp-date-calendar__row { display: flex; }
+
+// Giorni della settimana: 4 px in più sotto (8 px dai giorni, come in Figma)
+.kp-date-calendar .kp-date-calendar__weekdays { margin-bottom: var(--kp-spacer-1); }
+.kp-date-calendar .kp-date-calendar__weekday {
+  width: 2.25rem;
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-secondary-color);
+  text-align: center;
+}
+
+// Cella (Figma: Day Cell)
+.kp-date-calendar .kp-date-calendar__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-body-color);
+  border-radius: var(--kp-day-cell-border-radius);
+  cursor: pointer;
+  user-select: none;
+
+  // hover: body-secondary-bg (più visibile di body-tertiary-bg di Figma, e diverso da primary-bg-subtle dell'intervallo)
+  &:hover { background-color: var(--bs-secondary-bg); }
+
+  // focus da tastiera: anello 2px all'interno della cella (le celle sono attaccate tra loro)
+  &.kp-date-calendar__cell-keyboard:focus-visible,
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: -2px;
+  }
+  &:focus:not(:focus-visible) { outline: 0; }
+}
+
+// Mesi e anni: 3 colonne in 252 px, righe da 44 px
+.kp-date-calendar .kp-date-calendar__cell.kp-date-calendar__cell-wide {
+  width: 5.25rem;
+  height: 2.75rem;
+}
+
+// Oggi: bordo primary e testo link-color
+.kp-date-calendar .kp-date-calendar__cell.kp-day-today {
+  color: var(--bs-link-color);
+  box-shadow: inset 0 0 0 var(--kp-border-width-default) var(--bs-primary);
+}
+
+// Giorni di altri mesi (cliccabili): body-color-tertiary
+.kp-date-calendar .kp-date-calendar__cell.kp-day-outside { color: var(--bs-tertiary-color); }
+
+// Non selezionabili: body-color-tertiary, senza hover
+.kp-date-calendar .kp-date-calendar__cell.kp-day-disabled {
+  color: var(--bs-tertiary-color);
+  cursor: default;
+
+  &:hover { background-color: transparent; }
+}
+
+// Intervallo: i giorni in mezzo primary-bg-subtle e squadrati
+.kp-date-calendar .kp-date-calendar__cell.kp-day-in-range {
+  color: var(--bs-body-color);
+  background-color: var(--bs-primary-bg-subtle);
+  border-radius: 0;
+}
+
+// Scelto, inizio e fine dell'intervallo: primary con testo bianco
+.kp-date-calendar .kp-date-calendar__cell.kp-day-selected {
+  color: var(--kp-color-white);
+  background-color: var(--bs-primary);
+  box-shadow: none;
+
+  &:focus-visible {
+    outline-color: var(--bs-body-bg);
+    outline-offset: -4px;
+  }
+}
+.kp-date-calendar .kp-date-calendar__cell.kp-day-range-start {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.kp-date-calendar .kp-date-calendar__cell.kp-day-range-end:not(.kp-day-range-start) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}

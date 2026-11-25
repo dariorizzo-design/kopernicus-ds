@@ -1,0 +1,98 @@
+// Card del DS Kopernicus (Figma: Card + Card Header + Card Footer), costruita sopra .card di Bootstrap 5.3.
+// - card: sfondo body-bg, bordo 1 px border-color-translucent, raggio card/border-radius (8), ombra shadow-sm;
+//   larga quanto il contenitore (in Figma min 576 = breakpoint sm: qui niente minimo, così su mobile non esce dallo schermo);
+// - intestazione: padding 8/16, bordo sotto; icona 24 px primary, 8 px dal titolo; titolo h5 (20 px, medium, interlinea 1.2);
+// - contenuto: padding 16; sottotitolo (16 px medium, grigio secondario) e testo (16/24) a 8 px; altro contenuto a 24 px;
+// - piede: padding 8/16, bordo sopra; testo informativo small (14/21, grigio secondario) a sinistra,
+//   bottoni a destra con 8 px tra l'uno e l'altro, 16 px tra testo e bottoni.
+// Nessun overflow nascosto: i menu dei campi (Select, Date Picker) possono uscire dalla card.
+
+.kp-card.card {
+  --bs-card-bg: var(--bs-body-bg);
+  --bs-card-border-color: var(--bs-border-color-translucent);
+  --bs-card-border-width: var(--kp-border-width-default);
+  --bs-card-border-radius: var(--kp-card-border-radius);
+  --bs-card-inner-border-radius: calc(var(--kp-card-border-radius) - var(--kp-border-width-default));
+  --bs-card-color: var(--bs-body-color);
+
+  width: 100%;
+  font-size: var(--kp-font-size-base);
+  line-height: var(--kp-line-height-base);
+  box-shadow: var(--kp-shadow-sm);
+}
+
+.kp-card .kp-card__header {
+  display: flex;
+  gap: var(--kp-spacer-2);
+  align-items: center;
+  padding: var(--kp-spacer-2) var(--kp-spacer-3);
+  border-bottom: var(--kp-border-width-default) solid var(--bs-border-color-translucent);
+}
+
+.kp-card .kp-card__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--bs-primary);
+}
+
+.kp-card .kp-card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--kp-font-size-h5);
+  font-weight: var(--kp-font-weight-medium);
+  line-height: var(--kp-line-height-heading);
+  color: var(--bs-body-color);
+  overflow-wrap: break-word;
+}
+
+.kp-card .kp-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--kp-spacer-4);
+  padding: var(--kp-spacer-3);
+}
+
+.kp-card .kp-card__text-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-2);
+  overflow-wrap: break-word;
+}
+
+.kp-card .kp-card__subtitle {
+  margin: 0;
+  font-weight: var(--kp-font-weight-medium);
+  line-height: var(--kp-line-height-heading);
+  color: var(--bs-secondary-color);
+}
+
+.kp-card .kp-card__text { margin: 0; }
+
+.kp-card .kp-card__footer {
+  display: flex;
+  gap: var(--kp-spacer-3);
+  align-items: center;
+  padding: var(--kp-spacer-2) var(--kp-spacer-3);
+  border-top: var(--kp-border-width-default) solid var(--bs-border-color-translucent);
+}
+
+.kp-card .kp-card__info {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-secondary-color);
+  overflow-wrap: break-word;
+}
+
+.kp-card .kp-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kp-spacer-2);
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+}

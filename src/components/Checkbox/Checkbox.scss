@@ -1,0 +1,91 @@
+@use 'check-box';
+
+// Checkbox del DS Kopernicus, sopra .form-check / .form-check-input di Bootstrap 5.3.
+// Selettori sempre .kp-check.form-check + elemento: battono .form-check .form-check-input di Bootstrap
+// a prescindere dall'ordine dei CSS.
+// Misure Figma: casella 16 px, 8 px dalla label; label form-label (16 px, interlinea 1.2).
+// Differenze rispetto a Bootstrap: focus con anello pieno 2px staccato di 2px; readonly (grigio secondary);
+// valid / invalid colorano casella e label.
+
+.kp-check.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kp-spacer-2);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+
+  .kp-check__input {
+    @include check-box.box;
+    float: none;
+    // allineata al centro della prima riga della label (16 × 1.2 = 19,2 px)
+    margin-top: calc((var(--kp-line-height-heading) * 1em - 1em) / 2);
+    font-size: var(--kp-font-size-base);
+    cursor: pointer;
+    box-shadow: none;
+    print-color-adjust: exact;
+
+    &:checked {
+      @include check-box.box-on;
+      background-image: check-box.$check-icon;
+    }
+
+    // solo checkbox: per il browser anche un radio senza scelta nel suo gruppo è :indeterminate
+    &[type='checkbox']:indeterminate {
+      @include check-box.box-on;
+      background-image: check-box.$dash-icon;
+    }
+
+    &:focus { box-shadow: none; }
+
+    // Focus da tastiera: bordo form/focus/border-color (se vuota) e anello pieno 2px staccato di 2px
+    &:focus-visible {
+      outline: 2px solid var(--kp-focus-ring-color);
+      outline-offset: 2px;
+    }
+    &:focus-visible:not(:checked):not([type='checkbox']:indeterminate) { border-color: var(--kp-form-focus-border-color); }
+  }
+
+  .kp-check__label {
+    font-size: var(--kp-font-size-base);
+    line-height: var(--kp-line-height-heading);
+    color: var(--bs-body-color);
+    cursor: pointer;
+  }
+}
+
+// Validazione: casella e label con i colori form/valid|invalid
+@each $state in valid, invalid {
+  .kp-check.form-check.kp-check-#{$state} {
+    .kp-check__input { border-color: var(--kp-form-#{$state}-border-color); }
+    .kp-check__input:checked,
+    .kp-check__input[type='checkbox']:indeterminate { @include check-box.box-on(var(--kp-form-#{$state}-border-color)); }
+    .kp-check__label { color: var(--kp-form-#{$state}-color); }
+  }
+}
+
+// Disabilitata: casella e label al 50% (come in Figma), bordo border-color
+.kp-check.form-check.kp-check-disabled {
+  .kp-check__input {
+    border-color: var(--bs-border-color);
+    opacity: .5;
+    cursor: default;
+  }
+  .kp-check__input:checked,
+  .kp-check__input[type='checkbox']:indeterminate { border-color: var(--bs-primary); }
+  .kp-check__label {
+    opacity: .5;
+    cursor: default;
+  }
+}
+
+// Sola lettura: casella grigia (vuota su body-tertiary-bg, piena secondary), label a contrasto pieno
+.kp-check.form-check.kp-check-readonly {
+  .kp-check__input {
+    background-color: var(--bs-tertiary-bg);
+    cursor: default;
+  }
+  .kp-check__input:checked,
+  .kp-check__input[type='checkbox']:indeterminate { @include check-box.box-on(var(--bs-secondary)); }
+  .kp-check__label { cursor: default; }
+}

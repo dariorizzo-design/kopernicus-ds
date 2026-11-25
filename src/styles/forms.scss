@@ -1,0 +1,21 @@
+// Griglia dei form del DS Kopernicus: regola unica per lo spazio tra i campi.
+// - 16 px tra i campi, in verticale e in orizzontale (token Components form/gap -> spacer/3);
+// - i campi non hanno margini esterni: lo spazio lo mette sempre la griglia;
+// - .kp-form-grid: una colonna (la scelta predefinita, più facile da compilare);
+// - .kp-form-grid.kp-form-grid-2: due colonne per campi corti e collegati (Nome/Cognome, CAP/Città).
+//   Ogni colonna è larga almeno 16rem: quando lo spazio non basta (es. su mobile) si torna a una colonna;
+// - .kp-form-grid__full: un campo che occupa tutta la riga nella griglia a due colonne.
+
+.kp-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kp-form-gap);
+}
+
+.kp-form-grid.kp-form-grid-2 {
+  // Al massimo 2 colonne: ognuna è larga almeno metà riga (meno lo spazio) e almeno 16rem,
+  // ma mai più del contenitore (min con 100%), così in spazi stretti non esce.
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16rem, calc((100% - var(--kp-form-gap)) / 2))), 1fr));
+}
+
+.kp-form-grid > .kp-form-grid__full { grid-column: 1 / -1; }

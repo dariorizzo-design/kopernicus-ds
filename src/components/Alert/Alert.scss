@@ -1,0 +1,75 @@
+// Alert del DS Kopernicus (Figma: Alert), costruito sopra .alert di Bootstrap 5.3.
+// - stile tenue: sfondo *-bg-subtle, bordo 1 px *-border-subtle, testo *-text-emphasis (info = grigio, come secondary);
+// - padding spacer/3 (16), raggio alert/border-radius (8), testo body (16 px, interlinea 24), 8 px tra icona, testo e X;
+// - link alert-link: grassetto e sottolineato, colore del testo;
+// - icona 16 px centrata sulla prima riga; bottone di chiusura 24 × 24 a colore pieno (contrasto 3:1, WCAG 1.4.11),
+//   con sfondo leggero in hover e anello di focus pieno.
+// I selettori partono da .kp-alert + modificatore: vincono sulle regole di .alert qualunque sia l'ordine dei CSS.
+
+.kp-alert.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kp-spacer-2);
+  margin-bottom: 0;
+  padding: var(--kp-spacer-3);
+  font-size: var(--kp-font-size-base);
+  line-height: var(--kp-line-height-base);
+  color: var(--kp-alert-color);
+  background-color: var(--kp-alert-bg);
+  border: var(--kp-border-width-default) solid var(--kp-alert-border-color);
+  border-radius: var(--kp-alert-border-radius);
+}
+
+@each $c in info, success, danger, warning {
+  .kp-alert.kp-alert-#{$c} {
+    --kp-alert-color: var(--bs-#{$c}-text-emphasis);
+    --kp-alert-bg: var(--bs-#{$c}-bg-subtle);
+    --kp-alert-border-color: var(--bs-#{$c}-border-subtle);
+  }
+}
+
+.kp-alert .kp-alert__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: calc(var(--kp-font-size-base) * var(--kp-line-height-base)); // alta come una riga: centrata sulla prima
+}
+
+.kp-alert .kp-alert__content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kp-alert .kp-alert__link {
+  font-weight: var(--kp-font-weight-bold);
+  color: inherit;
+  text-decoration: underline;
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+    border-radius: var(--kp-border-radius-sm);
+  }
+}
+
+.kp-alert .kp-alert__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--kp-border-radius-sm);
+  cursor: pointer;
+
+  &:hover { background-color: rgba(var(--bs-emphasis-color-rgb), .075); }
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}

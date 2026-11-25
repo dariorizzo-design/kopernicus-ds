@@ -1,0 +1,164 @@
+// Button e Icon Button del DS Kopernicus, costruiti sopra .btn di Bootstrap 5.3.
+// Bootstrap gestisce stati e transizioni tramite le variabili --bs-btn-*; qui le valorizziamo con i token.
+// I selettori usano sempre .kp-btn + modificatore: battono .btn di Bootstrap a prescindere dall'ordine
+// in cui i CSS vengono caricati (Bootstrap reimposta le --bs-btn-* su .btn).
+// Differenze rispetto a Bootstrap (decise nel DS):
+// - focus: anello pieno 2px staccato di 2px (focus/ring-color), non l'alone trasparente;
+// - outline: testo con i token *-text (contrasto AA anche in Dark);
+// - link: nessuna sottolineatura, solo in hover;
+// - subtle: variante in più (sfondo *-bg-subtle); hover/active cambiano il bordo, non lo sfondo.
+
+$kp-btn-colors: primary, secondary, success, danger;
+
+// Colore del testo per outline/text (token "testo" con contrasto AA)
+@function kp-text-token($color) {
+  @if $color == primary { @return var(--kp-primary-text); }
+  @return var(--bs-#{$color}-text-emphasis);
+}
+
+// Taglie Figma: padding verticale/orizzontale, font, raggio, gap, lato dell'icon button
+$kp-btn-sizes: (
+  xs: (py: .125rem, px: .375rem, fs: .75rem,  radius: var(--kp-button-xs-border-radius), gap: .25rem, square: 1.5rem),
+  sm: (py: .25rem,  px: .5rem,   fs: .875rem, radius: var(--kp-button-border-radius),    gap: .5rem,  square: 1.9375rem),
+  md: (py: .375rem, px: .75rem,  fs: 1rem,    radius: var(--kp-button-border-radius),    gap: .5rem,  square: 2.375rem),
+  lg: (py: .5rem,   px: 1rem,    fs: 1.25rem, radius: var(--kp-button-border-radius),    gap: .5rem,  square: 3rem),
+);
+
+.kp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-btn-gap, .5rem);
+  --bs-btn-font-weight: 400;
+  --bs-btn-line-height: 1.5;
+  --bs-btn-disabled-opacity: .65;
+
+  // Focus visibile: anello pieno, staccato dal bottone (WCAG 1.4.11)
+  // .btn.kp-btn: più specifico di .btn:focus-visible di Bootstrap, qualunque sia l'ordine dei CSS
+  &.btn:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  // Bootstrap applica i colori di hover anche al focus: in Figma il focus ha i colori di default.
+  &.btn:focus-visible:not(:hover):not(:active) {
+    color: var(--bs-btn-color);
+    background-color: var(--bs-btn-bg);
+    border-color: var(--bs-btn-border-color);
+  }
+
+  > svg { flex-shrink: 0; }
+}
+
+@each $size, $s in $kp-btn-sizes {
+  .kp-btn.kp-btn-#{$size} {
+    --bs-btn-padding-y: #{map-get($s, py)};
+    --bs-btn-padding-x: #{map-get($s, px)};
+    --bs-btn-font-size: #{map-get($s, fs)};
+    --bs-btn-border-radius: #{map-get($s, radius)};
+    --kp-btn-gap: #{map-get($s, gap)};
+
+    &.kp-btn-icon {
+      --bs-btn-padding-x: 0;
+      --bs-btn-padding-y: 0;
+      width: map-get($s, square);
+      height: map-get($s, square);
+    }
+  }
+}
+
+@each $c in $kp-btn-colors {
+  // Pieno
+  .kp-btn.kp-btn-solid-#{$c} {
+    --bs-btn-color: var(--kp-color-white);
+    --bs-btn-bg: var(--bs-#{$c});
+    --bs-btn-border-color: var(--bs-#{$c});
+    --bs-btn-hover-color: var(--kp-color-white);
+    --bs-btn-hover-bg: var(--kp-button-#{$c}-hover-bg);
+    --bs-btn-hover-border-color: var(--kp-button-#{$c}-hover-bg);
+    --bs-btn-active-color: var(--kp-color-white);
+    --bs-btn-active-bg: var(--kp-button-#{$c}-active-bg);
+    --bs-btn-active-border-color: var(--kp-button-#{$c}-active-bg);
+    --bs-btn-disabled-color: var(--kp-color-white);
+    --bs-btn-disabled-bg: var(--bs-#{$c});
+    --bs-btn-disabled-border-color: var(--bs-#{$c});
+  }
+
+  // Contorno (e "text" per l'Icon Button: stesso comportamento senza bordo)
+  .kp-btn.kp-btn-outline-#{$c},
+  .kp-btn.kp-btn-text-#{$c} {
+    --bs-btn-color: #{kp-text-token($c)};
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--bs-#{$c});
+    --bs-btn-hover-color: var(--kp-color-white);
+    --bs-btn-hover-bg: var(--bs-#{$c});
+    --bs-btn-hover-border-color: var(--bs-#{$c});
+    --bs-btn-active-color: var(--kp-color-white);
+    --bs-btn-active-bg: var(--kp-button-#{$c}-active-bg);
+    --bs-btn-active-border-color: var(--kp-button-#{$c}-active-bg);
+    --bs-btn-disabled-color: #{kp-text-token($c)};
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--bs-#{$c});
+  }
+  .kp-btn.kp-btn-text-#{$c} {
+    --bs-btn-border-color: transparent;
+    --bs-btn-disabled-border-color: transparent;
+    --bs-btn-hover-border-color: var(--bs-#{$c});
+  }
+
+  // Tenue: lo stato si vede dal bordo, il testo resta sempre sullo sfondo chiaro (contrasto AA)
+  .kp-btn.kp-btn-subtle-#{$c} {
+    --bs-btn-color: var(--bs-#{$c}-text-emphasis);
+    --bs-btn-bg: var(--bs-#{$c}-bg-subtle);
+    --bs-btn-border-color: var(--bs-#{$c}-border-subtle);
+    --bs-btn-hover-color: var(--bs-#{$c}-text-emphasis);
+    --bs-btn-hover-bg: var(--bs-#{$c}-bg-subtle);
+    --bs-btn-hover-border-color: var(--bs-#{$c});
+    --bs-btn-active-color: var(--bs-#{$c}-text-emphasis);
+    --bs-btn-active-bg: var(--bs-#{$c}-bg-subtle);
+    --bs-btn-active-border-color: var(--bs-#{$c});
+    --bs-btn-disabled-color: var(--bs-#{$c}-text-emphasis);
+    --bs-btn-disabled-bg: var(--bs-#{$c}-bg-subtle);
+    --bs-btn-disabled-border-color: var(--bs-#{$c}-border-subtle);
+
+    // Active: bordo da 2px senza spostare il layout
+    &:active, &.active {
+      box-shadow: inset 0 0 0 1px var(--bs-#{$c});
+    }
+  }
+}
+
+// Link: colore link-color, sottolineato solo in hover
+.kp-btn.kp-btn-link {
+  --bs-btn-color: var(--bs-link-color);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--bs-link-hover-color);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--bs-link-hover-color);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--bs-link-color);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+// Badge di notifica (Show Notification): il componente Notification Badge sull'angolo in alto a destra,
+// come in Figma (il numero sporge di 10 px in alto e 11 px a destra; il pallino da 12 px sta al centro dello stesso
+// riquadro di 20 px, quindi sporge di 6 px in alto e 7 px a destra). Le misure partono dal bordo esterno
+// del bottone: alla posizione assoluta (che parte da dentro il bordo) si aggiunge lo spessore del bordo.
+.kp-btn > .kp-btn__badge {
+  position: absolute;
+  top: calc(-10px - var(--bs-btn-border-width));
+  right: calc(-11px - var(--bs-btn-border-width));
+  pointer-events: none;
+}
+.kp-btn > .kp-btn__badge.kp-notification-badge-dot {
+  top: calc(-6px - var(--bs-btn-border-width));
+  right: calc(-7px - var(--bs-btn-border-width));
+}

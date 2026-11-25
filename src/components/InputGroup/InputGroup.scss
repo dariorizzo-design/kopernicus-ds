@@ -1,0 +1,61 @@
+// Input Group del DS Kopernicus (Figma: Input Group), sopra .input-group di Bootstrap 5.3.
+// Bootstrap già unisce i figli: bordo in comune (-1 px) e angoli squadrati verso l'interno.
+// Qui: il campo (dentro .kp-field) prende lo spazio libero e squadra il lato verso l'addon;
+// l'addon testo/icona usa i token dei campi (bordo form/border-color, raggio form/border-radius, padding per taglia).
+// Selettori "classe base + modificatore", più specifici di .input-group-text e .form-control di Bootstrap.
+
+$kp-addon-sizes: (
+  sm: (px: var(--kp-spacer-2),   fs: var(--kp-font-size-sm)),
+  md: (px: var(--kp-spacer-2-5), fs: var(--kp-font-size-base)),
+  lg: (px: var(--kp-spacer-3),   fs: var(--kp-font-size-lead)),
+);
+
+.kp-input-group.input-group {
+  flex-wrap: nowrap;
+
+  // Il campo prende lo spazio libero; con il focus sta sopra l'addon, così l'alone si vede intero
+  > .kp-field {
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+  }
+  > .kp-field:focus-within { z-index: 5; }
+  > .kp-btn:focus-visible { z-index: 5; }
+
+  .kp-input-group__addon {
+    gap: var(--kp-spacer-2);
+    font-size: var(--kp-field-addon-fs);
+    line-height: var(--kp-line-height-base);
+    color: var(--bs-body-color);
+    background-color: var(--bs-tertiary-bg);
+    border: var(--kp-border-width-default) solid var(--kp-form-border-color);
+    border-radius: var(--kp-form-border-radius);
+    padding: 0 var(--kp-field-addon-px);
+  }
+}
+
+@each $size, $s in $kp-addon-sizes {
+  .kp-input-group.kp-input-group-#{$size} {
+    --kp-field-addon-px: #{map-get($s, px)};
+    --kp-field-addon-fs: #{map-get($s, fs)};
+  }
+}
+
+// Il campo squadra il lato verso l'addon (il suo bordo è dentro .kp-field, non è un figlio diretto del gruppo)
+.kp-input-group.kp-input-group-addon-left:not(.kp-input-group-no-addon) .kp-field__control {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.kp-input-group.kp-input-group-addon-right:not(.kp-input-group-no-addon) .kp-field__control {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+// Disabilitato: testo e icona dell'addon form/disabled-color, bordo border-color (come il campo)
+.kp-input-group.kp-input-group-disabled .kp-input-group__addon {
+  color: var(--kp-form-disabled-color);
+  border-color: var(--bs-border-color);
+}
+
+// Sola lettura: addon senza bordo, come il campo
+.kp-input-group.kp-input-group-readonly .kp-input-group__addon { border-color: transparent; }

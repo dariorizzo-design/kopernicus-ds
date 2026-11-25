@@ -1,0 +1,121 @@
+// Modal del DS Kopernicus (Figma: Modal + Modal Header + Modal Footer + Modal Backdrop), sul <dialog> del browser.
+// - pannello: sfondo body-bg, bordo 1 px border-color-translucent, raggio modal/border-radius (8), ombra `shadow`;
+// - larghezze Figma: sm 320, md 500, lg 800, xl 1140; sotto 576 px il Modal prende la larghezza della pagina meno 8 px per lato;
+// - intestazione, corpo e piede con padding spacer/3 (16), separati da un bordo border-color;
+// - titolo h5 (20 px, medium, interlinea 1.2); corpo testo body (16/24); piede con i bottoni a destra, 8 px tra l'uno e l'altro;
+// - X 24 × 24 come .btn-close di Bootstrap: colore del testo al 50% (75% in hover), anello di focus pieno del DS;
+// - sfondo (backdrop) nero al 50%; mentre il Modal è aperto la pagina sotto non scorre;
+// - contenuto lungo: intestazione e piede restano fermi, scorre solo il corpo.
+
+.kp-modal {
+  --kp-modal-width: 500px;
+  --kp-modal-margin: var(--kp-spacer-2);
+
+  width: var(--kp-modal-width);
+  max-width: calc(100% - 2 * var(--kp-modal-margin));
+  max-height: calc(100% - 2 * var(--kp-modal-margin));
+  padding: 0;
+  overflow: hidden;
+  font-size: var(--kp-font-size-base);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: var(--kp-border-width-default) solid var(--bs-border-color-translucent);
+  border-radius: var(--kp-modal-border-radius);
+  box-shadow: var(--kp-shadow);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // All'apertura il focus va sul pannello (come in Bootstrap): nessun anello attorno a tutto il Modal
+  &:focus { outline: 0; }
+
+  &::backdrop {
+    background-color: var(--kp-color-black);
+    opacity: .5;
+  }
+}
+
+.kp-modal.kp-modal-sm { --kp-modal-width: 320px; }
+.kp-modal.kp-modal-md { --kp-modal-width: 500px; }
+.kp-modal.kp-modal-lg { --kp-modal-width: 800px; }
+.kp-modal.kp-modal-xl { --kp-modal-width: 1140px; }
+
+// Anteprima dentro la pagina (inline): nessuno sfondo, il pannello sta nel flusso della pagina
+.kp-modal.kp-modal-inline {
+  position: static;
+  max-width: 100%;
+  margin: 0;
+}
+
+// La pagina sotto non scorre mentre un Modal vero è aperto
+html:has(.kp-modal[open]:not(.kp-modal-inline)) { overflow: hidden; }
+
+.kp-modal .kp-modal__header {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--kp-spacer-2);
+  align-items: center;
+  padding: var(--kp-spacer-3);
+  border-bottom: var(--kp-border-width-default) solid var(--bs-border-color);
+}
+
+.kp-modal .kp-modal__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--kp-font-size-h5);
+  font-weight: var(--kp-font-weight-medium);
+  line-height: 1.2;
+  color: var(--bs-body-color);
+  overflow-wrap: break-word;
+}
+
+.kp-modal .kp-modal__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  color: var(--bs-body-color);
+  background: transparent;
+  border: 0;
+  border-radius: var(--kp-border-radius-sm);
+  opacity: .5;
+  cursor: pointer;
+
+  &:hover { opacity: .75; }
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+    opacity: 1;
+  }
+}
+
+.kp-modal .kp-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--kp-spacer-3);
+  overflow-y: auto;
+  overflow-wrap: break-word;
+}
+
+.kp-modal .kp-modal__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--kp-spacer-2);
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--kp-spacer-3);
+  border-top: var(--kp-border-width-default) solid var(--bs-border-color);
+}
+
+// Senza intestazione o corpo non restano doppi bordi tra le parti
+.kp-modal .kp-modal__header:last-child { border-bottom: 0; }
+.kp-modal .kp-modal__footer:first-child { border-top: 0; }
