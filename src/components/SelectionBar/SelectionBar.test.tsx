@@ -68,3 +68,15 @@ test('Esc annulla la selezione', async () => {
   await userEvent.keyboard('{Escape}');
   expect(onCancel).toHaveBeenCalledTimes(1);
 });
+
+test('invertita: fondo scuro e testo chiaro, annulla in text chiaro, azione primary blu', async () => {
+  const el = await mount({ appearance: 'inverted' });
+  const bar = el.querySelector('.kp-selection-bar')!;
+  expect(css(bar).backgroundColor).toBe('rgb(33, 37, 41)');
+  expect(css(bar).color).toBe('rgb(255, 255, 255)');
+  const [cancel, action] = [...el.querySelectorAll('button')];
+  expect(css(cancel).backgroundColor).toMatch(/(, 0\)|\/ 0\))$/); // senza sfondo (trasparente)
+  expect(css(cancel).color).not.toBe('rgb(73, 80, 87)'); // non il grigio scuro della barra chiara
+  expect(css(action).backgroundColor).toBe('rgb(13, 110, 253)');
+  expect(css(bar).borderTopLeftRadius).toBe('16px'); // resta concentrica
+});

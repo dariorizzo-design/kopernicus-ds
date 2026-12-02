@@ -21,27 +21,17 @@
 }
 
 .page { display: flex; flex-direction: column; gap: var(--kp-spacer-4); }
-.page__widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--kp-spacer-3); }
+.page__widgets { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); }
 .page__placeholder { color: var(--bs-secondary-color); }
-@media (max-width: 767.98px) {
-  .page__widgets { grid-template-columns: 1fr; gap: var(--kp-spacer-2); }
-}
 
 .page-header { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); align-items: flex-start; justify-content: space-between; }
 .page-header__title { margin: 0; font-size: var(--kp-font-size-h3); line-height: 1.2; }
 .page-header__desc { margin: var(--kp-spacer-1) 0 0; font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
 
-// Desktop (da 992 px). In fondo al file, dopo le regole di base, perché abbia la precedenza.
+// Desktop (da 992 px): i widget (larghi 240 px fissi) vanno uno accanto all'altro con 24 px tra loro e a capo quando non c'è più posto.
+// Spazio tra i blocchi (deciso): 24 px tra intestazione, riepiloghi e calendario (è già il gap di .page, come i margini)
 @media (min-width: 992px) {
-  // Griglia a 12 colonne con 24 px tra le colonne; ogni riepilogo (Widget) occupa 3 colonne (decisione: opzione A)
-  .page__widgets { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--kp-spacer-4); }
-  // Il Widget è fluido (minimo 220 px): 4 colonne sotto i 1280 px, dove 3 colonne sarebbero più strette del minimo
-  .page__widgets > .kp-widget { grid-column: span 4; }
-  // Spazio tra i blocchi (deciso): 24 px tra intestazione, riepiloghi e calendario (è già il gap di .page, come i margini)
-}
-
-@media (min-width: 1280px) {
-  .page__widgets > .kp-widget { grid-column: span 3; }
+  .page__widgets { gap: var(--kp-spacer-4); }
 }
 
 // Desktop: il calendario prende tutto lo spazio rimasto in altezza (decisione: scorre tutta la pagina, ogni riga alta almeno 68 px)
@@ -54,22 +44,6 @@
 
 // Selection Bar: posizionata dal componente FloatingBar vicino all'ultimo giorno cliccato
 .floating-bar { position: fixed; z-index: 20; }
-
-// Prova (variante A): Selection Bar invertita, fondo scuro e testo chiaro; "Giustifica" resta il bottone primary (blu)
-.floating-bar .kp-selection-bar {
-  color: var(--bs-body-bg);
-  background-color: var(--bs-body-color);
-  border-color: var(--bs-body-color);
-}
-.floating-bar .kp-selection-bar .kp-selection-bar__cancel.kp-btn-text-secondary {
-  --bs-btn-color: var(--bs-border-color);
-  --bs-btn-hover-color: var(--bs-body-bg);
-  --bs-btn-hover-bg: rgb(255 255 255 / 12%);
-  --bs-btn-hover-border-color: transparent;
-  --bs-btn-active-color: var(--bs-body-bg);
-  --bs-btn-active-bg: rgb(255 255 255 / 20%);
-  --bs-btn-active-border-color: transparent;
-}
 
 // Comparsa della barra: sale di 10 px e si schiarisce in 180 ms (spenta con "riduci movimento"); alla chiusura sparisce subito
 @keyframes floating-bar-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

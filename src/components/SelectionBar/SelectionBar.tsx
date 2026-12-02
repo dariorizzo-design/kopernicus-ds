@@ -3,7 +3,12 @@ import type { LucideIcon } from 'lucide-react';
 import { Button } from '../Button/Button';
 import './SelectionBar.scss';
 
+/** Aspetto della barra: `default` (chiara, come le altre superfici) o `inverted` (scura con testo chiaro, in Dark mode il contrario). */
+export type SelectionBarAppearance = 'default' | 'inverted';
+
 export interface SelectionBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** Aspetto: `inverted` la fa risaltare sopra contenuti chiari, per esempio sulle tessere di un calendario. Predefinito: `default`. */
+  appearance?: SelectionBarAppearance;
   /** Quanti elementi sono selezionati (Figma: Count). Con 0 la barra non compare. */
   count: number;
   /** Testo al posto di "N elementi selezionati". */
@@ -26,7 +31,7 @@ export interface SelectionBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 
  * la selezione e l'azione principale. Anche il tasto Esc annulla la selezione. Il posizionamento (per esempio fissa in
  * basso) lo decide chi la usa.
  */
-export function SelectionBar({ count, label, actionLabel = 'Applica', actionIcon, cancelLabel = 'Annulla selezione', onAction, onCancel, className, ...rest }: SelectionBarProps) {
+export function SelectionBar({ appearance = 'default', count, label, actionLabel = 'Applica', actionIcon, cancelLabel = 'Annulla selezione', onAction, onCancel, className, ...rest }: SelectionBarProps) {
   // Esc annulla la selezione, salvo che un altro elemento (menu aperto, finestra) l'abbia già gestito
   const cancel = useRef(onCancel);
   useEffect(() => {
@@ -44,7 +49,7 @@ export function SelectionBar({ count, label, actionLabel = 'Applica', actionIcon
 
   if (!visible) return null;
   return (
-    <div role="region" aria-label="Azioni sulla selezione" {...rest} className={['kp-selection-bar', className].filter(Boolean).join(' ')}>
+    <div role="region" aria-label="Azioni sulla selezione" {...rest} className={['kp-selection-bar', appearance === 'inverted' && 'kp-selection-bar-inverted', className].filter(Boolean).join(' ')}>
       <span role="status" className="kp-selection-bar__count">{label ?? (count === 1 ? '1 elemento selezionato' : `${count} elementi selezionati`)}</span>
       <Button variant="text" color="secondary" size="sm" className="kp-selection-bar__cancel" onClick={onCancel}>{cancelLabel}</Button>
       <Button size="sm" iconLeft={actionIcon} onClick={onAction}>{actionLabel}</Button>

@@ -37,13 +37,11 @@ const meta = {
     ),
     docs: { description: { component: 'Riepilogo con un numero in evidenza (Figma: **Widget**), per esempio "Da giustificare", "Richieste in attesa" o "Ferie residue". Taglia **sm** in riga e **md** con titolo e numero grande; cinque toni che colorano il riquadro dell\'icona. L\'azione a destra è un Icon Button con la freccia.\n\n' +
           '### Larghezza\n\n' +
-          'Il Widget **non ha una larghezza fissa**: prende quella dello spazio che gli assegni, cioè delle colonne della griglia.\n\n' +
-          '- **Nella pagina desktop occupa 3 colonne** (il Widget small), una accanto all\'altra: tre widget occupano 9 colonne su 12. Se le colonne danno meno del minimo, se ne usano di più (4 sotto i 1280 px).\n' +
-          '- **Larghezza minima 220 px.** Sotto questa misura icona, numero, descrizione e freccia non ci stanno più.\n' +
-          '- **La descrizione** sta su una riga. Se è lunga va a capo e il widget cresce in altezza: si evita scrivendo testi brevi (per esempio "giorni di ferie").\n' +
-          '- **Chi decide le colonne è la pagina**, non il widget: il widget riempie lo spazio che riceve.\n' +
-          '- I 240 px del Figma sono una misura di riferimento, non un vincolo.\n\n' +
-          'Nelle storie il Widget sta in un riquadro largo 240 px, come nel Figma.' } },
+          'Il Widget ha una **larghezza fissa di 240 px**, come in Figma: non si adatta al contenitore.\n\n' +
+          '- **Nella pagina** i widget si dispongono uno accanto all\'altro con 24 px di spazio e vanno a capo quando non c\'è più posto. Non seguono le colonne della griglia.\n' +
+          '- **La descrizione** sta su una riga. Se è lunga va a capo e il widget cresce in altezza: si evita scrivendo testi brevi (per esempio "ferie residue").\n' +
+          '- **Il raggio è 16 px** (token xl) nel widget small, con padding 12 px.\n\n' +
+          'Nelle storie il Widget sta in un riquadro largo 240 px.' } },
   },
   render: a => <Widget size={a.size} tone={a.tone} icon={TrendingUp} title={a.title} value={a.value} label={a.label} onAction={a.showAction ? a.onAction : undefined} />,
 } satisfies Meta<Args>;

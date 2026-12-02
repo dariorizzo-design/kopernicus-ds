@@ -21,7 +21,7 @@ export function Cartellino() {
       <PageHeader title="Il mio cartellino" description="Consulta le tue presenze e giustifica le giornate mancanti." />
       <section className="page__widgets" aria-label="Riepilogo">
         <Widget size="sm" tone="yellow" icon={CalendarClock} value={s.toJustify} label="da giustificare" onAction={() => navigate('/richieste')} />
-        <Widget size="sm" tone="info" icon={Hourglass} value={s.pending} label="richieste in attesa" onAction={() => navigate('/richieste')} />
+        <Widget size="sm" tone="info" icon={Hourglass} value={s.pending} label="in attesa" onAction={() => navigate('/richieste')} />
         <Widget size="sm" tone="pink" icon={Palmtree} value={s.vacationLeft} label="ferie residue" actionLabel="Vai alle ferie" onAction={() => navigate('/richieste')} />
       </section>
       <section className="page__calendar" aria-label="Calendario">
@@ -32,6 +32,7 @@ export function Cartellino() {
       {selected.length > 0 && (
         <FloatingBar anchor={lastDay}>
           <SelectionBar
+            appearance="inverted"
             count={selected.length}
             label={selected.length === 1 ? '1 giorno selezionato' : `${selected.length} giorni selezionati`}
             actionLabel="Giustifica"

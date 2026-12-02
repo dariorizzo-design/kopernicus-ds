@@ -23,14 +23,14 @@ afterEach(() => {
 });
 const css = (el: Element) => getComputedStyle(el);
 
-test('sm: alto circa 68 px (padding 16 su tutti i lati), largo 240, raggio 8, valore 28 medium, icona 32 px', async () => {
+test('sm: alto circa 60 px (padding 12 su tutti i lati), largo 240, raggio 16, valore 28 medium, icona 32 px', async () => {
   const w = await mount();
   const r = w.getBoundingClientRect();
   expect(r.width).toBeCloseTo(240, 0);
-  expect(r.height).toBeCloseTo(67.6, 0);
-  expect(css(w).paddingTop).toBe('16px');
-  expect(css(w).paddingLeft).toBe('16px');
-  expect(css(w).borderTopLeftRadius).toBe('8px');
+  expect(r.height).toBeCloseTo(60, 0);
+  expect(css(w).paddingTop).toBe('12px');
+  expect(css(w).paddingLeft).toBe('12px');
+  expect(css(w).borderTopLeftRadius).toBe('16px');
   expect(css(w.querySelector('.kp-widget__value')!).fontSize).toBe('28px');
   expect(css(w.querySelector('.kp-widget__value')!).fontWeight).toBe('500');
   expect(w.querySelector('.kp-widget__icon')!.getBoundingClientRect().width).toBeCloseTo(32, 0);
@@ -54,13 +54,13 @@ test('toni: neutral e warning', async () => {
   expect(css(icon).color).toBe('rgb(102, 77, 3)');
 });
 
-test('larghezza fluida: prende quella del contenitore, con un minimo di 220 px', async () => {
+test('larghezza fissa di 240 px, qualunque sia il contenitore', async () => {
   let w = await mount({}, 400);
-  expect(w.getBoundingClientRect().width).toBeCloseTo(400, 0);
+  expect(w.getBoundingClientRect().width).toBeCloseTo(240, 0);
   act(() => root?.unmount());
   host?.remove();
   w = await mount({}, 150);
-  expect(w.getBoundingClientRect().width).toBeCloseTo(220, 0);
+  expect(w.getBoundingClientRect().width).toBeCloseTo(240, 0);
 });
 
 test('azione: compare solo con onAction ed è cliccabile', async () => {
