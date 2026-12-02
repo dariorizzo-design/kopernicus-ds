@@ -9,9 +9,9 @@
 @media (min-width: 992px) {
   .app__main { padding-right: var(--kp-spacer-4); padding-left: var(--kp-spacer-4); }
 }
-// Schermi grandi (da 1400 px di finestra, menu compreso): margini di 40 px su tutti i lati
+// Schermi grandi (da 1400 px di finestra, menu compreso): 40 px sopra e sotto; i lati restano a 24 px
 @media (min-width: 1400px) {
-  .app__main { padding: 40px; }
+  .app__main { padding-top: 40px; padding-bottom: 40px; }
 }
 .app__tabbar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 10; }
 
@@ -42,4 +42,16 @@
 
 @media (min-width: 1280px) {
   .page__widgets > .kp-widget { grid-column: span 3; }
+}
+
+// Desktop: il calendario prende tutto lo spazio rimasto in altezza (decisione: scorre tutta la pagina, ogni riga alta almeno 68 px)
+@media (min-width: 992px) {
+  .app__main { display: flex; flex-direction: column; }
+  .page { flex: 1 1 auto; }
+  .page__calendar { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .page__calendar .kp-emp-cal { flex: 1 1 auto; }
+  .page__calendar .kp-emp-cal__grid { flex: 1 1 auto; }
+  // Le righe si dividono lo spazio; le tessere si adattano allo spazio che hanno (chip, "+N altri" o solo il numero); la riga non scende sotto i 68 px (numero, padding e almeno un chip), sotto la pagina scorre
+  .page__calendar .kp-emp-cal__row { flex: 1 1 0; min-height: 68px; }
+  .page__calendar .kp-day-tile.kp-day-tile-tile { min-height: 0; }
 }

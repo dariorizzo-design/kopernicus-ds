@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { AbsenceChip, type AbsenceStatus } from '../AbsenceChip/AbsenceChip';
 import type { AbsenceType } from '../AbsenceChip/absences';
 import { CalendarDayCell } from '../CalendarDayCell/CalendarDayCell';
@@ -14,6 +14,56 @@ export interface Absence {
   hours?: string;
   /** Stato della richiesta: approvata (predefinito), in attesa (chip tratteggiato) o rifiutata (titolo barrato). */
   status?: AbsenceStatus;
+}
+
+const MORE_HEIGHT = 21; // riga "+N altri": 14 px con interlinea 1.5
+const CHIP_GAP = 4;
+
+/**
+ * Elenco delle assenze di un giorno che prende l'altezza disponibile nella tessera: i chip che non entrano si
+ * nascondono e al loro posto compare "+N altri". Si ricalcola quando cambia lo spazio.
+ */
+function DayAbsences({ children, onMore }: { children: ReactNode[]; onMore: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [hidden, setHidden] = useState(0);
+  const [corner, setCorner] = useState(false); // non c'è posto sotto i chip: "+N" in alto a destra, accanto al numero
+  const count = children.length;
+  useLayoutEffect(() => {
+    const wrap = ref.current;
+    if (!wrap) return;
+    const fit = () => {
+      const chips = [...wrap.querySelectorAll<HTMLElement>('[data-chip]')];
+      chips.forEach(c => { c.style.display = ''; });
+      const avail = wrap.clientHeight;
+      const top = wrap.getBoundingClientRect().top;
+      const bottom = (i: number) => (i < 0 ? 0 : chips[i].getBoundingClientRect().bottom - top);
+      let visible = chips.length;
+      if (visible > 0 && bottom(visible - 1) > avail) {
+        visible = chips.length - 1;
+        while (visible > 1 && bottom(visible - 1) + CHIP_GAP + MORE_HEIGHT > avail) visible -= 1;
+        visible = Math.max(visible, 1); // almeno un chip si vede sempre
+      }
+      chips.forEach((c, i) => { c.style.display = i < visible ? '' : 'none'; });
+      // "+N altri" solo se c'è posto sotto l'ultimo chip visibile
+      const moreFits = visible === 0 || bottom(visible - 1) + CHIP_GAP + MORE_HEIGHT <= avail;
+      setHidden(chips.length - visible);
+      setCorner(!moreFits);
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(wrap);
+    return () => observer.disconnect();
+  }, [count]);
+  return (
+    <div ref={ref} className="kp-emp-cal__chips">
+      {children}
+      {hidden > 0 && (
+        <button type="button" className={['kp-emp-cal__more', corner && 'kp-emp-cal__more-corner'].filter(Boolean).join(' ')} aria-label={`Altri ${hidden}`} onClick={onMore}>
+          {corner ? `+${hidden}` : `+${hidden} altri`}
+        </button>
+      )}
+    </div>
+  );
 }
 
 export interface EmployeeCalendarProps {
@@ -33,6 +83,8 @@ export interface EmployeeCalendarProps {
   /** Click su un giorno (su tutta la tessera, non sui chip). Le tessere sono sempre interattive: hover e selezione al click. */
   onDayClick?: (date: ISODate) => void;
   locale?: string;
+  /** Cosa fare quando le assenze di un giorno non entrano nella tessera: `grow` (predefinito) la tessera si allunga; `more` le assenze che non entrano si nascondono e compare "+N altri" (utile quando il calendario riempie lo spazio disponibile). */
+  overflow?: 'grow' | 'more';
   /** Bottone d'azione a destra nell'intestazione, es. "Giustifica" (vedi CalendarHeader). */
   headerAction?: ReactNode;
   today?: ISODate;
@@ -56,6 +108,7 @@ export function EmployeeCalendar({
   onDayClick,
   locale = 'it-IT',
   headerAction,
+  overflow = 'grow',
   today: todayProp,
 }: EmployeeCalendarProps) {
   const today = todayProp ?? todayISO();
@@ -83,7 +136,10 @@ export function EmployeeCalendar({
   /** Tessera di un giorno con le sue assenze; `index` è la posizione nella settimana (5 e 6 = weekend). */
   const cell = (d: ISODate, index: number, outside = false) => (
     <CalendarDayCell key={d} date={d} appearance="tile" locale={locale} today={d === today} weekend={index >= 5} holiday={holidayNames.has(d)} holidayName={holidayNames.get(d)} unjustified={unjustifiedSet.has(d)} selected={d === selectedDate} outside={outside} onDayClick={handleDayClick}>
-      {!outside && absences.filter(a => a.date === d).map(a => <AbsenceChip key={`${a.type}-${a.hours ?? ''}`} type={a.type} hours={a.hours} status={a.status} />)}
+      {!outside && (() => {
+        const chips = absences.filter(a => a.date === d).map(a => <AbsenceChip key={`${a.type}-${a.hours ?? ''}`} type={a.type} hours={a.hours} status={a.status} data-chip="" />);
+        return overflow === 'more' ? <DayAbsences onMore={() => handleDayClick(d)}>{chips}</DayAbsences> : chips;
+      })()}
     </CalendarDayCell>
   );
 

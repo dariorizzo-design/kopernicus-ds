@@ -18,8 +18,8 @@ export function Cartellino() {
         <Widget size="sm" tone="info" icon={Hourglass} value={s.pending} label="richieste in attesa" onAction={() => navigate('/richieste')} />
         <Widget size="sm" tone="pink" icon={Palmtree} value={s.vacationLeft} label="giorni di ferie residui" actionLabel="Vai alle ferie" onAction={() => navigate('/richieste')} />
       </section>
-      <section aria-label="Calendario">
-        <EmployeeCalendar absences={ABSENCES} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} headerAction={<Button size="sm" iconLeft={CalendarCheck} onClick={() => navigate('/richieste')}>Giustifica</Button>} />
+      <section className="page__calendar" aria-label="Calendario">
+        <EmployeeCalendar absences={ABSENCES} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" headerAction={<Button size="sm" iconLeft={CalendarCheck} onClick={() => navigate('/richieste')}>Giustifica</Button>} />
       </section>
     </div>
   );
