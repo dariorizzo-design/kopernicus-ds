@@ -18,7 +18,6 @@
 
 .page { display: flex; flex-direction: column; gap: var(--kp-spacer-4); }
 .page__widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--kp-spacer-3); }
-.page__widgets .kp-widget { width: auto; }
 .page__placeholder { color: var(--bs-secondary-color); }
 @media (max-width: 767.98px) {
   .page__widgets { grid-template-columns: 1fr; gap: var(--kp-spacer-2); }
@@ -32,5 +31,11 @@
 @media (min-width: 992px) {
   // Griglia a 12 colonne con 24 px tra le colonne; ogni riepilogo (Widget) occupa 3 colonne (decisione: opzione A)
   .page__widgets { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--kp-spacer-4); }
+  // Il Widget è fluido (minimo 220 px): 4 colonne sotto i 1280 px, dove 3 colonne sarebbero più strette del minimo
+  .page__widgets > .kp-widget { grid-column: span 4; }
+  // Spazio tra i blocchi (deciso): 24 px tra intestazione, riepiloghi e calendario (è già il gap di .page, come i margini)
+}
+
+@media (min-width: 1280px) {
   .page__widgets > .kp-widget { grid-column: span 3; }
 }

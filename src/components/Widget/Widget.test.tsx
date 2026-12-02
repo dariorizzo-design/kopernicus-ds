@@ -9,8 +9,9 @@ import '../../styles';
 
 let root: Root | undefined;
 let host: HTMLElement | undefined;
-async function mount(props: Partial<WidgetProps> = {}) {
+async function mount(props: Partial<WidgetProps> = {}, width = 240) {
   host = document.createElement('div');
+  host.style.width = `${width}px`;
   document.body.appendChild(host);
   root = createRoot(host);
   await act(async () => root!.render(<Widget icon={TrendingUp} value="12" label="descrizione" title="Titolo" onAction={() => {}} {...props} />));
@@ -51,6 +52,15 @@ test('toni: neutral e warning', async () => {
   const icon = host!.querySelector('.kp-widget__icon')!;
   expect(css(icon).backgroundColor).toBe('rgb(255, 243, 205)');
   expect(css(icon).color).toBe('rgb(102, 77, 3)');
+});
+
+test('larghezza fluida: prende quella del contenitore, con un minimo di 220 px', async () => {
+  let w = await mount({}, 400);
+  expect(w.getBoundingClientRect().width).toBeCloseTo(400, 0);
+  act(() => root?.unmount());
+  host?.remove();
+  w = await mount({}, 150);
+  expect(w.getBoundingClientRect().width).toBeCloseTo(220, 0);
 });
 
 test('azione: compare solo con onAction ed è cliccabile', async () => {
