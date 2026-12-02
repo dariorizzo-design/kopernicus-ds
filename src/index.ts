@@ -5,6 +5,7 @@ export * from './components/Button';
 export * from './components/InputText';
 export * from './components/Dropdown';
 export * from './components/Select';
+export * from './components/SearchBar';
 export * from './components/Textarea';
 export * from './components/OtpField';
 export * from './components/FileUpload';

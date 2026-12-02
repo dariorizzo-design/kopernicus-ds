@@ -1,0 +1,85 @@
+// Search Bar del DS Kopernicus: campo di ricerca a pillola (raggio pill), con la lente a sinistra e la crocetta a destra.
+// Stesse altezze di Input Field e Button: sm 31, md 38, lg 48 px (padding verticale 4/6/8, testo sm/base/lead, interlinea 1,5).
+// Bordo form/border-color; focus: bordo form/focus/border-color e alone di 3 px (form/focus/shadow-color), come l'Input Field.
+// Disabilitato: fondo body-secondary-bg e testo form/disabled-color. La crocetta è un bottone tondo da icona + 8 px, hover secondary-bg.
+
+$kp-search-sizes: (
+  sm: (py: var(--kp-spacer-1),   px: var(--kp-spacer-2-5), fs: var(--kp-font-size-sm),   icon: 14px),
+  md: (py: var(--kp-spacer-1-5), px: var(--kp-spacer-3),   fs: var(--kp-font-size-base), icon: 16px),
+  lg: (py: var(--kp-spacer-2),   px: calc(var(--kp-spacer-3) + var(--kp-spacer-1)), fs: var(--kp-font-size-lead), icon: 20px),
+);
+
+.kp-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: var(--kp-border-width-default) solid var(--kp-form-border-color);
+  border-radius: var(--kp-border-radius-pill);
+
+  &:focus-within {
+    border-color: var(--kp-form-focus-border-color);
+    box-shadow: 0 0 0 3px var(--kp-form-focus-shadow-color);
+  }
+  &.is-disabled {
+    color: var(--kp-form-disabled-color);
+    background-color: var(--bs-secondary-bg);
+  }
+}
+.kp-search__icon { position: absolute; top: 50%; left: var(--kp-search-px); flex-shrink: 0; color: var(--bs-secondary-color); pointer-events: none; transform: translateY(-50%); }
+.kp-search.is-disabled .kp-search__icon { color: var(--kp-form-disabled-color); }
+
+.kp-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--kp-search-py) var(--kp-search-px);
+  padding-left: calc(var(--kp-search-px) + var(--kp-search-icon) + var(--kp-spacer-2));
+  padding-right: calc(var(--kp-search-px) + var(--kp-search-icon) + var(--kp-spacer-2));
+  font-family: inherit;
+  font-size: var(--kp-search-fs);
+  line-height: var(--kp-line-height-base);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  appearance: none;
+
+  &::placeholder { color: var(--bs-secondary-color); opacity: 1; }
+  &:disabled { color: var(--kp-form-disabled-color); cursor: not-allowed; }
+  // La crocetta nativa del browser si sostituisce con la nostra
+  &::-webkit-search-cancel-button, &::-webkit-search-decoration { display: none; appearance: none; }
+}
+
+.kp-search__clear {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--kp-search-px) - var(--kp-spacer-1));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--kp-search-icon) + var(--kp-spacer-2));
+  height: calc(var(--kp-search-icon) + var(--kp-spacer-2));
+  padding: 0;
+  color: var(--bs-secondary-color);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--kp-border-radius-pill);
+  transform: translateY(-50%);
+
+  &:hover { background-color: var(--bs-secondary-bg); }
+  &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 1px; }
+}
+
+@each $size, $s in $kp-search-sizes {
+  .kp-search.kp-search-#{$size} {
+    --kp-search-py: #{map-get($s, py)};
+    --kp-search-px: #{map-get($s, px)};
+    --kp-search-fs: #{map-get($s, fs)};
+    --kp-search-icon: #{map-get($s, icon)};
+  }
+}
