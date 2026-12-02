@@ -130,7 +130,7 @@ function Bottoni() {
   return (
     <div className="d-flex flex-wrap gap-2">
       {COLORS.map(color => (
-        <Button key={color} variant="outline" color={color === 'info' ? 'secondary' : color === 'warning' ? 'secondary' : color} onClick={() => toast({ color, time: 'adesso', ...ESEMPI[color] })}>
+        <Button key={color} variant="subtle" color={color === 'info' ? 'secondary' : color === 'warning' ? 'secondary' : color} onClick={() => toast({ color, time: 'adesso', ...ESEMPI[color] })}>
           Mostra {color}
         </Button>
       ))}

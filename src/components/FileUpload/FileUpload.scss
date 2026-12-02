@@ -118,7 +118,7 @@
 }
 
 // "scegli file": link-color non ha contrasto 4.5:1 sugli sfondi della dropzone (body-tertiary-bg, primary-bg-subtle):
-// usa primary-text, il blu "testo" del DS (come i bottoni outline)
+// usa primary-text, il blu "testo" del DS (come i bottoni text)
 .kp-file-upload .kp-file-upload__link.kp-btn-link {
   --bs-btn-color: var(--kp-primary-text);
   --bs-btn-hover-color: var(--kp-primary-text);

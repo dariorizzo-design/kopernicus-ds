@@ -4,7 +4,7 @@ import { NotificationBadge } from '../NotificationBadge/NotificationBadge';
 import './Button.scss';
 
 export type ButtonColor = 'primary' | 'secondary' | 'success' | 'danger';
-export type ButtonVariant = 'solid' | 'outline' | 'subtle' | 'link';
+export type ButtonVariant = 'solid' | 'subtle' | 'link';
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** Dimensione dell'icona per ogni taglia (come in Figma). */

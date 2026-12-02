@@ -11,7 +11,7 @@ Proponiamo di usare **Storybook** come catalogo vivo dei componenti del Kopernic
 ## Cosa c'è già da portare in codice
 | Area | Componenti |
 |---|---|
-| Azioni | Button, Icon Button (stili solid, outline, subtle, text/link; taglie xs, sm, md e lg; stati default, hover, active, focus e disabled) |
+| Azioni | Button, Icon Button (stili solid, subtle, text/link; taglie xs, sm, md e lg; stati default, hover, active, focus e disabled) |
 | Form | Input Text, Select, Textarea, Input Group, OTP Field, Checkbox, Radio, Toggle, Date Picker (con Calendar e Day Cell) |
 | Navigazione | Tabs, Breadcrumbs, Pagination compatta, Stepper (orizzontale e verticale), Dropdown (Item e Menu) |
 | Contenuti | Card, List Group, Table (con colonne per tipo), Avatar, Badge, Notification Badge |

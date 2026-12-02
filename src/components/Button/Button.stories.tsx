@@ -9,7 +9,7 @@ const icons = { Nessuna: undefined, ArrowRight, Calendar, Check, Download, Penci
 const iconControl = { options: Object.keys(icons), mapping: icons, control: { type: 'select' as const } };
 
 const COLORS: ButtonColor[] = ['primary', 'secondary', 'success', 'danger'];
-const VARIANTS: ButtonVariant[] = ['solid', 'outline', 'subtle', 'link'];
+const VARIANTS: ButtonVariant[] = ['solid', 'subtle', 'link'];
 const SIZES: ButtonSize[] = ['xs', 'sm', 'md', 'lg'];
 
 /** Button con il controllo State di Figma: default / disabled (hover, active e focus li gestisce il browser). */
@@ -39,7 +39,7 @@ const meta = {
     iconRight: { ...iconControl, name: 'Icon Right', description: 'Icona a destra del testo.' },
     notification: { name: 'Notification', description: 'Numero nel badge di notifica (0 = nascosto). In Figma: Show Notification.', control: { type: 'number', min: 0 } },
     color: { name: 'Color', description: 'Colore. Con Style = link si usa sempre il colore dei link.', control: { type: 'select' }, options: COLORS },
-    variant: { name: 'Style', description: 'Stile: pieno, contorno, tenue o link.', control: { type: 'select' }, options: VARIANTS },
+    variant: { name: 'Style', description: 'Stile: pieno, tenue o link.', control: { type: 'select' }, options: VARIANTS },
     size: { name: 'Size', description: 'Taglia.', control: { type: 'select' }, options: SIZES },
     state: { name: 'State', description: 'Stato del bottone. Hover, active e focus li gestisce il browser.', control: { type: 'select' }, options: ['default', 'disabled'] },
     ...hideFromControls('disabled', 'type', 'onClick', 'notificationLabel'),
@@ -57,7 +57,7 @@ const meta = {
         ['…', 'Gli altri attributi del `<button>` (`aria-*`, `form`, `name`...) passano al bottone.'],
       ],
       `<Button iconLeft={Plus} onClick={apriRichiesta}>Nuova richiesta</Button>
-<Button type="submit" variant="outline">Salva</Button>`,
+<Button type="submit" variant="subtle">Salva</Button>`,
     ),
     docs: {
       description: {
@@ -115,7 +115,7 @@ export const ConIcone: Story = {
   render: args => (
     <div className="d-flex align-items-center gap-3">
       <View {...args} />
-      <View {...args} iconLeft={undefined} iconRight={ArrowRight} variant="outline">Continua</View>
+      <View {...args} iconLeft={undefined} iconRight={ArrowRight} variant="subtle">Continua</View>
       <View {...args} iconLeft={Download} variant="subtle" color="secondary">Esporta</View>
     </div>
   ),
@@ -124,7 +124,7 @@ export const ConIcone: Story = {
 export const ConNotifica: Story = {
   tags: ['!dev'],
   name: 'Con notifica',
-  args: { children: 'Richieste', variant: 'outline', notification: 3 },
+  args: { children: 'Richieste', variant: 'subtle', notification: 3 },
 };
 
 export const Disabilitato: Story = {

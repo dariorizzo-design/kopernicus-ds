@@ -109,7 +109,7 @@ export function Pagination({
           label="Pagina precedente"
           tooltip={false}
           color="secondary"
-          variant="outline"
+          variant="subtle"
           size="sm"
           ref={prevRef}
           disabled={page <= 1}
@@ -123,7 +123,7 @@ export function Pagination({
           label="Pagina successiva"
           tooltip={false}
           color="secondary"
-          variant="outline"
+          variant="subtle"
           size="sm"
           ref={nextRef}
           disabled={page >= pageCount}

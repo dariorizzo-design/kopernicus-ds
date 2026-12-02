@@ -36,7 +36,7 @@ function Trigger({ label = 'Apri il Modal', bodyText, onClose, onConfirm, ...pro
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button color="secondary" variant="outline" onClick={() => setOpen(true)}>{label}</Button>
+      <Button color="secondary" variant="subtle" onClick={() => setOpen(true)}>{label}</Button>
       <Modal
         {...props}
         open={open}

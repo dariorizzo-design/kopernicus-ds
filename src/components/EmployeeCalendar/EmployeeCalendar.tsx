@@ -33,8 +33,6 @@ export interface EmployeeCalendarProps {
   /** Click su un giorno (su tutta la tessera, non sui chip). Le tessere sono sempre interattive: hover e selezione al click. */
   onDayClick?: (date: ISODate) => void;
   locale?: string;
-  /** Aspetto dei bottoni dell'intestazione (vedi CalendarHeader). */
-  headerButtons?: 'default' | 'subtle';
   /** Bottone d'azione a destra nell'intestazione, es. "Giustifica" (vedi CalendarHeader). */
   headerAction?: ReactNode;
   today?: ISODate;
@@ -57,7 +55,6 @@ export function EmployeeCalendar({
   onSelectedDateChange,
   onDayClick,
   locale = 'it-IT',
-  headerButtons,
   headerAction,
   today: todayProp,
 }: EmployeeCalendarProps) {
@@ -99,7 +96,6 @@ export function EmployeeCalendar({
         onPrevious={() => setDate(addMonths(date, -1))}
         onNext={() => setDate(addMonths(date, 1))}
         onToday={() => setDate(today)}
-        buttons={headerButtons}
         action={headerAction}
       />
       <div className="kp-emp-cal__grid" role="grid" aria-label={title}>

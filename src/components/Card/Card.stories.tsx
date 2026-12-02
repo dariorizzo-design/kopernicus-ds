@@ -45,9 +45,9 @@ function View(a: Args) {
   const footer = a.showFooter;
   const actions = footer && (a.showIconButton || a.showButton1 || a.showButton2 || a.showButton3) && (
     <>
-      {a.showIconButton && <IconButton icon={ArrowRight} label="Apri" color="secondary" variant="outline" />}
+      {a.showIconButton && <IconButton icon={ArrowRight} label="Apri" color="secondary" variant="subtle" />}
       {a.showButton1 && <Button>Button</Button>}
-      {a.showButton2 && <Button variant="outline">Button</Button>}
+      {a.showButton2 && <Button variant="subtle">Button</Button>}
       {a.showButton3 && <Button color="danger">Button</Button>}
     </>
   );

@@ -4,14 +4,14 @@
 // in cui i CSS vengono caricati (Bootstrap reimposta le --bs-btn-* su .btn).
 // Differenze rispetto a Bootstrap (decise nel DS):
 // - focus: anello pieno 2px staccato di 2px (focus/ring-color), non l'alone trasparente;
-// - outline: testo con i token *-text (contrasto AA anche in Dark);
+// - nessuna variante outline: al suo posto c'è subtle;
 // - text (Icon Button): senza sfondo né bordo; hover e active tenui come "subtle", non il riempimento pieno;
 // - link: nessuna sottolineatura, solo in hover;
 // - subtle: variante in più (sfondo *-bg-subtle); hover/active cambiano il bordo, non lo sfondo.
 
 $kp-btn-colors: primary, secondary, success, danger;
 
-// Colore del testo per outline/text (token "testo" con contrasto AA)
+// Colore del testo per text (token "testo" con contrasto AA)
 @function kp-text-token($color) {
   @if $color == primary { @return var(--kp-primary-text); }
   @return var(--bs-#{$color}-text-emphasis);
@@ -86,26 +86,15 @@ $kp-btn-sizes: (
     --bs-btn-disabled-border-color: var(--bs-#{$c});
   }
 
-  // Contorno (e "text" per l'Icon Button: stesso comportamento senza bordo)
-  .kp-btn.kp-btn-outline-#{$c},
+  // Text (solo Icon Button): senza sfondo né bordo
   .kp-btn.kp-btn-text-#{$c} {
     --bs-btn-color: #{kp-text-token($c)};
     --bs-btn-bg: transparent;
-    --bs-btn-border-color: var(--bs-#{$c});
-    --bs-btn-hover-color: var(--kp-color-white);
-    --bs-btn-hover-bg: var(--bs-#{$c});
-    --bs-btn-hover-border-color: var(--bs-#{$c});
-    --bs-btn-active-color: var(--kp-color-white);
-    --bs-btn-active-bg: var(--kp-button-#{$c}-active-bg);
-    --bs-btn-active-border-color: var(--kp-button-#{$c}-active-bg);
+    --bs-btn-border-color: transparent;
     --bs-btn-disabled-color: #{kp-text-token($c)};
     --bs-btn-disabled-bg: transparent;
-    --bs-btn-disabled-border-color: var(--bs-#{$c});
-  }
-  .kp-btn.kp-btn-text-#{$c} {
-    --bs-btn-border-color: transparent;
     --bs-btn-disabled-border-color: transparent;
-    // Hover e active tenui (come "subtle"): sfondo chiaro e testo sempre leggibile, senza il riempimento pieno dell'outline
+    // Hover e active tenui (come "subtle"): sfondo chiaro e testo sempre leggibile, senza riempimento pieno
     --bs-btn-hover-color: var(--bs-#{$c}-text-emphasis);
     --bs-btn-hover-bg: var(--bs-#{$c}-bg-subtle);
     --bs-btn-hover-border-color: var(--bs-#{$c}-border-subtle);

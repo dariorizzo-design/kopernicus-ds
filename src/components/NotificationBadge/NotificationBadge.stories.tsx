@@ -71,10 +71,10 @@ export const SuiBottoni: Story = {
   name: 'Sui bottoni',
   render: () => (
     <div className="d-flex align-items-center gap-4">
-      <Button variant="outline" color="secondary" notification={3}>Value 1</Button>
-      <Button variant="outline" color="secondary" notification="dot">Value 2</Button>
-      <IconButton icon={Bell} label="Notifiche" variant="outline" color="secondary" notification={12} />
-      <IconButton icon={Mail} label="Messaggi" variant="outline" color="secondary" notification="dot" />
+      <Button variant="subtle" color="secondary" notification={3}>Value 1</Button>
+      <Button variant="subtle" color="secondary" notification="dot">Value 2</Button>
+      <IconButton icon={Bell} label="Notifiche" variant="subtle" color="secondary" notification={12} />
+      <IconButton icon={Mail} label="Messaggi" variant="subtle" color="secondary" notification="dot" />
     </div>
   ),
 };

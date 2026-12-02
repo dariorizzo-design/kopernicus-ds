@@ -180,7 +180,7 @@ export function Modal({
         <div className="kp-modal__footer">
           {footer ?? (
             <>
-              <Button color="secondary" variant="outline" onClick={onClose} data-kp-autofocus={isDelete || undefined}>
+              <Button color="secondary" variant="subtle" onClick={onClose} data-kp-autofocus={isDelete || undefined}>
                 {cancelLabel}
               </Button>
               <Button color={isDelete ? 'danger' : 'primary'} onClick={onConfirm}>

@@ -4,7 +4,7 @@ import { buttonClassName, ButtonNotification, ICON_SIZE, type ButtonColor, type 
 import { notificationText } from '../NotificationBadge/NotificationBadge';
 import { Tooltip, type TooltipPlacement } from '../Tooltip/Tooltip';
 
-export type IconButtonVariant = 'solid' | 'outline' | 'subtle' | 'text';
+export type IconButtonVariant = 'solid' | 'subtle' | 'text';
 
 // Le prop Figma sono nell'ordine del pannello Figma: Storybook mostra i controlli in quest'ordine.
 export interface IconButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'color' | 'children' | 'disabled'> {

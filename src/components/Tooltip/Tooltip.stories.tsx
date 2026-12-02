@@ -72,7 +72,7 @@ export const Lati: Story = {
     <div className="d-flex align-items-center" style={{ gap: 96 }}>
       {PLACEMENTS.map(placement => (
         <Tooltip key={placement} text={text} placement={placement} open>
-          <Button variant="outline" color="secondary">{placement}</Button>
+          <Button variant="subtle" color="secondary">{placement}</Button>
         </Tooltip>
       ))}
     </div>
@@ -92,7 +92,7 @@ export const SuIconButton: Story = {
   render: () => (
     <div className="d-flex gap-2">
       <IconButton icon={Plus} label="Aggiungi" />
-      <IconButton icon={Pencil} label="Modifica" variant="outline" color="secondary" />
+      <IconButton icon={Pencil} label="Modifica" variant="subtle" color="secondary" />
       <IconButton icon={Trash2} label="Elimina" variant="text" color="danger" />
     </div>
   ),

@@ -137,7 +137,7 @@ function Procedura({ orientation }: { orientation: StepperOrientation }) {
     <div className="d-flex flex-column gap-4" style={{ width: orientation === 'horizontal' ? 720 : 280, maxWidth: '100%' }}>
       <Stepper label="Nuova richiesta" steps={STEPS} current={passo} orientation={orientation} onStepClick={setPasso} />
       <div className="d-flex gap-2">
-        <Button variant="outline" disabled={passo === 0} onClick={() => setPasso(p => p - 1)}>Indietro</Button>
+        <Button variant="subtle" disabled={passo === 0} onClick={() => setPasso(p => p - 1)}>Indietro</Button>
         <Button disabled={passo === STEPS.length} onClick={() => setPasso(p => p + 1)}>{passo >= STEPS.length - 1 ? 'Concludi' : 'Avanti'}</Button>
       </div>
     </div>

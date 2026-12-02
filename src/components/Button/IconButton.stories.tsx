@@ -8,7 +8,7 @@ import { devDocs, hideFromControls } from '../../storybook/devDocs';
 
 const icons = { ArrowRight, Bell, Calendar, Pencil, Plus, Trash2, X };
 const COLORS: ButtonColor[] = ['primary', 'secondary', 'success', 'danger'];
-const VARIANTS: IconButtonVariant[] = ['solid', 'outline', 'subtle', 'text'];
+const VARIANTS: IconButtonVariant[] = ['solid', 'subtle', 'text'];
 const SIZES: ButtonSize[] = ['xs', 'sm', 'md', 'lg'];
 
 /** IconButton con il controllo State di Figma: default / disabled (hover, active e focus li gestisce il browser). */
@@ -35,7 +35,7 @@ const meta = {
     icon: { name: 'Icon', description: 'Icona del bottone.', options: Object.keys(icons), mapping: icons, control: { type: 'select' } },
     notification: { name: 'Notification', description: 'Numero nel badge di notifica (0 = nascosto). In Figma: Show Notification.', control: { type: 'number', min: 0 } },
     color: { name: 'Color', description: 'Colore.', control: { type: 'select' }, options: COLORS },
-    variant: { name: 'Style', description: 'Stile: pieno, contorno, tenue o testo (senza bordo né sfondo).', control: { type: 'select' }, options: VARIANTS },
+    variant: { name: 'Style', description: 'Stile: pieno, tenue o testo (senza bordo né sfondo).', control: { type: 'select' }, options: VARIANTS },
     size: { name: 'Size', description: 'Taglia.', control: { type: 'select' }, options: SIZES },
     state: { name: 'State', description: 'Stato del bottone. Hover, active e focus li gestisce il browser.', control: { type: 'select' }, options: ['default', 'disabled'] },
     ...hideFromControls('disabled', 'type', 'onClick', 'label', 'notificationLabel', 'tooltip', 'tooltipPlacement'),
@@ -98,7 +98,7 @@ export const Taglie: Story = {
 export const ConNotifica: Story = {
   tags: ['!dev'],
   name: 'Con notifica',
-  args: { icon: Bell, label: 'Notifiche', variant: 'outline', color: 'secondary', notification: 2 },
+  args: { icon: Bell, label: 'Notifiche', variant: 'subtle', color: 'secondary', notification: 2 },
 };
 
 export const InterazioneNomeAccessibile: Story = {

@@ -69,7 +69,7 @@ test('footer: Annulla outline secondary e conferma primary a destra, 8 px tra i 
   const [def, del] = [...el.querySelectorAll('.kp-modal__footer')];
   const [cancel, confirm] = [...def.querySelectorAll('button')];
   expect([cancel.textContent, confirm.textContent]).toEqual(['Annulla', 'Salva']);
-  expect(cancel.className).toContain('kp-btn-outline-secondary');
+  expect(cancel.className).toContain('kp-btn-subtle-secondary');
   expect(confirm.className).toContain('kp-btn-solid-primary');
   expect(confirm.getBoundingClientRect().left - cancel.getBoundingClientRect().right).toBe(8);
   expect(def.getBoundingClientRect().right - confirm.getBoundingClientRect().right).toBe(16); // padding del piede
