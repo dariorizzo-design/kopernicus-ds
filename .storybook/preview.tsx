@@ -16,7 +16,7 @@ const preview: Preview = {
       // Sidebar in cartelle: prima le linee guida e la base, poi i componenti per famiglia; dentro ogni cartella, ordine alfabetico
       storySort: {
         method: 'alphabetical',
-        order: ['Componenti', ['Form', ['Linee guida', 'Base'], 'Azioni', 'Navigazione', 'Feedback', 'Dati e contenuti', 'Calendario']],
+        order: ['Fondamenti', 'Componenti', ['Form', ['Linee guida', 'Base'], 'Azioni', 'Navigazione', 'Feedback', 'Dati e contenuti', 'Calendario']],
       },
     },
     controls: {
