@@ -2,12 +2,12 @@
 // Barra alta 47 px: padding verticale 8, 16 px tra i gruppi. Da sinistra: freccia, titolo e freccia (8 px tra loro),
 // "Oggi" (subtle secondary sm), spazio flessibile, select della vista (sm, 104 px) e bottone d'azione.
 // Sotto i 640 px "Oggi" passa a destra, accanto alla select (vedi in fondo).
-// Titolo: h5, 20 px medium, interlinea 1.2, body-color.
+// Titolo: h5, 20 px normal, interlinea 1.2, body-color.
 // Riga dei giorni (Calendar Weekdays): testo sm secondary-color, maiuscola iniziale; nella griglia sfondo tertiary-bg e bordo sotto.
 
 .kp-cal-header { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); align-items: center; padding: var(--kp-spacer-2) 0; }
 .kp-cal-header__nav { display: flex; gap: var(--kp-spacer-2); align-items: center; }
-.kp-cal-header__title { margin: 0; font-size: var(--kp-font-size-h5, 1.25rem); font-weight: var(--kp-font-weight-medium); line-height: 1.2; color: var(--bs-body-color); }
+.kp-cal-header__title { margin: 0; font-size: var(--kp-font-size-h5, 1.25rem); font-weight: var(--kp-font-weight-normal); line-height: 1.2; color: var(--bs-body-color); }
 .kp-cal-header__spacer { flex: 1 1 0; min-width: 0; }
 .kp-cal-header .kp-cal-header__view { width: 6.5rem; } // 104 px, come in Figma
 

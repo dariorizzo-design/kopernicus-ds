@@ -49,3 +49,20 @@ test('Oggi riporta al giorno corrente', async () => {
   await userEvent.click([...el.querySelectorAll('button')].find(b => b.textContent === 'Oggi')!);
   expect(title(el)).toBe('Novembre 2026');
 });
+
+test('selezione multipla: ogni click aggiunge o toglie un giorno, anche passati, futuri e di un altro mese; Maiusc seleziona l\'intervallo', async () => {
+  const seen: string[][] = [];
+  const el = await mount({ selectionMode: 'multiple', onSelectedDatesChange: d => seen.push(d) });
+  const day = (label: string) => [...el.querySelectorAll<HTMLElement>('.kp-day-tile__num')].find(b => b.getAttribute('aria-label')!.startsWith(label))!;
+  await userEvent.click(day('3 novembre')); // passato
+  await userEvent.click(day('30 novembre')); // futuro
+  await userEvent.click(day('31 ottobre')); // altro mese
+  expect(seen.at(-1)).toEqual(['2026-10-31', '2026-11-03', '2026-11-30']);
+  expect(el.querySelectorAll('.kp-day-tile-selected')).toHaveLength(3);
+  await userEvent.click(day('3 novembre')); // toglie
+  expect(seen.at(-1)).toEqual(['2026-10-31', '2026-11-30']);
+  await userEvent.keyboard('{Shift>}');
+  await userEvent.click(day('10 novembre')); // ultimo cliccato: 3 (tolto) -> parte da 3? l'ancora è 3 novembre
+  await userEvent.keyboard('{/Shift}');
+  expect(seen.at(-1)).toEqual(['2026-10-31', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07', '2026-11-08', '2026-11-09', '2026-11-10', '2026-11-30']);
+});

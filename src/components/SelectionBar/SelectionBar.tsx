@@ -12,17 +12,17 @@ export interface SelectionBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   actionLabel?: string;
   /** Icona Lucide a sinistra del testo dell'azione. */
   actionIcon?: LucideIcon;
-  /** Testo del link che annulla la selezione (Figma: Cancel): predefinito "Annulla selezione". */
+  /** Testo del bottone che annulla la selezione (Figma: Cancel, Button text secondary): predefinito "Annulla selezione". */
   cancelLabel?: string;
   /** Click sull'azione principale. */
   onAction?: () => void;
-  /** Annulla la selezione: click sul link oppure tasto Esc. */
+  /** Annulla la selezione: click sul bottone oppure tasto Esc. */
   onCancel?: () => void;
 }
 
 /**
  * Barra delle azioni di gruppo (Figma: Selection Bar), da mostrare quando uno o più elementi sono selezionati
- * (giorni del calendario, righe di una tabella, voci di un elenco). A sinistra il conteggio, poi il link che annulla
+ * (giorni del calendario, righe di una tabella, voci di un elenco). A sinistra il conteggio, poi il bottone secondario che annulla
  * la selezione e l'azione principale. Anche il tasto Esc annulla la selezione. Il posizionamento (per esempio fissa in
  * basso) lo decide chi la usa.
  */
@@ -46,7 +46,7 @@ export function SelectionBar({ count, label, actionLabel = 'Applica', actionIcon
   return (
     <div role="region" aria-label="Azioni sulla selezione" {...rest} className={['kp-selection-bar', className].filter(Boolean).join(' ')}>
       <span role="status" className="kp-selection-bar__count">{label ?? (count === 1 ? '1 elemento selezionato' : `${count} elementi selezionati`)}</span>
-      <Button variant="link" size="sm" className="kp-selection-bar__cancel" onClick={onCancel}>{cancelLabel}</Button>
+      <Button variant="text" color="secondary" size="sm" className="kp-selection-bar__cancel" onClick={onCancel}>{cancelLabel}</Button>
       <Button size="sm" iconLeft={actionIcon} onClick={onAction}>{actionLabel}</Button>
     </div>
   );

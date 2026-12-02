@@ -37,10 +37,13 @@ const meta = {
     devDocs: devDocs(
       [
         ['absences', 'Assenze `{ date, type, hours?, start?, end?, status? }`: `type` è sede, smart, malattia, permesso, ferie, trasferta o daGiustificare; `hours` sono le ore del permesso nel chip ("14–16"); `status` è approved (predefinito), pending (in attesa) o rejected (rifiutata).'],
-        ['holidays', 'Giorni festivi: una data ("AAAA-MM-GG") o `{ date, name }` con il nome della festività. Numero e nome in rosso.'],
+        ['holidays', 'Giorni festivi: una data ("AAAA-MM-GG") o `{ date, name }` con il nome della festività. Numero e nome in rosso, senza fondo rosso.'],
+        ['overflow', 'Cosa fare se le assenze di un giorno non entrano nella tessera: `grow` (predefinito) la tessera si allunga; `more` la tessera prende l\'altezza che il contenitore le lascia, mostra almeno un chip e nasconde gli altri dietro "+N altri" (o "+N" accanto al numero se non c\'è posto sotto). Dai al calendario un contenitore con altezza e scorre solo se le righe scendono sotto 68 px.'],
+        ['headerAction', 'Bottone d\'azione a destra nell\'intestazione, per esempio `<Button size="sm" iconLeft={CalendarCheck}>Giustifica</Button>`.'],
         ['unjustifiedDays', 'Giorni non giustificati ("AAAA-MM-GG"), per esempio con una richiesta rifiutata: sfondo giallo. I giorni con un chip "Da giustificare" lo sono già.'],
         ['date, defaultDate, onDateChange', 'Mese mostrato, qualsiasi giorno del mese (controllato o iniziale) e funzione chiamata al cambio. Predefinito: oggi.'],
         ['selectedDate', 'Giorno selezionato ("AAAA-MM-GG"): bordo primary. Se lo passi lo decidi tu; altrimenti si seleziona al click (`defaultSelectedDate` per quello iniziale, `onSelectedDateChange` per saperlo).'],
+        ['selectionMode, selectedDates, onSelectedDatesChange', 'Con `selectionMode="multiple"` ogni click aggiunge o toglie un giorno e Maiusc + click aggiunge l\'intervallo dall\'ultimo giorno cliccato. Tutti i giorni mostrati sono selezionabili (passati, futuri, con o senza assenze, anche di un altro mese). `selectedDates` (o `defaultSelectedDates`) è l\'elenco "AAAA-MM-GG"; mostra una Selection Bar quando non è vuoto.'],
         ['onDayClick', 'Chiamata con la data al click su un giorno (su tutta la tessera, non sui chip). Con questa funzione le tessere hanno cursore a mano e hover.'],
         ['today, locale', 'Data di oggi (predefinita: quella del computer) e lingua (predefinita: italiano).'],
       ],

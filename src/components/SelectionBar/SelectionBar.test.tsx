@@ -21,11 +21,14 @@ afterEach(() => {
 });
 const css = (el: Element) => getComputedStyle(el);
 
-test('misure e stile come in Figma: alta 49 px, raggio 8, bordo, ombra e padding 8/16', async () => {
+test('misure e stile come in Figma: alta 49 px, raggio 16 (concentrico ai bottoni), bordo, ombra e padding 8/16', async () => {
   const el = await mount();
   const bar = el.querySelector('.kp-selection-bar')!;
   expect(bar.getBoundingClientRect().height).toBeCloseTo(49, 0);
-  expect(css(bar).borderTopLeftRadius).toBe('8px');
+  expect(css(bar).borderTopLeftRadius).toBe('16px');
+  // Concentrico: raggio della barra = raggio dei bottoni (8) + padding a destra (8)
+  const button = bar.querySelector('button:last-of-type')!;
+  expect(parseFloat(css(bar).borderTopLeftRadius)).toBe(parseFloat(css(button).borderTopLeftRadius) + parseFloat(css(bar).paddingRight));
   expect(css(bar).backgroundColor).toBe('rgb(255, 255, 255)');
   expect(css(bar).borderTopColor).toBe('rgb(222, 226, 230)');
   expect(css(bar).boxShadow).not.toBe('none');
@@ -43,7 +46,7 @@ test('conteggio al singolare e al plurale; con 0 non compare', async () => {
   expect(el.querySelector('.kp-selection-bar')).toBeNull();
 });
 
-test('azione primary e link annulla: click e testi personalizzati', async () => {
+test('azione primary e bottone annulla secondary: click e testi personalizzati', async () => {
   const onAction = vi.fn();
   const onCancel = vi.fn();
   const el = await mount({ onAction, onCancel, actionLabel: 'Giustifica' });
@@ -51,7 +54,8 @@ test('azione primary e link annulla: click e testi personalizzati', async () => 
   expect(cancel.textContent).toBe('Annulla selezione');
   expect(action.textContent).toBe('Giustifica');
   expect(css(action).backgroundColor).toBe('rgb(13, 110, 253)');
-  expect(css(cancel).color).toBe('rgb(176, 42, 55)'); // annulla: link distruttivo
+  expect(css(cancel).color).toBe('rgb(73, 80, 87)'); // annulla: text secondary, non rosso
+  expect(css(cancel).backgroundColor).toBe('rgba(0, 0, 0, 0)'); // senza sfondo
   await userEvent.click(action);
   expect(onAction).toHaveBeenCalledTimes(1);
   await userEvent.click(cancel);

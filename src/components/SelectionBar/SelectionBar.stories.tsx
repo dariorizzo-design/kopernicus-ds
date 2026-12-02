@@ -23,7 +23,7 @@ const meta = {
         ['count', 'Numero di elementi selezionati: "1 elemento selezionato", "3 elementi selezionati". Con 0 la barra non compare.'],
         ['label', 'Testo del conteggio al posto di quello predefinito.'],
         ['actionLabel, actionIcon', 'Testo (predefinito "Applica") e icona Lucide dell\'azione principale.'],
-        ['cancelLabel', 'Testo del link che annulla la selezione (predefinito "Annulla selezione").'],
+        ['cancelLabel', 'Testo del bottone che annulla la selezione (predefinito "Annulla selezione").'],
         ['onAction', 'Chiamata al click sull\'azione principale.'],
         ['onCancel', 'Chiamata al click su "Annulla selezione" e premendo Esc (se nessun altro elemento ha già gestito il tasto).'],
         ['className, ...', 'Gli altri attributi del `<div>`. La barra non si posiziona da sola: per tenerla fissa in basso usa `position: fixed` o un contenitore.'],
@@ -37,7 +37,7 @@ const meta = {
   />
 )}`,
     ),
-    docs: { description: { component: 'Barra delle azioni di gruppo (Figma: **Selection Bar**), da mostrare quando uno o più elementi sono selezionati: giorni del calendario presenze, righe di una tabella, voci di un elenco. Conteggio a sinistra, link rosso "Annulla selezione" (anche con il tasto Esc) e azione principale, che è un Button primary sm: cambia testo e icona. L\'annuncio per gli screen reader avviene quando cambia il conteggio.' } },
+    docs: { description: { component: 'Barra delle azioni di gruppo (Figma: **Selection Bar**), da mostrare quando uno o più elementi sono selezionati: giorni del calendario presenze, righe di una tabella, voci di un elenco. Conteggio a sinistra, bottone secondario "Annulla selezione" (anche con il tasto Esc) e azione principale, che è un Button primary sm: cambia testo e icona. L\'annuncio per gli screen reader avviene quando cambia il conteggio.' } },
   },
   render: a => <SelectionBar count={a.count} actionLabel={a.actionLabel} cancelLabel={a.cancelLabel} onAction={a.onAction} onCancel={a.onCancel} />,
 } satisfies Meta<Args>;

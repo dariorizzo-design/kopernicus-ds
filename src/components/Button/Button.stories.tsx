@@ -9,7 +9,7 @@ const icons = { Nessuna: undefined, ArrowRight, Calendar, Check, Download, Penci
 const iconControl = { options: Object.keys(icons), mapping: icons, control: { type: 'select' as const } };
 
 const COLORS: ButtonColor[] = ['primary', 'secondary', 'success', 'danger'];
-const VARIANTS: ButtonVariant[] = ['solid', 'subtle', 'link'];
+const VARIANTS: ButtonVariant[] = ['solid', 'subtle', 'text', 'link'];
 const SIZES: ButtonSize[] = ['xs', 'sm', 'md', 'lg'];
 
 /** Button con il controllo State di Figma: default / disabled (hover, active e focus li gestisce il browser). */
@@ -39,7 +39,7 @@ const meta = {
     iconRight: { ...iconControl, name: 'Icon Right', description: 'Icona a destra del testo.' },
     notification: { name: 'Notification', description: 'Numero nel badge di notifica (0 = nascosto). In Figma: Show Notification.', control: { type: 'number', min: 0 } },
     color: { name: 'Color', description: 'Colore. Con Style = link si usa sempre il colore dei link.', control: { type: 'select' }, options: COLORS },
-    variant: { name: 'Style', description: 'Stile: pieno, tenue o link.', control: { type: 'select' }, options: VARIANTS },
+    variant: { name: 'Style', description: 'Stile: pieno, tenue, testo (senza sfondo né bordo, hover tenue) o link.', control: { type: 'select' }, options: VARIANTS },
     size: { name: 'Size', description: 'Taglia.', control: { type: 'select' }, options: SIZES },
     state: { name: 'State', description: 'Stato del bottone. Hover, active e focus li gestisce il browser.', control: { type: 'select' }, options: ['default', 'disabled'] },
     ...hideFromControls('disabled', 'type', 'onClick', 'notificationLabel'),

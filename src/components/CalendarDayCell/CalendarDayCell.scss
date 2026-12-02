@@ -3,7 +3,8 @@
 // Aspetto grid: celle con bordo interno, alta almeno 112 px (56 su mobile); selezionato: bordo primary.
 // Aspetto tile: tessera con raggio employee-calendar/tile-radius, bordo body-border-color;
 //   weekend secondary-bg, non giustificato event/yellow/bg, altro mese tertiary-bg, selezionato bordo primary.
-// Festivo: sfondo event/red/bg (rosso chiaro); il numero e il nome della festività (accanto al numero) sono in event/red/text.
+// Festivo: numero e nome della festività (accanto al numero) in event/red/text; nella griglia lo sfondo è event/red/bg (rosso chiaro),
+// nella tessera non cambia lo sfondo (bianco o grigio del weekend).
 
 // Hover (cella interattiva o stato forzato): velo del 6% di body-color sopra lo sfondo, qualunque sia (weekend, non giustificato...).
 .kp-day-tile { --kp-day-hover-overlay: color-mix(in srgb, var(--bs-body-color) 6%, transparent); }
@@ -38,8 +39,7 @@
 // Nella griglia il weekend è tertiary-bg e l'altro mese cambia solo il colore del numero (come in Figma).
 .kp-day-tile.kp-day-tile-weekend.kp-day-tile-grid { background-color: var(--bs-tertiary-bg); }
 .kp-day-tile.kp-day-tile-weekend.kp-day-tile-tile { background-color: var(--bs-secondary-bg); border-color: var(--bs-secondary-bg); }
-// Festivo: sfondo event/red/bg, anche nel weekend
-.kp-day-tile.kp-day-tile-holiday.kp-day-tile-tile,
+// Festivo nella griglia: sfondo event/red/bg, anche nel weekend (la tessera ha solo il testo rosso)
 .kp-day-tile.kp-day-tile-holiday.kp-day-tile-grid { background-color: var(--kp-event-red-bg); }
 // Non giustificato: sfondo event/yellow/bg; i chip di richiesta rifiutata
 // al suo interno diventano gialli (testo e icona event/yellow/text).

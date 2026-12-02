@@ -50,15 +50,30 @@
   .page { flex: 1 1 auto; }
   .page__calendar { flex: 1 1 auto; display: flex; flex-direction: column; }
   .page__calendar .kp-emp-cal { flex: 1 1 auto; }
-  .page__calendar .kp-emp-cal__grid { flex: 1 1 auto; }
-  // Le righe si dividono lo spazio; le tessere si adattano allo spazio che hanno (chip, "+N altri" o solo il numero); la riga non scende sotto i 68 px (numero, padding e almeno un chip), sotto la pagina scorre
-  .page__calendar .kp-emp-cal__row { flex: 1 1 0; min-height: 68px; }
-  .page__calendar .kp-day-tile.kp-day-tile-tile { min-height: 0; }
 }
 
-// Prova: i giorni festivi hanno solo il testo rosso (numero e nome), senza fondo rosso: restano il bianco o il grigio del weekend
-.page__calendar .kp-day-tile.kp-day-tile-holiday.kp-day-tile-tile { background-color: var(--bs-body-bg); }
-.page__calendar .kp-day-tile.kp-day-tile-holiday.kp-day-tile-weekend.kp-day-tile-tile { background-color: var(--bs-secondary-bg); }
+// Selection Bar: posizionata dal componente FloatingBar vicino all'ultimo giorno cliccato
+.floating-bar { position: fixed; z-index: 20; }
 
-// Prova: il titolo del mese nell'intestazione del calendario un peso in meno (da medium a normal)
-.page__calendar .kp-cal-header__title { font-weight: var(--kp-font-weight-normal); }
+// Prova (variante A): Selection Bar invertita, fondo scuro e testo chiaro; "Giustifica" resta il bottone primary (blu)
+.floating-bar .kp-selection-bar {
+  color: var(--bs-body-bg);
+  background-color: var(--bs-body-color);
+  border-color: var(--bs-body-color);
+}
+.floating-bar .kp-selection-bar .kp-selection-bar__cancel.kp-btn-text-secondary {
+  --bs-btn-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  --bs-btn-hover-bg: rgb(255 255 255 / 12%);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--bs-body-bg);
+  --bs-btn-active-bg: rgb(255 255 255 / 20%);
+  --bs-btn-active-border-color: transparent;
+}
+
+// Comparsa della barra: sale di 10 px e si schiarisce in 180 ms (spenta con "riduci movimento"); alla chiusura sparisce subito
+@keyframes floating-bar-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.floating-bar { animation: floating-bar-in 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .floating-bar { animation: none; }
+}

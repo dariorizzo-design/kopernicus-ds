@@ -14,7 +14,7 @@ export interface CalendarDayCellProps {
   today?: boolean;
   /** Stato: sabato o domenica (grigio pieno nella tessera). */
   weekend?: boolean;
-  /** Stato: giorno festivo (Figma: State = holiday): sfondo rosso chiaro, numero e nome in rosso. */
+  /** Stato: giorno festivo (Figma: State = holiday): numero e nome in rosso; nella griglia anche sfondo rosso chiaro, nella tessera lo sfondo non cambia. */
   holiday?: boolean;
   /** Nome della festività, mostrato accanto al numero con `holiday` (es. "Ognissanti"). Sotto i 640 px si nasconde ma resta nel nome accessibile. */
   holidayName?: string;
@@ -91,7 +91,7 @@ export function CalendarDayCell({
     className,
   ];
   return (
-    <div role="gridcell" aria-selected={selected || undefined} aria-disabled={disabled || undefined} className={classes.filter(Boolean).join(' ')} onClick={handleClick}>
+    <div role="gridcell" data-date={date} aria-selected={selected || undefined} aria-disabled={disabled || undefined} className={classes.filter(Boolean).join(' ')} onClick={handleClick}>
       <div className="kp-day-tile__header">
         <button
           type="button"

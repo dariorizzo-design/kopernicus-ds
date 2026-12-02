@@ -48,13 +48,17 @@ test('griglia: weekend tertiary-bg, altro mese solo numero secondario (sfondo in
   expect(css(outside.querySelector('button')!).color).toBe('rgba(33, 37, 41, 0.75)');
 });
 
-test('tessera: raggio del token, weekend grigio pieno, festivo rosso chiaro', async () => {
+test('tessera: raggio del token, weekend grigio pieno, festivo senza fondo rosso', async () => {
   const tile = await mount({ appearance: 'tile' });
   expect(css(tile).borderTopLeftRadius).toBe('8px');
   const weekend = await mount({ appearance: 'tile', weekend: true });
   expect(css(weekend).backgroundColor).toBe('rgb(233, 236, 239)');
   const holiday = await mount({ appearance: 'tile', holiday: true });
-  expect(css(holiday).backgroundColor).toBe('rgb(248, 215, 218)');
+  expect(css(holiday).backgroundColor).toBe('rgb(255, 255, 255)');
+  const holidayWeekend = await mount({ appearance: 'tile', holiday: true, weekend: true });
+  expect(css(holidayWeekend).backgroundColor).toBe('rgb(233, 236, 239)');
+  const holidayGrid = await mount({ appearance: 'grid', holiday: true });
+  expect(css(holidayGrid).backgroundColor).toBe('rgb(248, 215, 218)'); // nella griglia il fondo resta rosso chiaro
 });
 
 test('altro mese, tessera: sfondo tenue e testo secondario, senza opacità', async () => {
@@ -71,9 +75,9 @@ test('nome accessibile con la data e "(festivo)"; disabilitata non si clicca', a
   expect(cell.getAttribute('aria-disabled')).toBe('true');
 });
 
-test('festivo: sfondo rosso chiaro, numero e nome della festività in rosso', async () => {
+test('festivo (tessera): numero e nome della festività in rosso, senza fondo rosso', async () => {
   const cell = await mount({ appearance: 'tile', holiday: true, holidayName: 'Ognissanti' });
-  expect(css(cell).backgroundColor).toBe('rgb(248, 215, 218)');
+  expect(css(cell).backgroundColor).toBe('rgb(255, 255, 255)');
   expect(css(cell.querySelector('.kp-day-tile__num')!).color).toBe('rgb(176, 42, 55)');
   const label = cell.querySelector('.kp-day-tile__holiday-name')!;
   expect(label.textContent).toBe('Ognissanti');

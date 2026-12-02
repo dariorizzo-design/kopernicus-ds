@@ -5,7 +5,7 @@
 // Differenze rispetto a Bootstrap (decise nel DS):
 // - focus: anello pieno 2px staccato di 2px (focus/ring-color), non l'alone trasparente;
 // - nessuna variante outline: al suo posto c'è subtle;
-// - text (Icon Button): senza sfondo né bordo; hover e active tenui come "subtle", non il riempimento pieno;
+// - text (Button e Icon Button): senza sfondo né bordo; hover e active tenui come "subtle", non il riempimento pieno;
 // - link: nessuna sottolineatura, solo in hover;
 // - subtle: variante in più (sfondo *-bg-subtle); hover/active cambiano il bordo, non lo sfondo.
 
@@ -86,7 +86,7 @@ $kp-btn-sizes: (
     --bs-btn-disabled-border-color: var(--bs-#{$c});
   }
 
-  // Text (solo Icon Button): senza sfondo né bordo
+  // Text (Button e Icon Button): senza sfondo né bordo
   .kp-btn.kp-btn-text-#{$c} {
     --bs-btn-color: #{kp-text-token($c)};
     --bs-btn-bg: transparent;

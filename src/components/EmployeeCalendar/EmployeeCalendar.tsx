@@ -80,6 +80,16 @@ export interface EmployeeCalendarProps {
   selectedDate?: ISODate;
   defaultSelectedDate?: ISODate;
   onSelectedDateChange?: (date: ISODate | undefined) => void;
+  /**
+   * Selezione: `single` (predefinito) un giorno alla volta; `multiple` ogni click aggiunge o toglie un giorno e
+   * Maiusc + click aggiunge l'intervallo dall'ultimo giorno cliccato. Tutti i giorni mostrati sono selezionabili
+   * (passati, futuri, con o senza assenze, anche di un altro mese).
+   */
+  selectionMode?: 'single' | 'multiple';
+  /** Giorni selezionati con `selectionMode="multiple"` ("AAAA-MM-GG"). Se li passi li decidi tu; altrimenti si gestiscono da soli. */
+  selectedDates?: ISODate[];
+  defaultSelectedDates?: ISODate[];
+  onSelectedDatesChange?: (dates: ISODate[]) => void;
   /** Click su un giorno (su tutta la tessera, non sui chip). Le tessere sono sempre interattive: hover e selezione al click. */
   onDayClick?: (date: ISODate) => void;
   locale?: string;
@@ -105,6 +115,10 @@ export function EmployeeCalendar({
   selectedDate: selectedProp,
   defaultSelectedDate,
   onSelectedDateChange,
+  selectionMode = 'single',
+  selectedDates: selectedDatesProp,
+  defaultSelectedDates = [],
+  onSelectedDatesChange,
   onDayClick,
   locale = 'it-IT',
   headerAction,
@@ -116,7 +130,32 @@ export function EmployeeCalendar({
   const date = dateProp ?? innerDate;
   const [innerSelected, setInnerSelected] = useState<ISODate | undefined>(defaultSelectedDate);
   const selectedDate = selectedProp ?? innerSelected;
+  const multiple = selectionMode === 'multiple';
+  const [innerDates, setInnerDates] = useState<ISODate[]>(defaultSelectedDates);
+  const selectedDates = selectedDatesProp ?? innerDates;
+  const selectedSet = new Set(selectedDates);
+  const anchor = useRef<ISODate | undefined>(undefined); // ultimo giorno cliccato, da cui parte l'intervallo con Maiusc
+  const shift = useRef(false);
+  const setSelectedDates = (dates: ISODate[]) => {
+    if (selectedDatesProp === undefined) setInnerDates(dates);
+    onSelectedDatesChange?.(dates);
+  };
   const handleDayClick = (d: ISODate) => {
+    if (multiple) {
+      if (shift.current && anchor.current) {
+        // Intervallo dall'ultimo giorno cliccato a questo, tra i giorni mostrati
+        const shown = weeks.flat();
+        const a = shown.indexOf(anchor.current);
+        const b = shown.indexOf(d);
+        const range = a >= 0 && b >= 0 ? shown.slice(Math.min(a, b), Math.max(a, b) + 1) : [d];
+        setSelectedDates([...new Set([...selectedDates, ...range])].sort());
+      } else {
+        setSelectedDates(selectedSet.has(d) ? selectedDates.filter(x => x !== d) : [...selectedDates, d].sort());
+      }
+      anchor.current = d;
+      onDayClick?.(d);
+      return;
+    }
     const next = d === selectedDate ? undefined : d; // secondo click sullo stesso giorno: deseleziona
     if (selectedProp === undefined) setInnerSelected(next);
     onSelectedDateChange?.(next);
@@ -135,7 +174,7 @@ export function EmployeeCalendar({
 
   /** Tessera di un giorno con le sue assenze; `index` è la posizione nella settimana (5 e 6 = weekend). */
   const cell = (d: ISODate, index: number, outside = false) => (
-    <CalendarDayCell key={d} date={d} appearance="tile" locale={locale} today={d === today} weekend={index >= 5} holiday={holidayNames.has(d)} holidayName={holidayNames.get(d)} unjustified={unjustifiedSet.has(d)} selected={d === selectedDate} outside={outside} onDayClick={handleDayClick}>
+    <CalendarDayCell key={d} date={d} appearance="tile" locale={locale} today={d === today} weekend={index >= 5} holiday={holidayNames.has(d)} holidayName={holidayNames.get(d)} unjustified={unjustifiedSet.has(d)} selected={multiple ? selectedSet.has(d) : d === selectedDate} outside={outside} onDayClick={handleDayClick}>
       {!outside && (() => {
         const chips = absences.filter(a => a.date === d).map(a => <AbsenceChip key={`${a.type}-${a.hours ?? ''}`} type={a.type} hours={a.hours} status={a.status} data-chip="" />);
         return overflow === 'more' ? <DayAbsences onMore={() => handleDayClick(d)}>{chips}</DayAbsences> : chips;
@@ -144,7 +183,7 @@ export function EmployeeCalendar({
   );
 
   return (
-    <div className="kp-emp-cal">
+    <div className={['kp-emp-cal', overflow === 'more' && 'kp-emp-cal-fit'].filter(Boolean).join(' ')}>
       <CalendarHeader
         title={title}
         previousLabel="Mese precedente"
@@ -154,7 +193,7 @@ export function EmployeeCalendar({
         onToday={() => setDate(today)}
         action={headerAction}
       />
-      <div className="kp-emp-cal__grid" role="grid" aria-label={title}>
+      <div className="kp-emp-cal__grid" role="grid" aria-label={title} aria-multiselectable={multiple || undefined} onClickCapture={e => { shift.current = e.shiftKey; }}>
         <CalendarWeekdays week={weeks[0]} appearance="tile" locale={locale} />
         {weeks.map(week => (
           <div key={week[0]} className="kp-emp-cal__row" role="row">
