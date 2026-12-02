@@ -21,9 +21,12 @@ afterEach(() => {
 });
 const css = (el: Element) => getComputedStyle(el);
 
-test('chip: riga alta 25 px (bordo compreso) con sfondo tenue; ore a destra', async () => {
+test('chip: riga alta 29 px (bordo compreso), raggio 8 con sfondo tenue; ore a destra', async () => {
   const chip = await mount({ type: 'permesso', hours: '14–16' }, 40);
-  expect(chip.getBoundingClientRect().height).toBeCloseTo(25, 0);
+  expect(chip.getBoundingClientRect().height).toBeCloseTo(29, 0);
+  expect(getComputedStyle(chip).borderTopLeftRadius).toBe('8px');
+  expect(getComputedStyle(chip).paddingTop).toBe('3px'); // 4 px meno il bordo
+  expect(getComputedStyle(chip).paddingLeft).toBe('7px'); // 8 px meno il bordo
   expect(css(chip).backgroundColor).toBe('rgb(226, 217, 243)');
   expect(chip.querySelector('.kp-absence-chip__trailing')!.textContent).toBe('14–16');
   expect(chip.classList.contains('kp-absence-chip-block')).toBe(false);

@@ -1,5 +1,5 @@
 // Absence Chip del DS Kopernicus (Figma: Absence Chip / Attendance Chip).
-// Riga con padding 2/6, testo 14 px interlinea 1.5 (alta 25 px), titolo medium, raggio calendar/event-radius (4 px),
+// Riga con padding 4/8, testo 14 px interlinea 1.5 (alta 29 px), titolo medium, raggio 8 px (token border-radius lg),
 // 4 px tra icona e testo. Nessun bordo: solo sfondo e testo. Nessun hover: il click è del giorno.
 //   subtle: sfondo event/<colore>/bg, testo event/<colore>/text (grigio: body-secondary-bg e body-color-secondary);
 //   ghost ("Da giustificare"): senza sfondo né bordo, solo icona e testo event/yellow/text;
@@ -15,8 +15,8 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  // Padding 2/6 di Figma meno 1 px di bordo (trasparente, tratteggiato nello stato in attesa): l'altezza resta 25 px
-  padding: calc(var(--kp-spacer-0-5, 2px) - 1px) calc(var(--kp-spacer-1) + 1px);
+  // Padding 4/8 meno 1 px di bordo (trasparente, tratteggiato nello stato in attesa): l'altezza è 29 px
+  padding: calc(var(--kp-spacer-1) - 1px) calc(var(--kp-spacer-2) - 1px);
   margin: 0;
   font-family: inherit;
   font-size: var(--kp-font-size-sm);
@@ -24,7 +24,7 @@
   text-align: left;
   cursor: inherit;
   border: 1px solid transparent;
-  border-radius: var(--kp-calendar-event-radius);
+  border-radius: var(--kp-border-radius-lg);
 
   &:focus-visible {
     outline: 2px solid var(--kp-focus-ring-color);

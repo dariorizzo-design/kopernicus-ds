@@ -22,8 +22,8 @@
 // Senza posto sotto i chip il "+N" va in alto a destra, sulla riga del numero (posizionato sulla tessera, quindi non tagliato dall'elenco)
 .kp-emp-cal__more-corner { position: absolute; top: var(--kp-spacer-2); right: var(--kp-spacer-2); align-self: auto; line-height: 24px; }
 
-// overflow="more": il calendario si adatta all'altezza che gli dà il contenitore. Le righe si dividono lo spazio (minimo 68 px:
+// overflow="more": il calendario si adatta all'altezza che gli dà il contenitore. Le righe si dividono lo spazio (minimo 75 px:
 // numero, padding e un chip) e le tessere non hanno altezza minima propria; quello che non entra diventa "+N altri".
 .kp-emp-cal-fit .kp-emp-cal__grid { flex: 1 1 auto; }
-.kp-emp-cal-fit .kp-emp-cal__row { flex: 1 1 0; min-height: 68px; }
+.kp-emp-cal-fit .kp-emp-cal__row { flex: 1 1 0; min-height: 75px; }
 .kp-emp-cal-fit .kp-day-tile-tile { min-height: 0; }
