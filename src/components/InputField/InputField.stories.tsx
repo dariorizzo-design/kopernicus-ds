@@ -27,7 +27,7 @@ View.displayName = 'InputField';
 // Si mostra in Storybook per confrontarlo con la pagina Input Field di Figma.
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS, nell'ordine di Figma (niente `component`).
 const meta = {
-  title: 'Base/Input Field',
+  title: 'Componenti/Form/Base/Input Field',
   args: {
     placeholder: 'Placeholder',
     defaultValue: '',
