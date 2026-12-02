@@ -14,7 +14,7 @@ interface Args {
 // Pannello Controls: Total (Figma: Total) e, al posto del testo Range di Figma, la pagina e le righe per pagina
 // da cui l'intervallo si calcola.
 const meta = {
-  title: 'Componenti/Pagination',
+  title: 'Componenti/Navigazione/Pagination',
   args: {
     total: 4585,
     pageSize: 25,

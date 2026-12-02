@@ -23,7 +23,7 @@ function View({ label, showIcon, icon, ...props }: Args) {
 
 // Pannello Controls: proprietà di Figma, nell'ordine di Figma (Label, Show Icon, Icon, Color, Size).
 const meta = {
-  title: 'Componenti/Badge',
+  title: 'Componenti/Dati e contenuti/Badge',
   args: {
     label: 'Badge',
     showIcon: false,

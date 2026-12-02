@@ -23,7 +23,7 @@ function View({ selection, view, onChange }: Args) {
 
 // Pannello Controls: le proprietà di Figma (Selection, View).
 const meta = {
-  title: 'Componenti/Date Picker/Date Calendar',
+  title: 'Componenti/Form/Date Picker/Date Calendar',
   args: { selection: 'single', view: 'days', onChange: fn() },
   argTypes: {
     selection: { name: 'Selection', description: 'Un giorno (single) o un intervallo (range).', control: { type: 'select' }, options: ['single', 'range'] },

@@ -22,7 +22,7 @@ View.displayName = 'CheckboxGroup';
 
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS (Show Label in cima), più Items per gli esempi.
 const meta = {
-  title: 'Componenti/Checkbox Group',
+  title: 'Componenti/Form/Checkbox Group',
   args: {
     showLabel: true,
     label: 'Group label',

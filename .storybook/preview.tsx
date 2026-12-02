@@ -12,6 +12,13 @@ function DevDocs() {
 
 const preview: Preview = {
   parameters: {
+    options: {
+      // Sidebar in cartelle: prima le linee guida e la base, poi i componenti per famiglia; dentro ogni cartella, ordine alfabetico
+      storySort: {
+        method: 'alphabetical',
+        order: ['Linee guida', 'Base', 'Componenti', ['Form', 'Azioni', 'Navigazione', 'Feedback', 'Dati e contenuti', 'Calendario']],
+      },
+    },
     controls: {
       matchers: {
         date: /Date$/i,

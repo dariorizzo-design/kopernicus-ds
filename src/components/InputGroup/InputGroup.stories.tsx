@@ -22,7 +22,7 @@ View.displayName = 'InputGroup';
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS, nell'ordine di Figma (Show Label in cima).
 // Niente `component`: così l'ordine è quello scritto qui e State raccoglie più prop.
 const meta = {
-  title: 'Componenti/Input Group',
+  title: 'Componenti/Form/Input Group',
   args: {
     showLabel: true,
     label: 'Label',

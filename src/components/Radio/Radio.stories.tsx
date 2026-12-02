@@ -17,7 +17,7 @@ View.displayName = 'Radio';
 
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS, nell'ordine di Figma (Label, Checked, State).
 const meta = {
-  title: 'Componenti/Radio',
+  title: 'Componenti/Form/Radio',
   args: { label: 'Label', checkedState: 'off', state: 'default', name: 'esempio', onChange: fn() },
   argTypes: {
     label: { name: 'Label', description: 'Testo accanto al cerchio. Obbligatorio: è il nome accessibile.', control: 'text' },

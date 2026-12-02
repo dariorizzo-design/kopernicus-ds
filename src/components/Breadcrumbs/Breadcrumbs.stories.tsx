@@ -19,7 +19,7 @@ interface Args {
 
 // Pannello Controls: Collapsed (Figma) e il numero di voci (Items).
 const meta = {
-  title: 'Componenti/Breadcrumbs',
+  title: 'Componenti/Navigazione/Breadcrumbs',
   args: {
     items: 4,
     collapsed: false,

@@ -71,7 +71,7 @@ const footer = { category: 'Card Footer' };
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS, nell'ordine di Figma.
 // Le proprietà di Card Header e Card Footer sono nei gruppi con il loro nome.
 const meta = {
-  title: 'Componenti/Card',
+  title: 'Componenti/Dati e contenuti/Card',
   args: {
     showHeader: true,
     title: 'Card title',

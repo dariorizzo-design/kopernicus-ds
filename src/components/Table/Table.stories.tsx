@@ -76,7 +76,7 @@ interface Args {
 // Pannello Controls: Show Pagination (Table), Show Checkbox (colonna checkbox), Show Sort (Table Cell),
 // e il numero di colonne e di righe dei dati di esempio.
 const meta = {
-  title: 'Componenti/Table',
+  title: 'Componenti/Dati e contenuti/Table',
   args: {
     showPagination: true,
     showCheckbox: true,

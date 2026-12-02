@@ -24,7 +24,7 @@ const VALUES = ['', 'option-1', 'option-2', 'option-3', 'option-4'];
 
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS (Show Label in cima), più Items e Value per gli esempi.
 const meta = {
-  title: 'Componenti/Radio Group',
+  title: 'Componenti/Form/Radio Group',
   args: {
     showLabel: true,
     label: 'Group label',

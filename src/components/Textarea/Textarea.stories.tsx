@@ -20,7 +20,7 @@ View.displayName = 'Textarea';
 // Il pannello Controls mostra solo le proprietà di Figma, con i nomi comuni a tutto il DS e nell'ordine di Figma
 // (Show Label in cima). Niente `component`: così l'ordine è quello scritto qui e State raccoglie più prop.
 const meta = {
-  title: 'Componenti/Textarea',
+  title: 'Componenti/Form/Textarea',
   args: {
     showLabel: true,
     label: 'Note',

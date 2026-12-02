@@ -31,7 +31,7 @@ function View({ message, linkText, showLink, showClose, showIcon, icon, ...props
 
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS, nell'ordine di Figma.
 const meta = {
-  title: 'Componenti/Alert',
+  title: 'Componenti/Feedback/Alert',
   args: {
     message: 'A simple alert with',
     linkText: 'an example link',

@@ -108,7 +108,7 @@ export function InputGroup({
           icon={AddonIcon}
           label={addonLabel ?? addonText ?? ''}
           color="secondary"
-          variant="outline"
+          variant="subtle"
           size={size}
           disabled={disabled}
           onClick={onAddonClick}
@@ -117,7 +117,7 @@ export function InputGroup({
       );
     } else if (addon === 'button') {
       addonEl = (
-        <Button {...addonProps} color="secondary" variant="outline" size={size} disabled={disabled} onClick={onAddonClick} className="kp-input-group__button">
+        <Button {...addonProps} color="secondary" variant="subtle" size={size} disabled={disabled} onClick={onAddonClick} className="kp-input-group__button">
           {addonText}
         </Button>
       );

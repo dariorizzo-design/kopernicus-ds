@@ -38,7 +38,7 @@ function View({ type, state, value, ...props }: Args) {
 
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS (Show Label in cima, Type e State come select).
 const meta = {
-  title: 'Componenti/Date Picker/Date Picker',
+  title: 'Componenti/Form/Date Picker/Date Picker',
   args: {
     showLabel: true,
     label: 'Data',

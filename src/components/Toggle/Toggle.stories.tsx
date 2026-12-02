@@ -18,7 +18,7 @@ View.displayName = 'Toggle';
 
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS, nell'ordine di Figma (Label, Checked, State).
 const meta = {
-  title: 'Componenti/Toggle',
+  title: 'Componenti/Form/Toggle',
   args: { label: 'Label', checkedState: 'off', state: 'default', onChange: fn() },
   argTypes: {
     label: { name: 'Label', description: 'Testo accanto all\'interruttore. Obbligatorio: è il nome accessibile.', control: 'text' },

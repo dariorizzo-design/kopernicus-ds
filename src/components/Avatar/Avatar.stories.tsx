@@ -32,7 +32,7 @@ function View({ showStatus, status, ...props }: Args) {
 
 // Pannello Controls: proprietà di Figma nell'ordine di Figma (Status è la proprietà dello Status Badge annidato).
 const meta = {
-  title: 'Componenti/Avatar',
+  title: 'Componenti/Dati e contenuti/Avatar',
   args: {
     initials: 'AB',
     showStatus: false,

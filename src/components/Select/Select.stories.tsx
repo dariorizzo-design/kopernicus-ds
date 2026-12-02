@@ -57,7 +57,7 @@ View.displayName = 'Select';
 // (Show Label in cima: accende o spegne la label).
 // (Niente `component`: così l'ordine è quello scritto qui e il controllo State può raccogliere più prop.)
 const meta = {
-  title: 'Componenti/Select',
+  title: 'Componenti/Form/Select',
   args: {
     showLabel: true,
     label: 'Tipo di giustificativo',

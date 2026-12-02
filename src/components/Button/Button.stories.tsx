@@ -21,7 +21,7 @@ View.displayName = 'Button';
 
 // Niente `component`: così l'ordine dei controlli è quello degli argTypes (ordine di Figma) e State sta in fondo.
 const meta = {
-  title: 'Componenti/Button',
+  title: 'Componenti/Azioni/Button',
   args: {
     children: 'Giustifica',
     iconLeft: undefined,

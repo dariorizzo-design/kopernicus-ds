@@ -51,7 +51,7 @@ function Trigger({ label = 'Apri il Modal', bodyText, onClose, onConfirm, ...pro
 
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS, nell'ordine di Figma.
 const meta = {
-  title: 'Componenti/Modal',
+  title: 'Componenti/Feedback/Modal',
   args: {
     type: 'default',
     size: 'md',

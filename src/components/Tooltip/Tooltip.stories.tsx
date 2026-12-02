@@ -16,7 +16,7 @@ interface Args {
 
 // Pannello Controls: proprietà di Figma (Text, Placement). Nel Playground il tooltip resta aperto.
 const meta = {
-  title: 'Componenti/Tooltip',
+  title: 'Componenti/Feedback/Tooltip',
   args: {
     text: 'Tooltip',
     placement: 'top',

@@ -16,7 +16,7 @@ interface PlaygroundArgs {
 }
 
 const meta = {
-  title: 'Componenti/Dropdown',
+  title: 'Componenti/Form/Dropdown',
   args: { showCheckbox: false, icon: undefined, state: 'selected', items: 4 },
   argTypes: {
     showCheckbox: { name: 'Show Checkbox', control: 'boolean' },

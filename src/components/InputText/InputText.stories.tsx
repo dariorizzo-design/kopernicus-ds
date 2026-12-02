@@ -21,7 +21,7 @@ View.displayName = 'InputText';
 // (Show Label in cima: accende o spegne la label).
 // (Niente `component`: così l'ordine è quello scritto qui e il controllo State può raccogliere più prop.)
 const meta = {
-  title: 'Componenti/Input Text',
+  title: 'Componenti/Form/Input Text',
   args: {
     showLabel: true,
     label: 'Nome',

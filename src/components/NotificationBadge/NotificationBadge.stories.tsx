@@ -13,7 +13,7 @@ interface Args {
 
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS (Count text → Count, Badge type → Type).
 const meta = {
-  title: 'Componenti/Notification Badge',
+  title: 'Componenti/Dati e contenuti/Notification Badge',
   args: {
     count: 4,
     type: 'number',

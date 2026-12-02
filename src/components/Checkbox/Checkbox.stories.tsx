@@ -25,7 +25,7 @@ View.displayName = 'Checkbox';
 // Pannello Controls: proprietà di Figma con i nomi comuni del DS, nell'ordine di Figma (Label, Checked, State).
 // Niente `component`: così l'ordine è quello scritto qui e Checked / State raccolgono più prop.
 const meta = {
-  title: 'Componenti/Checkbox',
+  title: 'Componenti/Form/Checkbox',
   args: {
     label: 'Label',
     checkedState: 'unchecked',
@@ -107,34 +107,36 @@ export const Stati: Story = {
   ),
 };
 
+const ITEMS = ['Value 1', 'Value 2', 'Value 3'];
+function IndeterminateDemo() {
+  const [checked, setChecked] = useState<string[]>(['Value 2']);
+  const all = checked.length === ITEMS.length;
+  return (
+    <div className="d-flex flex-column gap-1">
+      <Checkbox
+        label="Seleziona tutto"
+        checked={all}
+        indeterminate={checked.length > 0 && !all}
+        onChange={() => setChecked(all ? [] : ITEMS)}
+      />
+      <div className="d-flex flex-column gap-1 ps-4">
+        {ITEMS.map(item => (
+          <Checkbox
+            key={item}
+            label={item}
+            checked={checked.includes(item)}
+            onChange={e => setChecked(c => (e.target.checked ? [...c, item] : c.filter(x => x !== item)))}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Indeterminata: "Seleziona tutto" quando solo alcune voci sono spuntate. */
 export const Indeterminata: Story = {
   tags: ['!dev'],
-  render: () => {
-    const items = ['Value 1', 'Value 2', 'Value 3'];
-    const [checked, setChecked] = useState<string[]>(['Value 2']);
-    const all = checked.length === items.length;
-    return (
-      <div className="d-flex flex-column gap-1">
-        <Checkbox
-          label="Seleziona tutto"
-          checked={all}
-          indeterminate={checked.length > 0 && !all}
-          onChange={() => setChecked(all ? [] : items)}
-        />
-        <div className="d-flex flex-column gap-1 ps-4">
-          {items.map(item => (
-            <Checkbox
-              key={item}
-              label={item}
-              checked={checked.includes(item)}
-              onChange={e => setChecked(c => (e.target.checked ? [...c, item] : c.filter(x => x !== item)))}
-            />
-          ))}
-        </div>
-      </div>
-    );
-  },
+  render: () => <IndeterminateDemo />,
 };
 
 export const LabelLunga: Story = {
