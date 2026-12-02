@@ -30,6 +30,8 @@ export interface CalendarHeaderProps {
   nextLabel?: string;
   /** Nome accessibile della select delle viste. */
   viewLabel?: string;
+  /** Aspetto dei bottoni: `default` ("Oggi" con bordo) o `subtle` ("Oggi" con sfondo tenue). Le frecce sono sempre Icon Button text. */
+  buttons?: 'default' | 'subtle';
   className?: string;
 }
 
@@ -50,8 +52,10 @@ export function CalendarHeader({
   previousLabel = 'Precedente',
   nextLabel = 'Successivo',
   viewLabel = 'Vista del calendario',
+  buttons = 'default',
   className,
 }: CalendarHeaderProps) {
+  const subtle = buttons === 'subtle';
   return (
     <div className={['kp-cal-header', className].filter(Boolean).join(' ')}>
       <div className="kp-cal-header__nav">
@@ -59,7 +63,7 @@ export function CalendarHeader({
         <h2 className="kp-cal-header__title" aria-live="polite">{title}</h2>
         <IconButton icon={ChevronRight} label={nextLabel} variant="text" color="secondary" size="sm" tooltip={false} onClick={onNext} />
       </div>
-      {onToday && <Button variant="outline" color="secondary" size="sm" className="kp-cal-header__today" onClick={onToday}>Oggi</Button>}
+      {onToday && <Button variant={subtle ? 'subtle' : 'outline'} color="secondary" size="sm" className="kp-cal-header__today" onClick={onToday}>Oggi</Button>}
       <span className="kp-cal-header__spacer" />
       {views && (
         <Select className="kp-cal-header__view" label={viewLabel} showLabel={false} size="sm" value={view} onChange={v => onViewChange?.(v)} options={views} />

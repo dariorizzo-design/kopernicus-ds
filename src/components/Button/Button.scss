@@ -5,6 +5,7 @@
 // Differenze rispetto a Bootstrap (decise nel DS):
 // - focus: anello pieno 2px staccato di 2px (focus/ring-color), non l'alone trasparente;
 // - outline: testo con i token *-text (contrasto AA anche in Dark);
+// - text (Icon Button): senza sfondo né bordo; hover e active tenui come "subtle", non il riempimento pieno;
 // - link: nessuna sottolineatura, solo in hover;
 // - subtle: variante in più (sfondo *-bg-subtle); hover/active cambiano il bordo, non lo sfondo.
 
@@ -104,7 +105,13 @@ $kp-btn-sizes: (
   .kp-btn.kp-btn-text-#{$c} {
     --bs-btn-border-color: transparent;
     --bs-btn-disabled-border-color: transparent;
-    --bs-btn-hover-border-color: var(--bs-#{$c});
+    // Hover e active tenui (come "subtle"): sfondo chiaro e testo sempre leggibile, senza il riempimento pieno dell'outline
+    --bs-btn-hover-color: var(--bs-#{$c}-text-emphasis);
+    --bs-btn-hover-bg: var(--bs-#{$c}-bg-subtle);
+    --bs-btn-hover-border-color: var(--bs-#{$c}-border-subtle);
+    --bs-btn-active-color: var(--bs-#{$c}-text-emphasis);
+    --bs-btn-active-bg: var(--bs-#{$c}-bg-subtle);
+    --bs-btn-active-border-color: var(--bs-#{$c});
   }
 
   // Tenue: lo stato si vede dal bordo, il testo resta sempre sullo sfondo chiaro (contrasto AA)

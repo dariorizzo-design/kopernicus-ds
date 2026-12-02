@@ -1,5 +1,6 @@
-import { CalendarClock, Hourglass, Palmtree } from 'lucide-react';
+import { CalendarCheck, CalendarClock, Hourglass, Palmtree } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { Button } from '@ds/components/Button/Button';
 import { EmployeeCalendar } from '@ds/components/EmployeeCalendar/EmployeeCalendar';
 import { Widget } from '@ds/components/Widget/Widget';
 import { ABSENCES, HOLIDAYS, TODAY, summary } from '../data/mock';
@@ -18,7 +19,7 @@ export function Cartellino() {
         <Widget size="sm" tone="pink" icon={Palmtree} value={s.vacationLeft} label="giorni di ferie residui" actionLabel="Vai alle ferie" onAction={() => navigate('/richieste')} />
       </section>
       <section aria-label="Calendario">
-        <EmployeeCalendar absences={ABSENCES} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} />
+        <EmployeeCalendar absences={ABSENCES} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} headerButtons="subtle" headerAction={<Button size="sm" iconLeft={CalendarCheck} onClick={() => navigate('/richieste')}>Giustifica</Button>} />
       </section>
     </div>
   );

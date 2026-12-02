@@ -9,6 +9,10 @@
 @media (min-width: 992px) {
   .app__main { padding-right: var(--kp-spacer-4); padding-left: var(--kp-spacer-4); }
 }
+// Schermi grandi (da 1400 px di finestra, menu compreso): margini di 40 px su tutti i lati
+@media (min-width: 1400px) {
+  .app__main { padding: 40px; }
+}
 .app__tabbar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 10; }
 
 // Sotto 768 px la Tab Bar è fissa in basso: lascia posto al contenuto
