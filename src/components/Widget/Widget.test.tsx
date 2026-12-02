@@ -22,11 +22,13 @@ afterEach(() => {
 });
 const css = (el: Element) => getComputedStyle(el);
 
-test('sm: alto 60 px, largo 240, raggio 8, valore 28 medium, icona 32 px', async () => {
+test('sm: alto circa 68 px (padding 16 su tutti i lati), largo 240, raggio 8, valore 28 medium, icona 32 px', async () => {
   const w = await mount();
   const r = w.getBoundingClientRect();
   expect(r.width).toBeCloseTo(240, 0);
-  expect(r.height).toBeCloseTo(60, 0);
+  expect(r.height).toBeCloseTo(67.6, 0);
+  expect(css(w).paddingTop).toBe('16px');
+  expect(css(w).paddingLeft).toBe('16px');
   expect(css(w).borderTopLeftRadius).toBe('8px');
   expect(css(w.querySelector('.kp-widget__value')!).fontSize).toBe('28px');
   expect(css(w.querySelector('.kp-widget__value')!).fontWeight).toBe('500');

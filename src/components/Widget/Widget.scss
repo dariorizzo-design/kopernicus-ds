@@ -1,7 +1,7 @@
 // Widget del DS Kopernicus (Figma: Widget): riepilogo con un numero in evidenza.
 // Sfondo body-bg, bordo border-color-translucent, raggio lg (8 px). Riquadro dell'icona 32x32 (raggio 8) con sfondo
 // <tono>-bg-subtle e icona <tono>-text-emphasis; il tono neutral usa tertiary-bg e secondary-color.
-// sm: riga alta 60 px (padding 12/16, 10 px tra gli elementi), valore h3 medium, descrizione sm.
+// sm: riga alta circa 68 px (padding 16 su tutti i lati, 10 px tra gli elementi), valore h3 medium, descrizione sm.
 // md: titolo h6 medium accanto all'icona (padding 12/16/0), poi valore display-5 light e descrizione, azione in basso a destra.
 
 .kp-widget {
@@ -27,7 +27,7 @@
 .kp-widget__label { font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
 .kp-widget__action { flex-shrink: 0; }
 
-.kp-widget-sm { display: flex; gap: 10px; align-items: center; padding: 12px var(--kp-spacer-3); }
+.kp-widget-sm { display: flex; gap: 10px; align-items: center; padding: var(--kp-spacer-3); }
 .kp-widget-sm .kp-widget__value { font-size: var(--kp-font-size-h3); font-weight: var(--kp-font-weight-medium); }
 .kp-widget-sm .kp-widget__label { flex: 1; min-width: 0; }
 
