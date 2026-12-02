@@ -34,7 +34,7 @@
   .page__widgets { gap: var(--kp-spacer-4); }
 }
 
-// Desktop: il calendario prende tutto lo spazio rimasto in altezza (decisione: scorre tutta la pagina, ogni riga alta almeno 75 px)
+// Desktop: il calendario prende tutto lo spazio rimasto in altezza (decisione: scorre tutta la pagina, ogni riga alta almeno 78 px)
 @media (min-width: 992px) {
   .app__main { display: flex; flex-direction: column; }
   .page { flex: 1 1 auto; }

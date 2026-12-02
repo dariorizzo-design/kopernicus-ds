@@ -59,10 +59,11 @@ export function AbsenceChip({ type, kind = 'chip', hours, status = 'approved', r
       </button>
     );
   }
+  // Il nome intero compare al passaggio del mouse: serve quando il testo è tagliato o nascosto (solo icona)
   return (
-    <button type="button" className={classes} {...rest}>
+    <button type="button" title={[t.label, hours, rejected ? reason : undefined].filter(Boolean).join(' · ')} className={classes} {...rest}>
       <span className="kp-absence-chip__row">
-        <Icon size={14} aria-hidden="true" className="kp-absence-chip__icon" />
+        <Icon size={16} aria-hidden="true" className="kp-absence-chip__icon" />
         <span className="kp-absence-chip__title">{t.label}</span>
         {hours && <span className="kp-absence-chip__trailing">{hours}</span>}
       </span>

@@ -1,5 +1,5 @@
 // Absence Chip del DS Kopernicus (Figma: Absence Chip / Attendance Chip).
-// Riga con padding 4/8, testo 14 px interlinea 1.5 (alta 29 px), titolo medium, raggio 8 px (token border-radius lg),
+// Riga con padding 4/8, testo 16 px interlinea 1.5 (alta 32 px), icona 16 px (il block resta a 14 px), titolo medium, raggio 8 px (token border-radius lg),
 // 4 px tra icona e testo. Nessun bordo: solo sfondo e testo. Nessun hover: il click è del giorno.
 //   subtle: sfondo event/<colore>/bg, testo event/<colore>/text (grigio: body-secondary-bg e body-color-secondary);
 //   ghost ("Da giustificare"): senza sfondo né bordo, solo icona e testo event/yellow/text;
@@ -19,7 +19,7 @@
   padding: calc(var(--kp-spacer-1) - 1px) calc(var(--kp-spacer-2) - 1px);
   margin: 0;
   font-family: inherit;
-  font-size: var(--kp-font-size-sm);
+  font-size: var(--kp-font-size-base);
   line-height: 1.5;
   text-align: left;
   cursor: inherit;
@@ -54,7 +54,7 @@
 //   approved/ghost: come il chip (sfondo tenue; Da giustificare senza sfondo);
 //   pending: sfondo body-bg, bordo tratteggiato secondary; rejected: sfondo body-bg, bordo continuo secondary;
 //   rejected in una colonna non giustificata (colonna gialla): senza sfondo né bordo, tutto event/yellow/text.
-.kp-absence-chip.kp-absence-chip-block { height: 100%; padding: calc(var(--kp-spacer-2) - 1px) calc(var(--kp-spacer-2) - 1px) calc(var(--kp-spacer-1) - 1px); overflow: hidden; word-break: break-word; } // 8/4/8 px meno 1 px di bordo
+.kp-absence-chip.kp-absence-chip-block { font-size: var(--kp-font-size-sm); height: 100%; padding: calc(var(--kp-spacer-2) - 1px) calc(var(--kp-spacer-2) - 1px) calc(var(--kp-spacer-1) - 1px); overflow: hidden; word-break: break-word; } // 8/4/8 px meno 1 px di bordo
 .kp-absence-chip-block .kp-absence-chip__title { overflow: visible; text-overflow: clip; white-space: normal; }
 .kp-absence-chip__line { display: block; }
 .kp-absence-chip.kp-absence-chip-block.kp-absence-chip-dashed { background-color: var(--bs-body-bg); border-color: var(--bs-secondary); }
