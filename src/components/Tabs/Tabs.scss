@@ -1,0 +1,79 @@
+// Tabs del DS Kopernicus (Figma: Tabs e Tab, Style = pills).
+// Barra: sfondo body-tertiary-bg, padding 4, 4 px tra le schede, raggio tabs/pills-border-radius.
+//   Layout start: larga quanto le schede; fill: tutta la larghezza, schede di uguale larghezza.
+//   Se le schede non entrano (es. su mobile) la barra scorre in orizzontale.
+// Scheda: padding 8/16, testo 16 px interlinea 1.5 body-color, icona 16 px a 8 px dal testo, raggio a pillola.
+//   - hover: sfondo body-secondary-bg;
+//   - active (selezionata): sfondo primary, testo bianco;
+//   - disabled: testo body-color-secondary;
+//   - focus da tastiera: anello 2 px focus-ring-color staccato di 2 px (come i bottoni). Il padding 4 della barra
+//     lascia lo spazio all'anello, che così non viene tagliato quando la barra scorre.
+// Tra la barra e il contenuto: 16 px.
+
+.kp-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-3);
+}
+
+.kp-tabs .kp-tabs__list {
+  display: flex;
+  gap: var(--kp-spacer-1);
+  max-width: 100%;
+  padding: var(--kp-spacer-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background-color: var(--bs-tertiary-bg);
+  border-radius: var(--kp-tabs-pills-border-radius);
+
+  &::-webkit-scrollbar { display: none; }
+}
+.kp-tabs .kp-tabs__list.kp-tabs__list-start { align-self: flex-start; }
+.kp-tabs .kp-tabs__list.kp-tabs__list-fill { width: 100%; }
+
+.kp-tabs .kp-tabs__tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-spacer-2);
+  padding: var(--kp-spacer-2) var(--kp-spacer-3);
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--kp-font-size-base);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-body-color);
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--kp-tabs-pills-border-radius);
+
+  &:hover:not(:disabled) { background-color: var(--bs-secondary-bg); }
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    color: var(--bs-secondary-color);
+    cursor: default;
+  }
+
+  svg { flex-shrink: 0; }
+}
+.kp-tabs .kp-tabs__list-fill .kp-tabs__tab { flex: 1 0 0; } // stessa larghezza (non meno del testo)
+
+// Selezionata (anche in hover resta primary)
+.kp-tabs .kp-tabs__tab.kp-tabs__tab-active,
+.kp-tabs .kp-tabs__tab.kp-tabs__tab-active:hover {
+  color: var(--kp-color-white);
+  background-color: var(--bs-primary);
+}
+
+.kp-tabs .kp-tabs__panel:focus-visible {
+  outline: 2px solid var(--kp-focus-ring-color);
+  outline-offset: 2px;
+  border-radius: var(--kp-border-radius-sm, 4px);
+}

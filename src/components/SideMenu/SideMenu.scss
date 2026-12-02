@@ -1,0 +1,42 @@
+// Side Menu del DS Kopernicus (Figma: Side Menu): colonna a sinistra, fondo body-bg, bordo destro border-color,
+// padding 8, 4 px tra gli elementi. Esteso: largo 260 px; compresso: 64 px.
+// Intestazione: logo e bottone "comprimi" (Icon Button subtle sm), padding 4/0/8/4, linea sotto; compressa: in colonna, centrata, senza linea.
+
+.kp-side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-1);
+  box-sizing: border-box;
+  width: 260px;
+  min-height: 100%;
+  padding: var(--kp-spacer-2);
+  background-color: var(--bs-body-bg);
+  border-right: 1px solid var(--bs-border-color);
+}
+.kp-side-menu-collapsed { width: 64px; }
+.kp-side-menu__header {
+  display: flex;
+  gap: var(--kp-spacer-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--kp-spacer-1) 0 var(--kp-spacer-2) var(--kp-spacer-1);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.kp-side-menu-collapsed .kp-side-menu__header { flex-direction: column; justify-content: flex-start; padding: var(--kp-spacer-1) 0 var(--kp-spacer-2); border-bottom: 0; }
+.kp-side-menu__list { display: flex; flex-direction: column; gap: var(--kp-spacer-1); margin: 0; padding: 0; list-style: none; }
+
+// Segnaposto del logo (Menu Logo)
+.kp-side-menu__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-medium);
+  color: var(--bs-secondary-color);
+  background-color: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--kp-border-radius-default);
+}
+.kp-side-menu__logo-wide { width: 120px; }
+.kp-side-menu__logo-square { width: 32px; }

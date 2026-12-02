@@ -1,0 +1,64 @@
+// Event Chip del DS Kopernicus (Figma: Event Chip), in tre tipi; l'hover è lo stato di Figma, gestito dal browser.
+// dot: riga alta 25 px (padding 2/4, 6 px tra gli elementi), pallino 8 px nel colore solid, orario in secondary-color,
+//   titolo medium in body-color, senza sfondo; hover: sfondo tertiary-bg.
+// block: padding 8 sopra, 4 sotto, 8 ai lati, barra a sinistra di 2 px event/<colore>/solid, sfondo event/<colore>/bg,
+//   testo event/<colore>/text, titolo medium e orario regolare sotto; hover: bordo di 1 px event/<colore>/solid sugli altri lati.
+// all-day: barra alta 25 px (padding 2/8, 4 px tra gli elementi), fondo event/<colore>/solid e testo bianco;
+//   hover: event/<colore>/hover. Sui colori chiari (giallo, teal) il testo pieno è scuro per il contrasto (WCAG 4.5:1).
+// Raggio calendar/event-radius (4 px), testo sm con interlinea 1.5.
+
+.kp-event-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: var(--kp-font-size-sm);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  color: var(--bs-body-color);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--kp-calendar-event-radius);
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+.kp-event-chip__row { display: flex; gap: var(--kp-spacer-1); align-items: center; min-width: 0; }
+.kp-event-chip__icon { flex-shrink: 0; }
+.kp-event-chip__title { min-width: 0; overflow: hidden; font-weight: var(--kp-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+.kp-event-chip__line { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+// dot
+.kp-event-chip.kp-event-chip-kind-dot { padding: var(--kp-spacer-0-5, 2px) var(--kp-spacer-1); }
+.kp-event-chip-kind-dot .kp-event-chip__row { gap: calc(var(--kp-spacer-1) + 2px); }
+.kp-event-chip__dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background-color: var(--bs-secondary); }
+.kp-event-chip__time { flex-shrink: 0; color: var(--bs-secondary-color); }
+.kp-event-chip__subtitle { flex-shrink: 0; color: var(--bs-secondary-color); }
+.kp-event-chip.kp-event-chip-kind-dot:hover { background-color: var(--bs-tertiary-bg); }
+
+// block
+.kp-event-chip.kp-event-chip-kind-block { gap: 0; padding: var(--kp-spacer-2) var(--kp-spacer-2) var(--kp-spacer-1); border-left: 2px solid var(--bs-secondary); }
+.kp-event-chip-kind-block .kp-event-chip__row { align-items: flex-start; }
+
+// all-day
+.kp-event-chip.kp-event-chip-kind-all-day { padding: var(--kp-spacer-0-5, 2px) var(--kp-spacer-2); color: var(--kp-color-white); }
+
+@each $c in blue, green, yellow, red, purple, teal {
+  .kp-event-chip.kp-event-chip-#{$c}.kp-event-chip-kind-dot .kp-event-chip__dot { background-color: var(--kp-event-#{$c}-solid); }
+
+  .kp-event-chip.kp-event-chip-#{$c}.kp-event-chip-kind-block { color: var(--kp-event-#{$c}-text); background-color: var(--kp-event-#{$c}-bg); border-left-color: var(--kp-event-#{$c}-solid); }
+  .kp-event-chip.kp-event-chip-#{$c}.kp-event-chip-kind-block:hover { border: 1px solid var(--kp-event-#{$c}-solid); border-left-width: 2px; }
+
+  .kp-event-chip.kp-event-chip-#{$c}.kp-event-chip-kind-all-day { background-color: var(--kp-event-#{$c}-solid); }
+  .kp-event-chip.kp-event-chip-#{$c}.kp-event-chip-kind-all-day:hover { background-color: var(--kp-event-#{$c}-hover); }
+}
+.kp-event-chip.kp-event-chip-yellow.kp-event-chip-kind-all-day,
+.kp-event-chip.kp-event-chip-teal.kp-event-chip-kind-all-day { color: var(--kp-color-gray-900); }

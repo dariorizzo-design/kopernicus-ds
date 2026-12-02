@@ -1,0 +1,35 @@
+// FAB del DS Kopernicus (Figma: FAB): bottone d'azione flottante, tondo, fondo primary, testo bianco, ombra --kp-shadow.
+// icon: 56x56, padding 16, icona 24. extended: alto 48, padding 12/20/12/16, 8 px tra icona e testo, testo md medium.
+// Hover e premuto come il Button primary. Il badge di notifica sta sull'angolo in alto a destra (4 px sopra, 2 px fuori a destra).
+
+.kp-fab {
+  position: relative;
+  display: inline-flex;
+  gap: var(--kp-spacer-2);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--kp-font-size-base);
+  font-weight: var(--kp-font-weight-medium);
+  line-height: 1.5;
+  color: var(--kp-color-white);
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: var(--bs-primary);
+  border: 0;
+  border-radius: var(--kp-border-radius-pill);
+  box-shadow: var(--kp-shadow);
+
+  &:hover { background-color: var(--kp-button-primary-hover-bg); }
+  &:active { background-color: var(--kp-button-primary-active-bg); }
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+.kp-fab-icon { width: 56px; height: 56px; padding: var(--kp-spacer-3); }
+.kp-fab-extended { height: 48px; padding: 12px 20px 12px var(--kp-spacer-3); }
+.kp-fab svg { flex-shrink: 0; }
+.kp-fab > .kp-btn__badge { position: absolute; top: -4px; right: -2px; pointer-events: none; }

@@ -1,0 +1,7 @@
+// Menu Section del DS Kopernicus (Figma: Menu Section): titolo di gruppo, padding 16/16/4, testo sm medium in secondary-color.
+// Compresso: solo una linea border-color larga come la voce (40 px) con 8 px sopra e sotto.
+
+.kp-menu-section { margin: 0; padding: var(--kp-spacer-3) var(--kp-spacer-3) var(--kp-spacer-1); list-style: none; }
+.kp-menu-section__title { display: block; font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); line-height: 1.5; color: var(--bs-secondary-color); }
+.kp-menu-section-collapsed { padding: var(--kp-spacer-2) 0; }
+.kp-menu-section__line { height: 1px; background-color: var(--bs-border-color); }

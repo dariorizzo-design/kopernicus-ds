@@ -1,0 +1,72 @@
+// OTP Field del DS Kopernicus (Figma: OTP Field). Label e riga d'aiuto vengono da FormField.
+// Caselle: 48×48 px, 8 px tra l'una e l'altra, bordo form/border-color, raggio form/border-radius,
+// cifra 20 px (font-size/lead, interlinea 1.5) centrata, body-color.
+// L'<input> vero sta sopra le caselle, trasparente: riceve click, focus, digitazione, incolla e autofill.
+// Stati come l'Input Field:
+// - focus: la casella da riempire ha bordo form/focus/border-color e alone di 3 px (form/focus/shadow-color);
+// - disabled: sfondo body-secondary-bg, bordo border-color, cifre form/disabled-color;
+// - valid / invalid: bordo form/valid|invalid/border-color su tutte le caselle (con il focus resta, più l'alone).
+
+.kp-otp-field .kp-otp-field__control {
+  position: relative;
+  align-self: flex-start; // largo quanto le caselle, non quanto il contenitore
+}
+
+.kp-otp-field .kp-otp-field__slots {
+  display: flex;
+  gap: var(--kp-spacer-2);
+}
+
+.kp-otp-field .kp-otp-field__slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem; // 48 px, come in Figma
+  height: 3rem;
+  font-size: var(--kp-font-size-lead);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: var(--kp-border-width-default) solid var(--kp-otp-border-color, var(--kp-form-border-color));
+  border-radius: var(--kp-form-border-radius);
+}
+
+// Input trasparente sopra le caselle: testo, cursore e selezione non si vedono (si vedono le caselle)
+.kp-otp-field .kp-otp-field__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: var(--kp-font-size-lead); // almeno 16 px: iOS non ingrandisce la pagina al focus
+  color: transparent;
+  caret-color: transparent;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  cursor: text;
+
+  &::selection { background: transparent; }
+  &:disabled { cursor: default; }
+}
+
+// Focus: casella da riempire. Con la validazione il bordo resta verde/rosso (--kp-otp-border-color), si aggiunge l'alone.
+.kp-otp-field .kp-otp-field__input:focus + .kp-otp-field__slots .kp-otp-field__slot-active {
+  border-color: var(--kp-otp-border-color, var(--kp-form-focus-border-color));
+  box-shadow: 0 0 0 3px var(--kp-form-focus-shadow-color);
+}
+
+// Validazione
+.kp-otp-field .kp-otp-field__control.kp-otp-field-valid { --kp-otp-border-color: var(--kp-form-valid-border-color); }
+.kp-otp-field .kp-otp-field__control.kp-otp-field-invalid { --kp-otp-border-color: var(--kp-form-invalid-border-color); }
+
+// Disabilitato
+.kp-otp-field .kp-otp-field__control.kp-otp-field-disabled {
+  --kp-otp-border-color: var(--bs-border-color);
+
+  .kp-otp-field__slot {
+    color: var(--kp-form-disabled-color);
+    background-color: var(--bs-secondary-bg);
+  }
+}

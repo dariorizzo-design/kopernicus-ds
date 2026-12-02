@@ -1,0 +1,123 @@
+// List Group del DS Kopernicus (Figma: List Group e List Group Item), sopra .list-group di Bootstrap 5.3.
+// - gruppo: bordo 1 px border-color, raggio border-radius/default (6), linee 1 px border-color tra gli elementi;
+//   flush: senza bordo esterno né raggio, restano solo le linee;
+// - elemento: alto 60 px, padding 8/16, 16 px tra avatar, testi e ora; sfondo body-bg;
+//   titolo h6 (16 medium, interlinea 1.2) body-color, descrizione small (14) body-color-secondary, una riga con "…";
+//   a destra ora small body-color-secondary e sotto il Notification Badge, 4 px tra i due;
+// - hover (solo bottoni e link): sfondo body-tertiary-bg;
+//   active: sfondo primary, testi bianchi (anche descrizione e ora);
+//   disabled: sfondo body-secondary-bg, testi body-color-secondary;
+// - focus da tastiera: anello 2 px focus-ring-color dentro l'elemento (non lo taglia il bordo arrotondato del gruppo).
+// Selettori "classe base + modificatore", più specifici di quelli di Bootstrap.
+
+.kp-list-group.list-group {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border: var(--kp-border-width-default) solid var(--bs-border-color);
+  border-radius: var(--kp-border-radius-default);
+}
+.kp-list-group.kp-list-group-flush {
+  border: 0;
+  border-radius: 0;
+}
+
+.kp-list-group .kp-list-group__row + .kp-list-group__row {
+  border-top: var(--kp-border-width-default) solid var(--bs-border-color);
+}
+
+.kp-list-group .kp-list-group__item.list-group-item {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-spacer-3);
+  width: 100%;
+  min-height: 3.75rem; // 60 px, come in Figma
+  margin: 0;
+  padding: var(--kp-spacer-2) var(--kp-spacer-3);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: 0;
+  border-radius: 0;
+}
+
+// Bottoni e link: hover e focus
+.kp-list-group .kp-list-group__item.list-group-item-action {
+  cursor: pointer;
+
+  &:hover:not(.active):not(.disabled):not(:disabled) {
+    color: var(--bs-body-color);
+    background-color: var(--bs-tertiary-bg);
+  }
+
+  &:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: -2px;
+  }
+}
+
+.kp-list-group .kp-list-group__avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.kp-list-group .kp-list-group__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kp-list-group .kp-list-group__title,
+.kp-list-group .kp-list-group__description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kp-list-group .kp-list-group__title {
+  font-size: var(--kp-font-size-h6);
+  font-weight: var(--kp-font-weight-medium);
+  line-height: var(--kp-line-height-heading);
+}
+
+.kp-list-group .kp-list-group__description,
+.kp-list-group .kp-list-group__time {
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-secondary-color);
+}
+
+.kp-list-group .kp-list-group__meta {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--kp-spacer-1);
+  // Ora (21) + 4 + badge (20) = 45 px, 1 px più dello spazio (60 - 16 di padding): come in Figma l'elemento resta alto 60
+  margin-block: -.03125rem;
+}
+
+.kp-list-group .kp-list-group__time { white-space: nowrap; }
+
+// Selezionato
+.kp-list-group .kp-list-group__item.list-group-item.active {
+  color: var(--kp-color-white);
+  background-color: var(--bs-primary);
+
+  .kp-list-group__description,
+  .kp-list-group__time { color: inherit; }
+}
+
+// Disabilitato
+.kp-list-group .kp-list-group__item.list-group-item.disabled,
+.kp-list-group .kp-list-group__item.list-group-item:disabled {
+  color: var(--bs-secondary-color);
+  background-color: var(--bs-secondary-bg);
+  cursor: default;
+  pointer-events: none;
+}

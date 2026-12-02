@@ -1,0 +1,172 @@
+// Stepper del DS Kopernicus (Figma: Stepper e Step).
+// Indicatore: cerchio 32 px, bordo 2 px, numero small-strong (14 medium).
+//   completed: pieno primary con la spunta bianca; current: body-bg, bordo primary, numero primary-text;
+//   upcoming: body-bg, bordo border-color, numero e titolo body-color-secondary;
+//   error: danger-bg-subtle, bordo danger, "!" e titolo danger-text-emphasis; disabled: come upcoming, opacità .65.
+// Testi: titolo small-strong (14 medium) body-color, descrizione small (14) body-color-secondary.
+// Linee 2 px: primary fino al passo corrente, border-color dopo.
+// Orizzontale: passi di uguale larghezza; riga in alto con linea, cerchio, linea (8 px tra loro, linee almeno 8 px);
+//   testi centrati 8 px sotto. Verticale: cerchio a sinistra con la linea sotto (4 px), testi a destra a 12 px,
+//   16 px sotto i testi prima del passo successivo; la linea si allunga se i testi vanno a capo.
+// Passi cliccabili (bottoni): hover come in Figma (titolo sottolineato, cerchio più scuro), focus da tastiera
+//   con l'anello 2 px focus-ring-color staccato di 2 px attorno al cerchio.
+
+.kp-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+}
+
+.kp-stepper .kp-stepper__step { min-width: 0; }
+
+.kp-stepper .kp-stepper__content {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+}
+
+.kp-stepper .kp-stepper__indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  font-weight: var(--kp-font-weight-medium);
+  color: var(--kp-stepper-number, var(--bs-secondary-color));
+  background-color: var(--kp-stepper-fill, var(--bs-body-bg));
+  border: var(--kp-border-width-thick) solid var(--kp-stepper-ring, var(--bs-border-color));
+  border-radius: 50%;
+}
+
+.kp-stepper .kp-stepper__line {
+  background-color: var(--bs-border-color);
+
+  &.kp-stepper__line-done { background-color: var(--bs-primary); }
+}
+
+.kp-stepper .kp-stepper__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kp-stepper .kp-stepper__title {
+  font-weight: var(--kp-font-weight-medium);
+  color: var(--kp-stepper-title, var(--bs-body-color));
+}
+
+.kp-stepper .kp-stepper__description { color: var(--bs-secondary-color); }
+
+// ——— Orizzontale ———
+.kp-stepper.kp-stepper-horizontal {
+  flex-direction: row;
+
+  .kp-stepper__step { flex: 1 1 0; }
+
+  .kp-stepper__content {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--kp-spacer-2);
+  }
+
+  .kp-stepper__top {
+    display: flex;
+    align-items: center;
+    gap: var(--kp-spacer-2);
+    width: 100%;
+  }
+
+  .kp-stepper__line {
+    flex: 1 1 0;
+    min-width: var(--kp-spacer-2);
+    height: var(--kp-border-width-thick);
+  }
+  // Prima del primo passo e dopo l'ultimo la linea non si vede ma tiene il posto (cerchio centrato)
+  .kp-stepper__line-hidden { visibility: hidden; }
+
+  .kp-stepper__text {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+// ——— Verticale ———
+.kp-stepper.kp-stepper-vertical {
+  flex-direction: column;
+
+  .kp-stepper__content {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--kp-spacer-2-5);
+    text-align: start;
+  }
+
+  .kp-stepper__rail {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--kp-spacer-1);
+  }
+
+  .kp-stepper__line {
+    flex: 1 1 auto;
+    width: var(--kp-border-width-thick);
+    min-height: var(--kp-spacer-3);
+    margin-bottom: var(--kp-spacer-1);
+  }
+
+  .kp-stepper__text { padding-bottom: var(--kp-spacer-3); }
+  .kp-stepper__step:last-child .kp-stepper__text { padding-bottom: 0; }
+}
+
+// ——— Stati ———
+.kp-stepper .kp-stepper__step-completed {
+  --kp-stepper-fill: var(--bs-primary);
+  --kp-stepper-ring: var(--bs-primary);
+  --kp-stepper-number: var(--kp-color-white);
+}
+.kp-stepper .kp-stepper__step-current {
+  --kp-stepper-ring: var(--bs-primary);
+  --kp-stepper-number: var(--kp-primary-text);
+}
+.kp-stepper .kp-stepper__step-upcoming,
+.kp-stepper .kp-stepper__step-disabled {
+  --kp-stepper-title: var(--bs-secondary-color);
+}
+.kp-stepper .kp-stepper__step-error {
+  --kp-stepper-fill: var(--bs-danger-bg-subtle);
+  --kp-stepper-ring: var(--bs-danger);
+  --kp-stepper-number: var(--bs-danger-text-emphasis);
+  --kp-stepper-title: var(--bs-danger-text-emphasis);
+
+  .kp-stepper__indicator { font-size: var(--kp-font-size-base); font-weight: var(--kp-font-weight-bold); }
+}
+.kp-stepper .kp-stepper__step-disabled .kp-stepper__content { opacity: .65; }
+
+// ——— Passi cliccabili ———
+.kp-stepper .kp-stepper__button {
+  cursor: pointer;
+
+  &:hover .kp-stepper__title { text-decoration: underline; }
+  &:focus-visible { outline: 0; }
+  &:focus-visible .kp-stepper__indicator {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+.kp-stepper .kp-stepper__step-completed .kp-stepper__button:hover {
+  --kp-stepper-fill: var(--kp-button-primary-hover-bg);
+  --kp-stepper-ring: var(--kp-button-primary-hover-bg);
+}
+.kp-stepper .kp-stepper__step-error .kp-stepper__button:hover { --kp-stepper-fill: var(--bs-danger-border-subtle); }

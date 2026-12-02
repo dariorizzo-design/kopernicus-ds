@@ -1,0 +1,28 @@
+// Tab Bar Item del DS Kopernicus (Figma: Tab Bar Item): icona 16 px sopra e testo small sotto, 2 px tra i due, centrati.
+// Default: secondary-color. Active: primary-text. Il focus da tastiera ha l'anello standard.
+
+.kp-tab-bar__entry { display: flex; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.kp-tab-bar-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--kp-font-size-sm);
+  line-height: 1.5;
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--kp-border-radius-default);
+
+  &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; }
+  &.is-active { color: var(--kp-primary-text); }
+}
+.kp-tab-bar-item__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

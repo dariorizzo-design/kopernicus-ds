@@ -1,0 +1,40 @@
+// Agenda Item del DS Kopernicus (Figma: Agenda Item): riga di un evento nell'agenda.
+// Orizzontale, 16 px tra gli elementi, padding 8, raggio 4, allineata al centro. Colonna dell'orario larga 64 px
+// (inizio medium in body-color, fine regolare in body-color-secondary), barra verticale di 4 x 40 px nel colore
+// event/<colore>/solid con estremi arrotondati, poi titolo medium e sottotitolo regolare secondario (testo sm, interlinea 1.5).
+// Hover: sfondo tertiary-bg.
+
+.kp-agenda-item {
+  display: flex;
+  gap: var(--kp-spacer-3);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: var(--kp-spacer-2);
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--kp-font-size-sm);
+  line-height: 1.5;
+  color: var(--bs-body-color);
+  text-align: left;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--kp-calendar-event-radius);
+
+  &:hover { background-color: var(--bs-tertiary-bg); }
+  &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: -2px; }
+}
+.kp-agenda-item__time { display: flex; flex-direction: column; flex-shrink: 0; width: 64px; }
+.kp-agenda-item__start { font-weight: var(--kp-font-weight-medium); }
+.kp-agenda-item__end { color: var(--bs-secondary-color); }
+.kp-agenda-item__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kp-agenda-item__bar { flex-shrink: 0; align-self: center; width: 4px; height: 40px; border-radius: var(--kp-border-radius-pill); background-color: var(--bs-secondary); }
+.kp-agenda-item__content { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.kp-agenda-item__title { overflow: hidden; font-weight: var(--kp-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+.kp-agenda-item__subtitle { overflow: hidden; color: var(--bs-secondary-color); text-overflow: ellipsis; white-space: nowrap; }
+
+@each $c in blue, green, yellow, red, purple, teal, orange, pink {
+  .kp-agenda-item.kp-agenda-item-#{$c} .kp-agenda-item__bar { background-color: var(--kp-event-#{$c}-solid); }
+}

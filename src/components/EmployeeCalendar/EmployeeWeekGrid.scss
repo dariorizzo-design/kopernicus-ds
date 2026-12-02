@@ -1,0 +1,37 @@
+// Griglia oraria settimanale del calendario presenze (Figma: Week View, Mode=employee). Al momento non è usata
+// dall'Employee Calendar, che mostra solo il mese.
+// Gutter 56 px con le ore, 7 colonne con linee orarie ogni 48 px (07:00-20:00), intestazione alta 56 px (giorno + numero
+// nel cerchio da 32 px), riga delle festività alta 32 px con il nome in rosso, weekend e festivi in tertiary-bg,
+// giorno non giustificato in event/yellow/bg, Attendance Block a 2 px dalle linee (4 px a destra), linea rossa (danger)
+// dell'ora attuale nella colonna di oggi.
+
+.kp-emp-week { --kp-emp-gutter: 56px; background-color: var(--bs-body-bg); }
+.kp-emp-week__row { display: grid; grid-template-columns: var(--kp-emp-gutter) repeat(7, minmax(0, 1fr)); }
+.kp-emp-week__day { display: flex; flex-direction: column; gap: var(--kp-spacer-0-5, 2px); align-items: center; justify-content: center; height: 56px; min-width: 0; }
+.kp-emp-week__weekday { font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
+.kp-emp-week__weekday-today { color: var(--kp-primary-text, var(--bs-primary)); }
+.kp-emp-week__num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); line-height: 1.5; color: var(--bs-body-color); border-radius: var(--kp-border-radius-pill); }
+.kp-emp-week__num-holiday { color: var(--kp-event-red-text); }
+.kp-emp-week__num-today { color: var(--kp-color-white); background-color: var(--bs-primary); }
+.kp-emp-week__allday { height: 32px; border-bottom: 1px solid var(--bs-border-color); }
+.kp-emp-week__allday-cell { min-width: 0; padding: 0 var(--kp-spacer-2); overflow: hidden; }
+.kp-emp-week__holiday-name { display: block; overflow: hidden; font-size: var(--kp-font-size-sm); line-height: 32px; color: var(--kp-event-red-text); text-overflow: ellipsis; white-space: nowrap; }
+.kp-emp-week__body { height: calc(var(--kp-calendar-hour-height) * 13); }
+.kp-emp-week__hours { position: relative; }
+.kp-emp-week__hour { position: absolute; right: var(--kp-spacer-2); font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); transform: translateY(-50%); }
+.kp-emp-week__col { position: relative; min-width: 0; border-left: 1px solid var(--bs-border-color); }
+.kp-emp-week__col-off { background-color: var(--bs-tertiary-bg); }
+.kp-emp-week__col-unjustified { background-color: var(--kp-event-yellow-bg); }
+.kp-emp-week__line { position: absolute; right: 0; left: -1px; height: 1px; background-color: var(--bs-border-color); }
+.kp-emp-week__placed { position: absolute; }
+.kp-emp-week__now { position: absolute; right: 0; left: -1px; height: 2px; margin-top: -1px; pointer-events: none; background-color: var(--bs-danger);
+  &::before { content: ''; position: absolute; top: -4px; left: -5px; width: 10px; height: 10px; border-radius: 50%; background-color: var(--bs-danger); } }
+
+// Sotto i 640 px: gutter stretto e blocchi con la sola icona (il testo resta per gli screen reader)
+@container (max-width: 640px) {
+  .kp-emp-week { --kp-emp-gutter: 40px; }
+  .kp-emp-week__hour { right: var(--kp-spacer-1); font-size: 12px; }
+  .kp-emp-week__placed .kp-absence-chip-block { padding: var(--kp-spacer-1); }
+  .kp-emp-week__placed .kp-absence-chip__title,
+  .kp-emp-week__placed .kp-absence-chip__line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

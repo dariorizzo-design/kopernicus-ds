@@ -1,0 +1,15 @@
+// Employee calendar del DS Kopernicus (Figma: Employee calendar): solo la composizione.
+// Intestazione, giorni della settimana, celle e chip sono componenti separati (Calendar Header, Calendar Weekdays,
+// Calendar Day Cell con aspetto tile, Absence Chip); qui c'è la griglia a 7 colonne.
+
+.kp-emp-cal { display: flex; flex-direction: column; gap: var(--kp-spacer-3); color: var(--bs-body-color); container-type: inline-size; }
+.kp-emp-cal__grid { display: flex; flex-direction: column; gap: var(--kp-spacer-1); }
+.kp-emp-cal__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--kp-spacer-1); }
+
+// Sotto i 560 px le tessere mostrano solo l'icona dei chip
+@container (max-width: 560px) {
+  // Solo l'icona, ma il testo resta per gli screen reader (nome accessibile del chip)
+  .kp-emp-cal .kp-absence-chip__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .kp-emp-cal .kp-absence-chip { justify-content: center; padding: 2px; }
+}
+

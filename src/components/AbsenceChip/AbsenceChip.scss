@@ -1,0 +1,62 @@
+// Absence Chip del DS Kopernicus (Figma: Absence Chip / Attendance Chip).
+// Riga con padding 2/6, testo 14 px interlinea 1.5 (alta 25 px), titolo medium, raggio calendar/event-radius (4 px),
+// 4 px tra icona e testo. Nessun bordo: solo sfondo e testo. Nessun hover: il click è del giorno.
+//   subtle: sfondo event/<colore>/bg, testo event/<colore>/text (grigio: body-secondary-bg e body-color-secondary);
+//   ghost ("Da giustificare"): senza sfondo né bordo, solo icona e testo event/yellow/text;
+//   rejected (richiesta rifiutata): senza sfondo, titolo barrato in body-color-secondary, icona rossa (event/red/text),
+//     seconda riga (detail) in testo regolare; in una cella non giustificata diventa tutto giallo (vedi Calendar Day Cell);
+//   dashed (in attesa): senza sfondo, bordo tratteggiato border-color, testo body-color-secondary.
+// Il testo a destra (ore) è in secondo piano (body-color-tertiary) e non si accorcia.
+
+.kp-absence-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  // Padding 2/6 di Figma meno 1 px di bordo (trasparente, tratteggiato nello stato in attesa): l'altezza resta 25 px
+  padding: calc(var(--kp-spacer-0-5, 2px) - 1px) calc(var(--kp-spacer-1) + 1px);
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--kp-font-size-sm);
+  line-height: 1.5;
+  text-align: left;
+  cursor: inherit;
+  border: 1px solid transparent;
+  border-radius: var(--kp-calendar-event-radius);
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+.kp-absence-chip__row { display: flex; gap: var(--kp-spacer-1); align-items: center; min-width: 0; }
+.kp-absence-chip__detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kp-absence-chip__icon { flex-shrink: 0; }
+.kp-absence-chip__title { min-width: 0; overflow: hidden; font-weight: var(--kp-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+.kp-absence-chip__trailing { flex-shrink: 0; margin-left: auto; padding-left: var(--kp-spacer-2); color: var(--bs-tertiary-color, var(--bs-secondary-color)); }
+
+@each $c in blue, yellow, purple, teal, orange, pink {
+  .kp-absence-chip.kp-absence-chip-#{$c}.kp-absence-chip-subtle { color: var(--kp-event-#{$c}-text); background-color: var(--kp-event-#{$c}-bg); }
+  .kp-absence-chip.kp-absence-chip-#{$c}.kp-absence-chip-ghost { color: var(--kp-event-#{$c}-text); background-color: transparent; }
+}
+// Malattia: grigio, senza colore evento
+.kp-absence-chip.kp-absence-chip-gray.kp-absence-chip-subtle { color: var(--bs-secondary-color); background-color: var(--bs-secondary-bg); }
+.kp-absence-chip.kp-absence-chip-dashed { color: var(--bs-secondary-color); background-color: transparent; border-style: dashed; border-color: var(--bs-border-color); }
+.kp-absence-chip.kp-absence-chip-rejected { color: var(--bs-secondary-color); background-color: transparent; }
+.kp-absence-chip.kp-absence-chip-rejected .kp-absence-chip__title { text-decoration: line-through; }
+.kp-absence-chip.kp-absence-chip-rejected .kp-absence-chip__icon { color: var(--kp-event-red-text); }
+
+// ---- Versione block (Figma: Attendance Block), la versione espansa del chip per le griglie orarie ----
+// Padding 8 sopra, 4 sotto, 8 ai lati; prende l'altezza del contenitore (48 px per ora); il testo va a capo, non si accorcia.
+// Titolo medium con l'icona, poi l'orario e la riga di stato (testo regolare).
+//   approved/ghost: come il chip (sfondo tenue; Da giustificare senza sfondo);
+//   pending: sfondo body-bg, bordo tratteggiato secondary; rejected: sfondo body-bg, bordo continuo secondary;
+//   rejected in una colonna non giustificata (colonna gialla): senza sfondo né bordo, tutto event/yellow/text.
+.kp-absence-chip.kp-absence-chip-block { height: 100%; padding: calc(var(--kp-spacer-2) - 1px) calc(var(--kp-spacer-2) - 1px) calc(var(--kp-spacer-1) - 1px); overflow: hidden; word-break: break-word; } // 8/4/8 px meno 1 px di bordo
+.kp-absence-chip-block .kp-absence-chip__title { overflow: visible; text-overflow: clip; white-space: normal; }
+.kp-absence-chip__line { display: block; }
+.kp-absence-chip.kp-absence-chip-block.kp-absence-chip-dashed { background-color: var(--bs-body-bg); border-color: var(--bs-secondary); }
+.kp-absence-chip.kp-absence-chip-block.kp-absence-chip-rejected { background-color: var(--bs-body-bg); border-color: var(--bs-secondary); }
+.kp-absence-chip-in-unjustified.kp-absence-chip.kp-absence-chip-block.kp-absence-chip-rejected { color: var(--kp-event-yellow-text); background-color: transparent; border-color: transparent; }

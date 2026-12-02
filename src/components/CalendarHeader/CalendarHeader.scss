@@ -1,0 +1,30 @@
+// Calendar Header del DS Kopernicus (Figma: Calendar Toolbar).
+// Barra alta 47 px: padding verticale 8, 8 px tra i gruppi. Da sinistra: freccia, titolo e freccia (4 px tra loro),
+// "Oggi" (outline secondary sm), spazio flessibile, select della vista (sm, 104 px) e bottone d'azione.
+// Sotto i 640 px "Oggi" passa a destra, accanto alla select (vedi in fondo).
+// Titolo: h5, 20 px medium, interlinea 1.2, body-color.
+// Riga dei giorni (Calendar Weekdays): testo sm secondary-color, maiuscola iniziale; nella griglia sfondo tertiary-bg e bordo sotto.
+
+.kp-cal-header { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-2); align-items: center; padding: var(--kp-spacer-2) 0; }
+.kp-cal-header__nav { display: flex; gap: var(--kp-spacer-1); align-items: center; }
+.kp-cal-header__title { margin: 0; font-size: var(--kp-font-size-h5, 1.25rem); font-weight: var(--kp-font-weight-medium); line-height: 1.2; color: var(--bs-body-color); }
+.kp-cal-header__spacer { flex: 1 1 0; min-width: 0; }
+.kp-cal-header .kp-cal-header__view { width: 6.5rem; } // 104 px, come in Figma
+
+.kp-cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.kp-cal-weekdays-tile { gap: var(--kp-spacer-1); }
+.kp-cal-weekdays-grid { background-color: var(--bs-body-bg); border-bottom: 1px solid var(--bs-border-color); }
+.kp-cal-weekdays-grid .kp-cal-weekdays__day + .kp-cal-weekdays__day { border-left: 1px solid var(--bs-border-color); }
+.kp-cal-weekdays__day { padding: var(--kp-spacer-2); font-size: var(--kp-font-size-sm); text-align: center; color: var(--bs-secondary-color); text-transform: capitalize; }
+
+// Versione mobile (Figma: Calendar Toolbar, Platform = mobile), sotto i 640 px: barra alta 51 px con padding 4 sopra, 8 ai lati e 16 sotto,
+// 4 px tra gli elementi. Da sinistra: freccia, titolo (16 px medium) e freccia; a destra "Oggi", la select della vista e l'azione.
+// Il padding sotto sostituisce lo spazio che il calendario lascia tra la barra e il contenuto.
+@container (max-width: 640px) {
+  .kp-cal-header { gap: var(--kp-spacer-1); padding: var(--kp-spacer-1) var(--kp-spacer-2) var(--kp-spacer-3); margin-bottom: calc(-1 * var(--kp-spacer-3)); }
+  .kp-cal-header__title { font-size: var(--kp-font-size-base); }
+  .kp-cal-header__spacer { order: 1; }
+  .kp-cal-header__today { order: 2; }
+  .kp-cal-header .kp-cal-header__view { order: 3; }
+  .kp-cal-header__action { order: 4; }
+}

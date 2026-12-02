@@ -1,0 +1,159 @@
+// File Upload del DS Kopernicus (Figma: File Upload). Label e riga d'aiuto/feedback vengono da FormField.
+// Un <input type="file"> vero, trasparente, copre il disegno: riceve click, focus, tastiera e trascinamento.
+//
+// Type = input: Input Group (addon-left, Addon = button) con il bottone secondary subtle "Scegli file" / "Cambia file"
+//   e il campo con "Nessun file selezionato" o il nome del file. Stati come l'Input Field:
+//   focus (active) bordo form/focus/border-color + alone 3 px; invalid / uploaded bordo e icona form/invalid|valid.
+// Type = dropzone: riquadro tratteggiato alto 150 px, padding 24/16, 4 px tra le righe, sfondo body-tertiary-bg,
+//   bordo form/border-color; icona 32 px body-color-secondary; invito + "scegli file" (Button link md); aiuto small.
+//   - active (file trascinato sopra): sfondo primary-bg-subtle, bordo e icona primary;
+//   - disabled: bordo border-color, tutto con opacità .65;
+//   - invalid: bordo form/invalid/border-color; uploaded: bordo form/valid/border-color, icona success,
+//     nome del file (body) + dimensione (small, body-color-secondary) + Icon Button text sm per toglierlo;
+//   - focus da tastiera: bordo form/focus/border-color + alone 3 px (in Figma non c'è: come i campi).
+
+.kp-file-upload .kp-file-upload__control { position: relative; }
+
+.kp-file-upload .kp-file-upload__input {
+  position: absolute;
+  inset: 0;
+  z-index: 6; // sopra il gruppo (il campo con il focus usa z-index 5)
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+
+  &:disabled { cursor: default; }
+}
+
+// ——— Type = input ———
+
+.kp-file-upload .kp-file-upload__button { white-space: nowrap; }
+
+.kp-file-upload .kp-file-upload__value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kp-file-upload .kp-file-upload__placeholder { color: var(--bs-secondary-color); }
+.kp-file-upload .kp-field-disabled .kp-file-upload__placeholder { color: var(--kp-form-disabled-color); }
+
+// Hover sul campo: il bottone prende i colori di hover (come il ::file-selector-button di Bootstrap)
+.kp-file-upload .kp-file-upload__input:hover:not(:disabled) + .kp-input-group .kp-file-upload__button {
+  color: var(--bs-btn-hover-color);
+  background-color: var(--bs-btn-hover-bg);
+  border-color: var(--bs-btn-hover-border-color);
+}
+
+// Focus (Figma: State = active): bordo e alone sul campo, sopra il bottone
+.kp-file-upload .kp-file-upload__input:focus + .kp-input-group > .kp-field {
+  z-index: 5;
+
+  .kp-field__control {
+    border-color: var(--kp-form-focus-border-color);
+    box-shadow: 0 0 0 3px var(--kp-form-focus-shadow-color);
+  }
+}
+// Con l'esito il bordo resta verde/rosso, l'alone si aggiunge
+.kp-file-upload .kp-file-upload__input:focus + .kp-input-group > .kp-field.kp-field-valid .kp-field__control {
+  border-color: var(--kp-form-valid-border-color);
+}
+.kp-file-upload .kp-file-upload__input:focus + .kp-input-group > .kp-field.kp-field-invalid .kp-field__control {
+  border-color: var(--kp-form-invalid-border-color);
+}
+
+// Bottone disabilitato, come il Button (opacità .65)
+.kp-file-upload .kp-file-upload-disabled .kp-file-upload__button { opacity: var(--bs-btn-disabled-opacity, .65); }
+
+// ——— Type = dropzone ———
+
+.kp-file-upload .kp-file-upload__dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-spacer-1);
+  min-height: 9.375rem; // 150 px, come in Figma
+  padding: var(--kp-spacer-4) var(--kp-spacer-3);
+  text-align: center;
+  background-color: var(--bs-tertiary-bg);
+  border: var(--kp-border-width-default) dashed var(--kp-file-upload-border-color, var(--kp-form-border-color));
+  border-radius: var(--kp-form-border-radius);
+
+  .kp-file-upload__icon { flex-shrink: 0; color: var(--bs-secondary-color); }
+}
+
+.kp-file-upload .kp-file-upload__prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-spacer-1);
+  max-width: 100%;
+  font-size: var(--kp-font-size-base);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-body-color);
+}
+
+.kp-file-upload .kp-file-upload__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kp-file-upload .kp-file-upload__size,
+.kp-file-upload .kp-file-upload__hint {
+  margin: 0;
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+  color: var(--bs-secondary-color);
+}
+
+// La × sta sopra l'<input> trasparente, così si può cliccare
+.kp-file-upload .kp-file-upload__remove {
+  position: relative;
+  z-index: 7;
+}
+
+// "scegli file": link-color non ha contrasto 4.5:1 sugli sfondi della dropzone (body-tertiary-bg, primary-bg-subtle):
+// usa primary-text, il blu "testo" del DS (come i bottoni outline)
+.kp-file-upload .kp-file-upload__link.kp-btn-link {
+  --bs-btn-color: var(--kp-primary-text);
+  --bs-btn-hover-color: var(--kp-primary-text);
+}
+
+// Hover sulla dropzone: "scegli file" come un link in hover
+.kp-file-upload .kp-file-upload__input:hover:not(:disabled) ~ .kp-file-upload__prompt .kp-file-upload__link {
+  color: var(--bs-btn-hover-color);
+  text-decoration: underline;
+}
+
+// Focus da tastiera
+.kp-file-upload .kp-file-upload__dropzone:has(.kp-file-upload__input:focus-visible) {
+  border-color: var(--kp-file-upload-border-color, var(--kp-form-focus-border-color));
+  box-shadow: 0 0 0 3px var(--kp-form-focus-shadow-color);
+}
+
+// Esito
+.kp-file-upload .kp-file-upload__dropzone.kp-file-upload-valid {
+  --kp-file-upload-border-color: var(--kp-form-valid-border-color);
+
+  .kp-file-upload__icon { color: var(--bs-success); }
+}
+.kp-file-upload .kp-file-upload__dropzone.kp-file-upload-invalid { --kp-file-upload-border-color: var(--kp-form-invalid-border-color); }
+
+// File trascinato sopra (Figma: State = active)
+.kp-file-upload .kp-file-upload__dropzone.kp-file-upload-dragging {
+  --kp-file-upload-border-color: var(--bs-primary);
+  background-color: var(--bs-primary-bg-subtle);
+
+  .kp-file-upload__icon { color: var(--bs-primary); }
+}
+
+// Disabilitato
+.kp-file-upload .kp-file-upload__dropzone.kp-file-upload-disabled {
+  --kp-file-upload-border-color: var(--bs-border-color);
+  opacity: .65;
+}

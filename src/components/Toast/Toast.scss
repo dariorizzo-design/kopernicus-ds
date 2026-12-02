@@ -1,0 +1,135 @@
+// Toast del DS Kopernicus (Figma: Toast), sopra .toast di Bootstrap 5.3.
+// - largo 350 px (mai più del contenitore), bordo 1 px *-border-subtle, sfondo *-bg-subtle, raggio toast/border-radius (8),
+//   ombra shadow (0 8 16 nero 15%); testi *-text-emphasis (info = grigio, come nell'Alert);
+// - intestazione: padding 8/12, 8 px tra icona, titolo, ora e X, linea sotto *-border-subtle;
+//   icona 16 px, titolo small-strong (14 medium), ora small (14);
+// - messaggio: padding 12, small (14, interlinea 1.5);
+// - X: icona 16 px del colore del testo (contrasto 3:1, come l'Alert) in un bottone 24 × 24 che non cambia
+//   l'altezza dell'intestazione (margini negativi), sfondo leggero in hover, anello di focus pieno.
+// Il ToastProvider li mostra in pila sopra la pagina (.kp-toaster, in fondo al file).
+
+.kp-toast.toast {
+  display: block;
+  width: 21.875rem; // 350 px, come in Figma
+  max-width: 100%;
+  font-size: var(--kp-font-size-sm);
+  line-height: var(--kp-line-height-base);
+  color: var(--kp-toast-color);
+  background-color: var(--kp-toast-bg);
+  background-clip: padding-box;
+  border: var(--kp-border-width-default) solid var(--kp-toast-line-color);
+  border-radius: var(--kp-toast-border-radius);
+  box-shadow: var(--kp-shadow);
+}
+
+@each $c in info, success, warning, danger {
+  .kp-toast.kp-toast-#{$c} {
+    --kp-toast-color: var(--bs-#{$c}-text-emphasis);
+    --kp-toast-bg: var(--bs-#{$c}-bg-subtle);
+    --kp-toast-line-color: var(--bs-#{$c}-border-subtle);
+  }
+}
+
+.kp-toast .kp-toast__header {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-spacer-2);
+  padding: var(--kp-spacer-2) var(--kp-spacer-2-5);
+  border-bottom: var(--kp-border-width-default) solid var(--kp-toast-line-color);
+}
+
+.kp-toast .kp-toast__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: calc(var(--kp-font-size-sm) * var(--kp-line-height-base)); // alta come la riga (21 px)
+}
+
+.kp-toast .kp-toast__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: var(--kp-font-weight-medium);
+}
+
+.kp-toast .kp-toast__time {
+  flex-shrink: 0;
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.kp-toast .kp-toast__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kp-spacer-2);
+  padding: var(--kp-spacer-2-5);
+}
+
+.kp-toast .kp-toast__message {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kp-toast .kp-toast__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  // 24 px di area cliccabile senza spostare nulla: l'icona resta 16 px a filo del padding
+  margin: -.09375rem -.25rem; // (21 - 24) / 2 in verticale, (16 - 24) / 2 in orizzontale
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--kp-border-radius-sm);
+  cursor: pointer;
+
+  &:hover { background-color: rgba(var(--bs-emphasis-color-rgb), .075); }
+
+  &:focus-visible {
+    outline: 2px solid var(--kp-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+
+// ——— ToastProvider: pila in alto a destra (su mobile in alto, larga quanto lo schermo meno 16 px per lato) ———
+// È un popover "manual": sta nel livello più alto della pagina, quindi anche sopra una Modal aperta.
+
+.kp-toaster {
+  position: fixed;
+  inset: var(--kp-spacer-3) var(--kp-spacer-3) auto auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-2);
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 2 * var(--kp-spacer-3));
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  background: transparent;
+  border: 0;
+
+  &:not(:popover-open) { display: none; }
+
+  @media (max-width: 575.98px) {
+    inset: var(--kp-spacer-3) var(--kp-spacer-3) auto var(--kp-spacer-3);
+
+    .kp-toast.toast { width: 100%; }
+  }
+}
+
+.kp-toaster .kp-toast { animation: kp-toast-in .15s ease-out; }
+
+@keyframes kp-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kp-toaster .kp-toast { animation: none; }
+}

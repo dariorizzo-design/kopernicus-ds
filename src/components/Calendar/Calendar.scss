@@ -1,0 +1,107 @@
+// Calendar del DS Kopernicus (Figma: Calendar). Settimana da lunedì; ora alta calendar/hour-height (48 px).
+// Colori degli eventi: token event/<colore>/*. Bordi body-border-color; oggi: cerchio primary.
+
+.kp-calendar {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-spacer-3);
+  color: var(--bs-body-color);
+}
+
+.kp-calendar__weekday { font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); text-transform: capitalize; }
+.kp-calendar__weekday-today { color: var(--kp-primary-text, var(--bs-primary)); }
+.kp-calendar__num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 32px; height: 32px; border-radius: var(--kp-border-radius-pill);
+  font-size: var(--kp-font-size-sm);
+}
+.kp-calendar__num-today { color: var(--kp-color-white); background-color: var(--bs-primary); }
+
+// Mese: la griglia; le celle sono Calendar Day Cell, la riga dei giorni è Calendar Weekdays
+.kp-calendar__month-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.kp-calendar__month-row + .kp-calendar__month-row { border-top: 1px solid var(--bs-border-color); }
+.kp-calendar__month { border: 1px solid var(--bs-border-color); border-radius: var(--kp-border-radius-lg); overflow: hidden; }
+// Contenuto delle celle del mese: eventi, puntini (solo mobile) e "+N altri"
+.kp-calendar__cell-events { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kp-calendar__more { align-self: flex-start; padding: 0 var(--kp-spacer-1); font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); color: var(--bs-secondary-color); cursor: pointer; background: none; border: 0;
+  &:hover { text-decoration: underline; } &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; } }
+
+// Giorno e settimana
+.kp-calendar__time { --kp-cal-gutter: 56px; background-color: var(--bs-body-bg); }
+.kp-calendar__time-head,
+.kp-calendar__allday { display: grid; grid-template-columns: var(--kp-cal-gutter) repeat(var(--kp-cal-days), minmax(0, 1fr)); }
+.kp-calendar__time-head { background-color: var(--bs-body-bg); }
+.kp-calendar__time-day { display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; height: 56px; padding: 0; cursor: pointer; background: none; border: 0;
+  &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: -2px; } }
+.kp-calendar__allday { border-bottom: 1px solid var(--bs-border-color); }
+.kp-calendar__allday-cell { display: flex; flex-direction: column; gap: 2px; padding: var(--kp-spacer-1) 2px; min-width: 0; }
+.kp-calendar__time-body { display: grid; grid-template-columns: var(--kp-cal-gutter) repeat(var(--kp-cal-days), minmax(0, 1fr)); height: calc(var(--kp-calendar-hour-height) * var(--kp-cal-hours)); overflow: hidden; border-top: 1px solid var(--bs-border-color); }
+.kp-calendar__hours { display: flex; flex-direction: column; }
+.kp-calendar__hour { height: var(--kp-calendar-hour-height); padding-right: var(--kp-spacer-2); font-size: var(--kp-font-size-sm); text-align: right; color: var(--bs-secondary-color); transform: translateY(-0.6em); }
+.kp-calendar__time-col { position: relative; border-left: 1px solid var(--bs-border-color); }
+.kp-calendar__time-col-off { background-color: var(--bs-tertiary-bg); }
+.kp-calendar__slot { height: var(--kp-calendar-hour-height); & + & { border-top: 1px solid var(--bs-border-color); } }
+.kp-calendar__placed { position: absolute; }
+// Linea rossa dell'ora attuale (danger) con il pallino a sinistra
+.kp-calendar__now { position: absolute; right: 0; left: -1px; height: 2px; margin-top: -1px; pointer-events: none; background-color: var(--bs-danger);
+  &::before { content: ''; position: absolute; top: -4px; left: -5px; width: 10px; height: 10px; border-radius: 50%; background-color: var(--bs-danger); } }
+.kp-calendar .kp-calendar__placed-chip { height: 100%; }
+
+// Anno (Figma: Year View): 4 colonne da 210 px con 24 px di spazio; ogni mese ha il titolo (sm medium),
+// le iniziali dei giorni (alte 24, secondary-color) e 6 righe di numeri alte 28 (sm regular); festivo: numero event/red/text;
+// oggi: cerchio primary di 24 px con il numero bianco medium.
+.kp-calendar__year { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--kp-spacer-4) var(--kp-spacer-4); }
+.kp-calendar__mini { display: flex; flex-direction: column; gap: var(--kp-spacer-1); min-width: 0; }
+.kp-calendar__mini-title { align-self: flex-start; padding: 0; font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); line-height: 1.5; color: var(--bs-body-color); cursor: pointer; background: none; border: 0;
+  &:hover { text-decoration: underline; } &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; } }
+.kp-calendar__mini-weekdays, .kp-calendar__mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.kp-calendar__mini-weekday { display: flex; align-items: center; justify-content: center; height: 24px; font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
+.kp-calendar__mini-blank { height: 28px; }
+.kp-calendar__mini-day { display: flex; align-items: center; justify-content: center; height: 28px; padding: 0; font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-body-color); cursor: pointer; background: none; border: 0; border-radius: var(--kp-border-radius-default);
+  &:hover { background-color: var(--bs-tertiary-bg); } &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 1px; } }
+.kp-calendar__mini-day-holiday { color: var(--kp-event-red-text); }
+.kp-calendar__mini-num { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; }
+.kp-calendar__mini-num-today { width: 24px; height: 24px; font-weight: var(--kp-font-weight-medium); color: var(--kp-color-white); background-color: var(--bs-primary); border-radius: var(--kp-border-radius-pill); }
+
+// Agenda
+.kp-calendar__agenda { display: flex; flex-direction: column; }
+// Giorno dell'agenda (Figma: Agenda Day): padding 8, 8 px tra la data (44 px) e gli eventi; i giorni pari hanno lo sfondo tertiary-bg
+.kp-calendar__agenda-day { display: flex; gap: var(--kp-spacer-2); align-items: flex-start; padding: var(--kp-spacer-2); &:nth-child(even) { background-color: var(--bs-tertiary-bg); } }
+.kp-calendar__agenda-date { display: flex; flex-direction: column; flex-shrink: 0; gap: 2px; align-items: center; width: 44px; }
+.kp-calendar__agenda-weekday { font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
+.kp-calendar__agenda-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; font-size: var(--kp-font-size-base); font-weight: var(--kp-font-weight-medium); line-height: 1.5; color: var(--bs-body-color); border-radius: var(--kp-border-radius-pill); }
+.kp-calendar__agenda-date-today .kp-calendar__agenda-weekday { color: var(--kp-primary-text, var(--bs-primary)); }
+.kp-calendar__agenda-date-today .kp-calendar__agenda-num { color: var(--kp-color-white); background-color: var(--bs-primary); }
+.kp-calendar__agenda-events { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.kp-calendar__empty { color: var(--bs-secondary-color); }
+
+// Mese mobile (Figma: Mobile Month): intestazione con le iniziali, righe da 48 px a 4 px una dall'altra, senza bordi;
+// numero in un cerchio da 28 px (oggi: primary con testo bianco), sotto fino a 2 puntini primary da 5 px e "+N";
+// poi un divisore e gli eventi del giorno scelto (titolo medium e Agenda Item), padding 8.
+.kp-calendar__mweekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); height: 28px; align-items: center; }
+.kp-calendar__mweekday { font-size: var(--kp-font-size-sm); line-height: 1.5; text-align: center; color: var(--bs-secondary-color); text-transform: uppercase; }
+.kp-calendar__mgrid { display: flex; flex-direction: column; gap: 4px; }
+.kp-calendar__mweekdays { margin-bottom: -4px; }
+.kp-calendar__mrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.kp-calendar__mcell { min-width: 0; }
+.kp-calendar__mday { display: flex; flex-direction: column; gap: 2px; align-items: center; width: 100%; height: 48px; padding: 4px 0 0; color: var(--bs-body-color); cursor: pointer; background: none; border: 0;
+  &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: -2px; } }
+.kp-calendar__mnum { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; font-size: var(--kp-font-size-sm); line-height: 1.5; border-radius: var(--kp-border-radius-pill); }
+.kp-calendar__mnum-out { color: var(--bs-tertiary-color); }
+.kp-calendar__mnum-today { font-weight: var(--kp-font-weight-medium); color: var(--kp-color-white); background-color: var(--bs-primary); }
+.kp-calendar__mnum-selected { box-shadow: inset 0 0 0 2px var(--bs-primary); }
+.kp-calendar__mdots { display: flex; gap: 2px; align-items: center; height: 12px; }
+.kp-calendar__mdot { width: 5px; height: 5px; border-radius: 50%; background-color: var(--bs-primary); }
+.kp-calendar__mmore { font-size: 10px; line-height: 12px; color: var(--bs-secondary-color); &::after { content: attr(data-more); } }
+.kp-calendar__mdivider { height: 1px; margin-top: var(--kp-spacer-2); background-color: var(--bs-border-color); } // 8 px tra l'ultima riga e il divisore
+.kp-calendar__mlist { display: flex; flex-direction: column; gap: 4px; padding: var(--kp-spacer-2) var(--kp-spacer-2) 0; }
+.kp-calendar__mtitle { margin: 0; font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); line-height: 1.5; }
+
+// Settimana e giorno mobile (Figma: Mobile Week): gutter di 40 px, colonne strette; i blocchi hanno solo il titolo, che va a capo (fino a 3 righe)
+@container (max-width: 640px) {
+  .kp-calendar__time { --kp-cal-gutter: 40px; }
+  .kp-calendar__hour { padding-right: 4px; }
+  .kp-calendar__placed .kp-event-chip__line { display: none; }
+  .kp-calendar__placed .kp-event-chip__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; white-space: normal; overflow-wrap: anywhere; }
+}

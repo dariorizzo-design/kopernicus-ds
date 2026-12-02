@@ -1,0 +1,24 @@
+// Selection Bar del DS Kopernicus (Figma: Selection Bar): barra delle azioni di gruppo.
+// Sfondo body-bg, bordo body-border-color, raggio lg (8 px), ombra come Figma (0 8 16 al 15%), padding 8 px
+// (16 a sinistra), 16 px tra gli elementi. Conteggio sm medium; poi il link "Annulla selezione", distruttivo
+// (colore danger-text-emphasis, come il rosso dei festivi), e il bottone primary sm dell'azione.
+
+.kp-selection-bar {
+  display: inline-flex;
+  gap: var(--kp-spacer-3);
+  align-items: center;
+  padding: var(--kp-spacer-2) var(--kp-spacer-2) var(--kp-spacer-2) var(--kp-spacer-3);
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--kp-border-radius-lg);
+  box-shadow: var(--kp-shadow);
+}
+.kp-selection-bar__count { font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); line-height: 1.5; white-space: nowrap; }
+
+// Annulla selezione: link distruttivo (rosso). Il Button link usa link-color, qui si cambiano le sue variabili.
+.kp-selection-bar .kp-selection-bar__cancel.kp-btn-link {
+  --bs-btn-color: var(--bs-danger-text-emphasis);
+  --bs-btn-hover-color: var(--bs-danger-text-emphasis);
+  --bs-btn-active-color: var(--bs-danger-text-emphasis);
+}

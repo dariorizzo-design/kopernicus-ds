@@ -1,0 +1,42 @@
+// Menu Item del DS Kopernicus (Figma: Menu Item): voce del menu laterale.
+// Livello 1: alta 40 px, padding 8/16, 12 px tra gli elementi, raggio 6, testo body (16/1.5), icona 16 px in un riquadro 16x24.
+// Livello 2: senza icona, padding sinistro 48. Hover: tertiary-bg. Active: fondo primary, testo e icona bianchi.
+// Disabled: fondo secondary-bg, testo secondary-color. Focus: anello di 2 px a 2 px di distanza (raggio 10).
+// Compresso: 40x40, solo icona al centro, badge in alto a destra (2 px sotto il bordo alto, 5 px fuori a destra).
+
+.kp-menu-entry { margin: 0; padding: 0; list-style: none; }
+.kp-menu-entry__sub { display: flex; flex-direction: column; gap: var(--kp-spacer-1); margin: var(--kp-spacer-1) 0 0; padding: 0; list-style: none; }
+
+.kp-menu-item {
+  position: relative;
+  display: flex;
+  gap: var(--kp-spacer-2-5);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--kp-spacer-2) var(--kp-spacer-3);
+  font-family: inherit;
+  font-size: var(--kp-font-size-base);
+  line-height: 1.5;
+  color: var(--bs-body-color);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--kp-border-radius-default);
+
+  &:hover:not(.is-active):not(.is-disabled) { background-color: var(--bs-tertiary-bg); }
+  &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; }
+  &.is-active { color: var(--kp-color-white); background-color: var(--bs-primary); }
+  &.is-disabled { color: var(--bs-secondary-color); cursor: not-allowed; background-color: var(--bs-secondary-bg); }
+}
+.kp-menu-item-level-2 { padding-left: 48px; }
+.kp-menu-item__icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 16px; height: 24px; }
+.kp-menu-item__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kp-menu-item__chevron { flex-shrink: 0; transition: transform 0.15s; }
+.kp-menu-item[aria-expanded='true'] .kp-menu-item__chevron { transform: rotate(180deg); }
+
+.kp-menu-item-collapsed { justify-content: center; width: 40px; height: 40px; padding: 0; }
+.kp-menu-item-collapsed .kp-menu-item__badge { position: absolute; top: 2px; right: -5px; pointer-events: none; }

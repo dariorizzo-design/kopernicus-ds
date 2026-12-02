@@ -1,0 +1,12 @@
+// Tab Bar del DS Kopernicus (Figma: Tab Bar): larga quanto il contenitore (375 px nel mobile), padding 8 sopra e sotto,
+// voci alte 39 px (56 in tutto), fondo body-bg e linea di 1 px border-color sopra.
+
+.kp-tab-bar {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--kp-spacer-2) 0;
+  background-color: var(--bs-body-bg);
+  border-top: 1px solid var(--bs-border-color);
+}
+.kp-tab-bar__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.kp-tab-bar__list .kp-tab-bar-item { min-height: 39px; }
