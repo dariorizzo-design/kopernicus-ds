@@ -80,3 +80,10 @@ test('invertita: fondo scuro e testo chiaro, annulla in text chiaro, azione prim
   expect(css(action).backgroundColor).toBe('rgb(13, 110, 253)');
   expect(css(bar).borderTopLeftRadius).toBe('16px'); // resta concentrica
 });
+
+test('comparsa animata: sale e si schiarisce in 180 ms (spenta con "riduci movimento")', async () => {
+  const el = await mount();
+  const bar = el.querySelector('.kp-selection-bar')!;
+  expect(css(bar).animationName).toBe('kp-selection-bar-in');
+  expect(css(bar).animationDuration).toBe('0.18s');
+});

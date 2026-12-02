@@ -44,10 +44,3 @@
 
 // Selection Bar: posizionata dal componente FloatingBar vicino all'ultimo giorno cliccato
 .floating-bar { position: fixed; z-index: 20; }
-
-// Comparsa della barra: sale di 10 px e si schiarisce in 180 ms (spenta con "riduci movimento"); alla chiusura sparisce subito
-@keyframes floating-bar-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.floating-bar { animation: floating-bar-in 180ms ease-out; }
-@media (prefers-reduced-motion: reduce) {
-  .floating-bar { animation: none; }
-}

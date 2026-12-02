@@ -39,7 +39,7 @@ const meta = {
   />
 )}`,
     ),
-    docs: { description: { component: 'Barra delle azioni di gruppo (Figma: **Selection Bar**), da mostrare quando uno o più elementi sono selezionati: giorni del calendario presenze, righe di una tabella, voci di un elenco. Conteggio a sinistra, bottone secondario "Annulla selezione" (anche con il tasto Esc) e azione principale, che è un Button primary sm: cambia testo e icona. L\'annuncio per gli screen reader avviene quando cambia il conteggio.' } },
+    docs: { description: { component: 'Barra delle azioni di gruppo (Figma: **Selection Bar**), da mostrare quando uno o più elementi sono selezionati: giorni del calendario presenze, righe di una tabella, voci di un elenco. Conteggio a sinistra, bottone secondario "Annulla selezione" (anche con il tasto Esc) e azione principale, che è un Button primary sm: cambia testo e icona. Quando compare sale di 10 px e si schiarisce in 180 ms (non con "riduci movimento"). L\'annuncio per gli screen reader avviene quando cambia il conteggio.' } },
   },
   render: a => <SelectionBar appearance={a.appearance} count={a.count} actionLabel={a.actionLabel} cancelLabel={a.cancelLabel} onAction={a.onAction} onCancel={a.onCancel} />,
 } satisfies Meta<Args>;
