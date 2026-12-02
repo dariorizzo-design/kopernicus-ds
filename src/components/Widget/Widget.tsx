@@ -1,13 +1,13 @@
-import type { HTMLAttributes } from 'react';
+import type { HTMLAttributes, MouseEvent } from 'react';
 import { ArrowRight, type LucideIcon } from 'lucide-react';
-import { IconButton } from '../Button/IconButton';
+import { buttonClassName, ICON_SIZE } from '../Button/Button';
 import './Widget.scss';
 
 export type WidgetSize = 'sm' | 'md';
 /** Toni di Figma (neutral, warning, success, danger, info) più i colori delle presenze, come nelle Absence Chip. */
 export type WidgetTone = 'neutral' | 'warning' | 'success' | 'danger' | 'info' | 'blue' | 'yellow' | 'purple' | 'teal' | 'orange' | 'pink' | 'gray';
 
-export interface WidgetProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface WidgetProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'onClick'> {
   /** Taglia (Figma: Size): `sm` in riga, `md` con titolo e numero grande. */
   size?: WidgetSize;
   /** Tono (Figma: Tone): colore dello sfondo e dell'icona. */
@@ -20,47 +20,71 @@ export interface WidgetProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   label: string;
   /** Titolo, solo nella taglia `md` (Figma: Title). */
   title?: string;
-  /** Click sull'azione a freccia. Senza, l'azione non compare. */
-  onAction?: () => void;
-  /** Nome accessibile dell'azione (predefinito "Vai al dettaglio"). */
-  actionLabel?: string;
+  /** Con `href` tutto il widget è un link, con `onClick` un bottone; senza nessuno dei due è statico e la freccia non compare. */
+  href?: string;
+  /** Click sul widget. Riceve l'evento: con un router si chiama `event.preventDefault()` e si cambia pagina senza ricaricare. */
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
 }
 
 /**
  * Riepilogo con un numero in evidenza (Figma: Widget), per esempio "Da giustificare" o "Ferie residue".
- * Due taglie (sm in riga, md con titolo) e cinque toni; l'azione a destra è un Icon Button con la freccia.
+ * Due taglie (sm in riga, md con titolo) e cinque toni. Con `href` o `onClick` è interattivo su tutta la superficie
+ * (link o bottone, un solo punto di focus) e mostra a destra la freccia, che è decorativa: il nome accessibile è il testo del widget.
  */
-export function Widget({ size = 'sm', tone = 'neutral', icon: Icon, value, label, title, onAction, actionLabel = 'Vai al dettaglio', className, ...rest }: WidgetProps) {
+export function Widget({ size = 'sm', tone = 'neutral', icon: Icon, value, label, title, href, onClick, className, ...rest }: WidgetProps) {
+  const interactive = href !== undefined || onClick !== undefined;
   const icon = (
     <span className="kp-widget__icon" aria-hidden="true">
       <Icon size={16} />
     </span>
   );
-  const action = onAction && <IconButton icon={ArrowRight} label={actionLabel} color="secondary" variant="subtle" size="sm" tooltip={false} onClick={onAction} className="kp-widget__action" />;
-  const classes = ['kp-widget', `kp-widget-${size}`, `kp-widget-${tone}`, className].filter(Boolean).join(' ');
-  if (size === 'md') {
-    return (
-      <div {...rest} className={classes}>
-        <div className="kp-widget__header">
+  // Freccia decorativa con l'aspetto dell'Icon Button subtle secondary sm: il click è di tutto il widget
+  const action = interactive && (
+    <span className={buttonClassName('subtle', 'secondary', 'sm', 'kp-btn-icon kp-widget__action')} aria-hidden="true">
+      <ArrowRight size={ICON_SIZE.sm} />
+    </span>
+  );
+  const classes = ['kp-widget', `kp-widget-${size}`, `kp-widget-${tone}`, interactive && 'kp-widget-interactive', className].filter(Boolean).join(' ');
+  const content =
+    size === 'md' ? (
+      <>
+        <span className="kp-widget__header">
           {icon}
           {title && <span className="kp-widget__title">{title}</span>}
-        </div>
-        <div className="kp-widget__content">
-          <div className="kp-widget__text">
+        </span>
+        <span className="kp-widget__content">
+          <span className="kp-widget__text">
             <span className="kp-widget__value">{value}</span>
             <span className="kp-widget__label">{label}</span>
-          </div>
+          </span>
           {action}
-        </div>
-      </div>
+        </span>
+      </>
+    ) : (
+      <>
+        {icon}
+        <span className="kp-widget__value">{value}</span>
+        <span className="kp-widget__label">{label}</span>
+        {action}
+      </>
+    );
+  if (href !== undefined) {
+    return (
+      <a {...rest} href={href} onClick={onClick} className={classes}>
+        {content}
+      </a>
+    );
+  }
+  if (onClick) {
+    return (
+      <button {...(rest as HTMLAttributes<HTMLButtonElement>)} type="button" onClick={onClick} className={classes}>
+        {content}
+      </button>
     );
   }
   return (
-    <div {...rest} className={classes}>
-      {icon}
-      <span className="kp-widget__value">{value}</span>
-      <span className="kp-widget__label">{label}</span>
-      {action}
+    <div {...(rest as HTMLAttributes<HTMLDivElement>)} className={classes}>
+      {content}
     </div>
   );
 }

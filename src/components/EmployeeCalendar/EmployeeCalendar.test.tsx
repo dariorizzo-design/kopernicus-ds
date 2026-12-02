@@ -84,3 +84,14 @@ test('chip: 16 px da 1132 px di larghezza in su, 14 px sotto; sotto 842 px solo 
   el = await mount({}, 800);
   expect(getComputedStyle(el.querySelector('.kp-absence-chip__title')!).position).toBe('absolute'); // solo icona
 });
+
+test('solo icona: la richiesta rifiutata nasconde anche la seconda riga, che resta nel tooltip', async () => {
+  const el = await mount({ absences: [{ date: '2026-11-24', type: 'ferie', status: 'rejected' }] }, 800);
+  const chip = el.querySelector('.kp-absence-chip')!;
+  expect(getComputedStyle(chip.querySelector('.kp-absence-chip__detail')!).position).toBe('absolute');
+  expect(chip.getAttribute('title')).toBe('Ferie · Richiesta rifiutata');
+  act(() => root?.unmount());
+  host?.remove();
+  const wide = await mount({ absences: [{ date: '2026-11-24', type: 'ferie', status: 'rejected' }] }, 1200);
+  expect(getComputedStyle(wide.querySelector('.kp-absence-chip__detail')!).position).toBe('static'); // con spazio la riga c'è
+});

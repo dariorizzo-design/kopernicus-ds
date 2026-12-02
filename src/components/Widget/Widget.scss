@@ -7,6 +7,8 @@
 
 .kp-widget {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0; // azzera quello di <button>; la taglia sm imposta il proprio
   width: 240px;
   flex-shrink: 0;
   color: var(--bs-body-color);
@@ -28,6 +30,21 @@
 .kp-widget__value { line-height: 1.2; color: var(--bs-body-color); }
 .kp-widget__label { font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
 .kp-widget__action { flex-shrink: 0; }
+
+// Interattivo (href o onClick): tutta la superficie è un link o un bottone. Reset di <button> e <a>; cursore a mano;
+// ombra (shadow-sm) in hover e freccia che si evidenzia insieme al widget; anello di focus attorno al widget.
+.kp-widget-interactive {
+  font: inherit;
+  color: var(--bs-body-color);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 150ms ease-out;
+  &:hover { color: var(--bs-body-color); text-decoration: none; box-shadow: var(--kp-shadow-sm); }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+  &:hover .kp-widget__action { border-color: var(--bs-secondary); }
+  &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; }
+}
 
 .kp-widget-sm { display: flex; gap: 10px; align-items: center; padding: var(--kp-spacer-2-5); border-radius: var(--kp-border-radius-xl); }
 .kp-widget-sm .kp-widget__value { font-size: var(--kp-font-size-h3); font-weight: var(--kp-font-weight-medium); }

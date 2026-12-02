@@ -14,7 +14,7 @@ async function mount(props: Partial<WidgetProps> = {}, width = 240) {
   host.style.width = `${width}px`;
   document.body.appendChild(host);
   root = createRoot(host);
-  await act(async () => root!.render(<Widget icon={TrendingUp} value="12" label="descrizione" title="Titolo" onAction={() => {}} {...props} />));
+  await act(async () => root!.render(<Widget icon={TrendingUp} value="12" label="descrizione" title="Titolo" onClick={() => {}} {...props} />));
   return host.querySelector('.kp-widget')!;
 }
 afterEach(() => {
@@ -63,11 +63,31 @@ test('larghezza fissa di 240 px, qualunque sia il contenitore', async () => {
   expect(w.getBoundingClientRect().width).toBeCloseTo(240, 0);
 });
 
-test('azione: compare solo con onAction ed è cliccabile', async () => {
+test('interattivo: tutto il widget è un bottone; la freccia è decorativa e senza onClick né href non c\'è', async () => {
   const fn = vi.fn();
-  const w = await mount({ onAction: fn });
-  await userEvent.click(w.querySelector('button')!);
-  expect(fn).toHaveBeenCalledTimes(1);
+  const w = await mount({ onClick: fn });
+  expect(w.tagName).toBe('BUTTON');
+  expect(w.querySelectorAll('button')).toHaveLength(0); // niente bottone annidato
+  const arrow = w.querySelector('.kp-widget__action')!;
+  expect(arrow.getAttribute('aria-hidden')).toBe('true');
+  await userEvent.click(w.querySelector('.kp-widget__label')!); // click sul testo
+  await userEvent.click(arrow); // click sulla freccia
+  expect(fn).toHaveBeenCalledTimes(2);
+  expect(css(w).cursor).toBe('pointer');
   act(() => root!.render(<Widget icon={TrendingUp} value="1" label="x" />));
-  expect(host!.querySelector('button')).toBeNull();
+  const plain = host!.querySelector('.kp-widget')!;
+  expect(plain.tagName).toBe('DIV');
+  expect(plain.querySelector('.kp-widget__action')).toBeNull();
+});
+
+test('con href tutto il widget è un link; hover con ombra e focus con anello', async () => {
+  const w = await mount({ href: '/richieste', onClick: undefined });
+  expect(w.tagName).toBe('A');
+  expect(w.getAttribute('href')).toBe('/richieste');
+  expect(css(w).textDecorationLine).toBe('none');
+  await userEvent.hover(w);
+  expect(css(w).boxShadow).not.toBe('none');
+  await userEvent.keyboard('{Tab}');
+  expect(css(w).outlineStyle).toBe('solid');
+  expect(css(w).outlineWidth).toBe('2px');
 });

@@ -11,6 +11,8 @@
 @container (max-width: 842px) {
   // Solo l'icona, ma il testo resta per gli screen reader (nome accessibile del chip)
   .kp-emp-cal .kp-absence-chip__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  // Anche la seconda riga della richiesta rifiutata si nasconde (resta per gli screen reader e nel tooltip)
+  .kp-emp-cal .kp-absence-chip__detail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .kp-emp-cal .kp-absence-chip { justify-content: center; padding: 2px; }
 }
 
