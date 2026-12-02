@@ -55,3 +55,10 @@
   .page__calendar .kp-emp-cal__row { flex: 1 1 0; min-height: 68px; }
   .page__calendar .kp-day-tile.kp-day-tile-tile { min-height: 0; }
 }
+
+// Prova: i giorni festivi hanno solo il testo rosso (numero e nome), senza fondo rosso: restano il bianco o il grigio del weekend
+.page__calendar .kp-day-tile.kp-day-tile-holiday.kp-day-tile-tile { background-color: var(--bs-body-bg); }
+.page__calendar .kp-day-tile.kp-day-tile-holiday.kp-day-tile-weekend.kp-day-tile-tile { background-color: var(--bs-secondary-bg); }
+
+// Prova: il titolo del mese nell'intestazione del calendario un peso in meno (da medium a normal)
+.page__calendar .kp-cal-header__title { font-weight: var(--kp-font-weight-normal); }

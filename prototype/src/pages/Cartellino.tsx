@@ -16,7 +16,7 @@ export function Cartellino() {
       <section className="page__widgets" aria-label="Riepilogo">
         <Widget size="sm" tone="yellow" icon={CalendarClock} value={s.toJustify} label="da giustificare" onAction={() => navigate('/richieste')} />
         <Widget size="sm" tone="info" icon={Hourglass} value={s.pending} label="richieste in attesa" onAction={() => navigate('/richieste')} />
-        <Widget size="sm" tone="pink" icon={Palmtree} value={s.vacationLeft} label="giorni di ferie residui" actionLabel="Vai alle ferie" onAction={() => navigate('/richieste')} />
+        <Widget size="sm" tone="pink" icon={Palmtree} value={s.vacationLeft} label="ferie residue" actionLabel="Vai alle ferie" onAction={() => navigate('/richieste')} />
       </section>
       <section className="page__calendar" aria-label="Calendario">
         <EmployeeCalendar absences={ABSENCES} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" headerAction={<Button size="sm" iconLeft={CalendarCheck} onClick={() => navigate('/richieste')}>Giustifica</Button>} />
