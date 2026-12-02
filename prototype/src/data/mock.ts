@@ -40,3 +40,17 @@ export function summary(absences: Absence[]) {
     vacationLeft: VACATION_DAYS_LEFT,
   };
 }
+
+/** Commesse su cui si possono imputare le ore (dati finti). */
+export const PROJECTS = [
+  { value: 'PRJ-0142', label: 'PRJ-0142 · Portale clienti' },
+  { value: 'PRJ-0187', label: 'PRJ-0187 · App mobile' },
+  { value: 'INT-0001', label: 'INT-0001 · Formazione interna' },
+];
+
+/** Giorni scoperti da giustificare: passati, con "da giustificare" o con la richiesta rifiutata (e nessuna presenza valida). */
+export function uncoveredDays(absences: Absence[], today: string): string[] {
+  const covered = new Set(absences.filter(a => a.type !== 'daGiustificare' && a.status !== 'rejected').map(a => a.date));
+  const candidates = new Set(absences.filter(a => a.type === 'daGiustificare' || a.status === 'rejected').map(a => a.date));
+  return [...candidates].filter(d => !covered.has(d) && d <= today).sort();
+}

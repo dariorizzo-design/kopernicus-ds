@@ -82,14 +82,17 @@ export interface EmployeeCalendarProps {
   onSelectedDateChange?: (date: ISODate | undefined) => void;
   /**
    * Selezione: `single` (predefinito) un giorno alla volta; `multiple` ogni click aggiunge o toglie un giorno e
-   * Maiusc + click aggiunge l'intervallo dall'ultimo giorno cliccato. Tutti i giorni mostrati sono selezionabili
-   * (passati, futuri, con o senza assenze, anche di un altro mese).
+   * Maiusc + click aggiunge l'intervallo dall'ultimo giorno cliccato. Si selezionano tutti i giorni non giustificati
+   * (passati o futuri, vuoti, da giustificare o con richiesta rifiutata, anche di un altro mese). Un giorno già giustificato
+   * (presenza registrata o richiesta approvata o in attesa) non entra mai nella selezione: senza una selezione in corso il click chiama `onDetailRequest`, mentre una selezione è in corso la sua cella non è interattiva.
    */
   selectionMode?: 'single' | 'multiple';
   /** Giorni selezionati con `selectionMode="multiple"` ("AAAA-MM-GG"). Se li passi li decidi tu; altrimenti si gestiscono da soli. */
   selectedDates?: ISODate[];
   defaultSelectedDates?: ISODate[];
   onSelectedDatesChange?: (dates: ISODate[]) => void;
+  /** Con `selectionMode="multiple"`: click su un giorno già giustificato, per mostrarne il dettaglio. Solo se non c'è una selezione in corso (altrimenti la cella non è interattiva). */
+  onDetailRequest?: (date: ISODate) => void;
   /** Click su un giorno (su tutta la tessera, non sui chip). Le tessere sono sempre interattive: hover e selezione al click. */
   onDayClick?: (date: ISODate) => void;
   locale?: string;
@@ -119,6 +122,7 @@ export function EmployeeCalendar({
   selectedDates: selectedDatesProp,
   defaultSelectedDates = [],
   onSelectedDatesChange,
+  onDetailRequest,
   onDayClick,
   locale = 'it-IT',
   headerAction,
@@ -140,14 +144,24 @@ export function EmployeeCalendar({
     if (selectedDatesProp === undefined) setInnerDates(dates);
     onSelectedDatesChange?.(dates);
   };
+  // Giustificato: presenza registrata o richiesta approvata o in attesa. "Da giustificare" e richieste rifiutate lasciano il giorno scoperto.
+  const justified = new Set(absences.filter(a => a.type !== 'daGiustificare' && a.status !== 'rejected').map(a => a.date));
+  // Mentre c'è una selezione in corso i giorni già giustificati non sono interattivi (né click, né hover); senza selezione si aprono per il dettaglio
+  const locked = multiple && selectedDates.length > 0 ? justified : new Set<ISODate>();
   const handleDayClick = (d: ISODate) => {
     if (multiple) {
+      if (justified.has(d)) {
+        onDetailRequest?.(d); // non entra nella selezione: se ne vede il dettaglio
+        onDayClick?.(d);
+        return;
+      }
       if (shift.current && anchor.current) {
         // Intervallo dall'ultimo giorno cliccato a questo, tra i giorni mostrati
         const shown = weeks.flat();
         const a = shown.indexOf(anchor.current);
         const b = shown.indexOf(d);
-        const range = a >= 0 && b >= 0 ? shown.slice(Math.min(a, b), Math.max(a, b) + 1) : [d];
+        // Nell'intervallo entrano solo i giorni non giustificati: quelli già giustificati restano fuori
+        const range = (a >= 0 && b >= 0 ? shown.slice(Math.min(a, b), Math.max(a, b) + 1) : [d]).filter(x => !justified.has(x));
         setSelectedDates([...new Set([...selectedDates, ...range])].sort());
       } else {
         setSelectedDates(selectedSet.has(d) ? selectedDates.filter(x => x !== d) : [...selectedDates, d].sort());
@@ -174,7 +188,7 @@ export function EmployeeCalendar({
 
   /** Tessera di un giorno con le sue assenze; `index` è la posizione nella settimana (5 e 6 = weekend). */
   const cell = (d: ISODate, index: number, outside = false) => (
-    <CalendarDayCell key={d} date={d} appearance="tile" locale={locale} today={d === today} weekend={index >= 5} holiday={holidayNames.has(d)} holidayName={holidayNames.get(d)} unjustified={unjustifiedSet.has(d)} selected={multiple ? selectedSet.has(d) : d === selectedDate} outside={outside} onDayClick={handleDayClick}>
+    <CalendarDayCell key={d} date={d} appearance="tile" locale={locale} today={d === today} weekend={index >= 5} holiday={holidayNames.has(d)} holidayName={holidayNames.get(d)} unjustified={unjustifiedSet.has(d)} selected={multiple ? selectedSet.has(d) : d === selectedDate} disabled={locked.has(d)} outside={outside} onDayClick={handleDayClick}>
       {!outside && (() => {
         const chips = absences.filter(a => a.date === d).map(a => <AbsenceChip key={`${a.type}-${a.hours ?? ''}`} type={a.type} hours={a.hours} status={a.status} data-chip="" />);
         return overflow === 'more' ? <DayAbsences onMore={() => handleDayClick(d)}>{chips}</DayAbsences> : chips;
