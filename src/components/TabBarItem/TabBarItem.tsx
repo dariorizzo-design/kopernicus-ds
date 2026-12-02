@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import './TabBarItem.scss';
 
@@ -10,7 +11,8 @@ export interface TabBarItemProps {
   active?: boolean;
   /** Con `href` la voce è un link, altrimenti un bottone. */
   href?: string;
-  onClick?: () => void;
+  /** Click sulla voce. Riceve l'evento: con un router si chiama `event.preventDefault()` e si cambia pagina senza ricaricare. */
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
   className?: string;
 }
 

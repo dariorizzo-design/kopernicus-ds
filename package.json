@@ -8,6 +8,7 @@
     "build": "npm run tokens && tsc -b && storybook build",
     "lint": "oxlint",
     "storybook": "storybook dev -p 6006",
+    "prototype": "vite --config prototype/vite.config.ts",
     "build-storybook": "storybook build",
     "tokens": "node scripts/build-tokens.mjs",
     "test": "vitest run"
@@ -37,6 +38,7 @@
     "@vitest/coverage-v8": "latest",
     "oxlint": "^1.90.0",
     "playwright": "latest",
+    "react-router-dom": "^7.18.7",
     "sass": "^1.108.0",
     "storybook": "^10.6.6",
     "storybook-addon-pseudo-states": "^10.6.6",

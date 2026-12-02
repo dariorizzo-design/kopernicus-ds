@@ -20,7 +20,8 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
+    "paths": { "@ds/*": ["./src/*"] },
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src", "prototype/src"]
 }

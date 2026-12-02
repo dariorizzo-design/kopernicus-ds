@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import { ChevronDown, type LucideIcon } from 'lucide-react';
 import { NotificationBadge, notificationText } from '../NotificationBadge/NotificationBadge';
 import { Tooltip } from '../Tooltip/Tooltip';
@@ -22,7 +22,8 @@ export interface MenuItemProps {
   collapsed?: boolean;
   /** Con `href` la voce è un link, altrimenti un bottone. */
   href?: string;
-  onClick?: () => void;
+  /** Click sulla voce. Riceve l'evento: con un router si chiama `event.preventDefault()` e si cambia pagina senza ricaricare. */
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
   /** Sottovoci (livello 2): la voce mostra il chevron e le apre o chiude. */
   children?: ReactNode;
   /** Sottovoci aperte (controllato) o all'inizio (`defaultExpanded`). */
@@ -51,10 +52,10 @@ export function MenuItem({
   };
 
   const classes = ['kp-menu-item', `kp-menu-item-level-${level}`, active && 'is-active', disabled && 'is-disabled', collapsed && 'kp-menu-item-collapsed', className].filter(Boolean).join(' ');
-  const handle = () => {
+  const handle = (e: MouseEvent<HTMLElement>) => {
     if (disabled) return;
     if (hasChildren) toggle();
-    onClick?.();
+    onClick?.(e);
   };
   const badgeText = badge !== undefined ? notificationText('number', badge) : undefined;
   const content = (

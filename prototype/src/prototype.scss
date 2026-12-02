@@ -1,0 +1,36 @@
+// Stili del prototipo (non fanno parte della libreria). I valori provvisori sono quelli delle schermate del Figma:
+// zona principale con 12 px ai lati e 24 px sopra e sotto; da decidere insieme.
+
+.app { display: flex; min-height: 100vh; background-color: var(--bs-body-bg); color: var(--bs-body-color); }
+.app__menu { position: sticky; top: 0; flex-shrink: 0; align-self: flex-start; height: 100vh; }
+.app__menu .kp-side-menu { height: 100%; }
+.app__main { flex: 1; min-width: 0; padding: var(--kp-spacer-4) var(--kp-spacer-2-5); }
+// Margini della pagina (decisi): desktop (da 992 px) 24 px ai lati; tablet e telefono ancora provvisori (12 px)
+@media (min-width: 992px) {
+  .app__main { padding-right: var(--kp-spacer-4); padding-left: var(--kp-spacer-4); }
+}
+.app__tabbar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 10; }
+
+// Sotto 768 px la Tab Bar è fissa in basso: lascia posto al contenuto
+@media (max-width: 767.98px) {
+  .app__main { padding: var(--kp-spacer-3) var(--kp-spacer-2-5) calc(56px + var(--kp-spacer-4)); }
+}
+
+.page { display: flex; flex-direction: column; gap: var(--kp-spacer-4); }
+.page__widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--kp-spacer-3); }
+.page__widgets .kp-widget { width: auto; }
+.page__placeholder { color: var(--bs-secondary-color); }
+@media (max-width: 767.98px) {
+  .page__widgets { grid-template-columns: 1fr; gap: var(--kp-spacer-2); }
+}
+
+.page-header { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); align-items: flex-start; justify-content: space-between; }
+.page-header__title { margin: 0; font-size: var(--kp-font-size-h3); line-height: 1.2; }
+.page-header__desc { margin: var(--kp-spacer-1) 0 0; font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
+
+// Desktop (da 992 px). In fondo al file, dopo le regole di base, perché abbia la precedenza.
+@media (min-width: 992px) {
+  // Griglia a 12 colonne con 24 px tra le colonne; ogni riepilogo (Widget) occupa 3 colonne (decisione: opzione A)
+  .page__widgets { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--kp-spacer-4); }
+  .page__widgets > .kp-widget { grid-column: span 3; }
+}
