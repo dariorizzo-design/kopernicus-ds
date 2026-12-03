@@ -5,6 +5,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { composeStories } from '@storybook/react-vite';
 import * as stories from './DatePicker.stories';
+import { DatePicker } from './DatePicker';
 import '../../styles';
 
 const { Playground } = composeStories(stories);
@@ -49,4 +50,27 @@ test('largo quanto il contenuto: la data si legge intera e il campo non riempie 
   expect(g1).toBeLessThan(200); // ~ 153 px in Figma
   expect(g2).toBeGreaterThan(g1);
   expect(g2).toBeLessThan(320);
+});
+
+test('più date (type multiple): il calendario resta aperto, ogni click aggiunge o toglie un giorno e il campo le elenca; le date si possono scrivere', async () => {
+  const seen: string[][] = [];
+  const el = await mount(<DatePicker type="multiple" label="Date" defaultValue={['2026-11-05']} today="2026-11-26" onChange={d => seen.push(d)} name="giorni" />);
+  const input = el.querySelector<HTMLInputElement>('.kp-field__control')!;
+  expect(input.value).toBe('05/11/2026');
+  await userEvent.click(input);
+  await nextFrame();
+  const day = (iso: string) => document.querySelector<HTMLElement>(`[data-date="${iso}"]`)!;
+  await userEvent.click(day('2026-11-12'));
+  await userEvent.click(day('2026-11-03'));
+  expect(seen.at(-1)).toEqual(['2026-11-03', '2026-11-05', '2026-11-12']);
+  expect(input.value).toBe('03/11/2026, 05/11/2026, 12/11/2026');
+  expect(document.querySelector('.kp-date-calendar')).not.toBeNull(); // ancora aperto
+  await userEvent.click(day('2026-11-05')); // toglie
+  expect(seen.at(-1)).toEqual(['2026-11-03', '2026-11-12']);
+  expect([...el.querySelectorAll<HTMLInputElement>('input[type="hidden"][name="giorni"]')].map(i => i.value)).toEqual(['2026-11-03', '2026-11-12']);
+  // Scritte a mano, separate da virgola
+  await userEvent.clear(input);
+  await userEvent.type(input, '10/11/2026, 11/11/2026');
+  await userEvent.tab();
+  expect(seen.at(-1)).toEqual(['2026-11-10', '2026-11-11']);
 });

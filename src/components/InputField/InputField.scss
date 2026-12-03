@@ -6,7 +6,7 @@
 // - bordo form/border-color (gray/550, almeno 3:1) e raggio form/border-radius in tutte le taglie;
 // - focus: bordo form/focus/border-color e alone di 3px attorno al campo (form/focus/shadow-color);
 //   gli altri controlli (bottoni, checkbox, radio, toggle) usano invece l'anello pieno focus-ring-color;
-// - disabled: testo e icone form/disabled-color; readonly: sfondo body-tertiary-bg, senza bordo né freccia;
+// - disabled: testo e icone form/disabled-color; readonly: sfondo body-tertiary-bg, bordo leggero, senza freccia;
 // - icone (a sinistra, validazione, freccia del select) come icone Lucide colorate con i token,
 //   al posto delle immagini di sfondo di Bootstrap.
 
@@ -151,10 +151,10 @@ $kp-field-sizes: (
   button.kp-field__control { cursor: default; }
 }
 
-// Sola lettura: valore a contrasto pieno su body-tertiary-bg, senza bordo, non ridimensionabile.
-// Resta focusabile: con il focus compare l'alone, il bordo resta trasparente.
+// Sola lettura: valore a contrasto pieno su body-tertiary-bg, con un bordo leggero (border-color), non ridimensionabile.
+// Resta focusabile: con il focus compare l'alone.
 .kp-field.kp-field-readonly .kp-field__control {
   background-color: var(--bs-tertiary-bg);
-  border-color: transparent;
+  border-color: var(--bs-border-color);
   resize: none;
 }

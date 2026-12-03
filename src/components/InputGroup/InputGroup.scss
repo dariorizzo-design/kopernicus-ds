@@ -57,5 +57,8 @@ $kp-addon-sizes: (
   border-color: var(--bs-border-color);
 }
 
-// Sola lettura: addon senza bordo, come il campo
-.kp-input-group.kp-input-group-readonly .kp-input-group__addon { border-color: transparent; }
+// Sola lettura: addon con lo stesso bordo leggero e lo stesso sfondo del campo
+.kp-input-group.kp-input-group-readonly .kp-input-group__addon {
+  background-color: var(--bs-tertiary-bg);
+  border-color: var(--bs-border-color);
+}

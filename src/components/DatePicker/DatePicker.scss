@@ -16,8 +16,13 @@
     width: 10ch;
   }
 }
-.kp-date-picker.kp-date-picker-range .kp-field__control { width: 23ch; }
+.kp-date-picker.kp-date-picker-range .kp-field__control { box-sizing: content-box; width: 23ch; } // il testo "gg/mm/aaaa – gg/mm/aaaa" entra per intero, padding escluso
 
 .kp-date-picker .kp-date-picker__dialog {
   z-index: 1000; // come i menu a tendina di Bootstrap ($zindex-dropdown)
 }
+
+// Più date: l'elenco può essere lungo, quindi il campo prende tutta la larghezza che ha a disposizione
+.kp-date-picker.kp-date-picker-multiple { display: block; width: 100%; }
+.kp-date-picker.kp-date-picker-multiple .kp-input-group.input-group > .kp-field { flex: 1 1 auto; width: 1%; }
+.kp-date-picker.kp-date-picker-multiple .kp-field__control { box-sizing: border-box; width: 100%; }

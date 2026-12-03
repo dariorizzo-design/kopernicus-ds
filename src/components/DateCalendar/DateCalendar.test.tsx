@@ -4,6 +4,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { composeStories } from '@storybook/react-vite';
 import * as stories from './DateCalendar.stories';
+import { DateCalendar } from './DateCalendar';
 import { addMonths, monthGrid, parseDMY, startOfWeek } from './dates';
 import '../../styles';
 
@@ -50,4 +51,19 @@ test('date: settimane da lunedì, mesi con giorni diversi, lettura di gg/mm/aaaa
   expect(parseDMY('15/10/2026')).toBe('2026-10-15');
   expect(parseDMY('5.3.26')).toBe('2026-03-05');
   expect(parseDMY('31/02/2026')).toBeUndefined();
+});
+
+test('più giorni (selection multiple): ogni click aggiunge o toglie un giorno, anche non consecutivo; i giorni disabilitati non si scelgono', async () => {
+  const seen: string[][] = [];
+  const el = await mount(<DateCalendar selection="multiple" today="2026-11-26" defaultMonth="2026-11-01" isDateDisabled={d => d === '2026-11-10'} onChange={d => seen.push(d)} />);
+  const day = (iso: string) => el.querySelector<HTMLElement>(`[data-date="${iso}"]`)!;
+  await act(async () => { day('2026-11-18').click(); });
+  await act(async () => { day('2026-11-04').click(); });
+  await act(async () => { day('2026-11-10').click(); }); // disabilitato
+  expect(seen.at(-1)).toEqual(['2026-11-04', '2026-11-18']);
+  expect(day('2026-11-04').getAttribute('aria-selected')).toBe('true');
+  expect(day('2026-11-10').getAttribute('aria-selected')).toBe('false');
+  expect(el.querySelector('[role="grid"]')!.getAttribute('aria-multiselectable')).toBe('true');
+  await act(async () => { day('2026-11-04').click(); }); // toglie
+  expect(seen.at(-1)).toEqual(['2026-11-18']);
 });

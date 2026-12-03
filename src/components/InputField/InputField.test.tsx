@@ -46,7 +46,7 @@ test('altezze come in Figma: sm 31, md 38, lg 48 (textarea a 3 righe: 73, 86, 10
   expect(heights).toEqual([31, 38, 48, 31, 38, 48, 73, 86, 108]);
 });
 
-test('readonly: sfondo body-tertiary-bg e bordo trasparente; disabled: sfondo body-secondary-bg', async () => {
+test('readonly: sfondo body-tertiary-bg e bordo leggero (border-color); disabled: sfondo body-secondary-bg', async () => {
   const el = await mount(
     <>
       <Playground readOnly defaultValue="Valore" />
@@ -55,7 +55,7 @@ test('readonly: sfondo body-tertiary-bg e bordo trasparente; disabled: sfondo bo
   );
   const [readonly, disabled] = [...el.querySelectorAll('.kp-field__control')].map(c => getComputedStyle(c));
   expect(readonly.backgroundColor).toBe('rgb(248, 249, 250)'); // gray/100
-  expect(readonly.borderTopColor).toBe('rgba(0, 0, 0, 0)');
+  expect(readonly.borderTopColor).toBe('rgb(222, 226, 230)'); // gray/300
   expect(disabled.backgroundColor).toBe('rgb(233, 236, 239)'); // gray/200
   expect(disabled.color).toBe('rgb(108, 117, 125)'); // form/disabled-color = gray/600
 });

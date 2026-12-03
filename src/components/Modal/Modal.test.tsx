@@ -52,7 +52,7 @@ test('misure come in Figma (md default): alto 186, header 57, body 56, footer 71
   const title = getComputedStyle(dialog.querySelector('.kp-modal__title')!);
   expect([title.fontSize, title.fontWeight, title.lineHeight]).toEqual(['20px', '500', '24px']);
   const close = dialog.querySelector<HTMLElement>('.kp-modal__close')!;
-  expect([close.getBoundingClientRect().width, close.getBoundingClientRect().height, getComputedStyle(close).opacity]).toEqual([24, 24, '0.5']);
+  expect([close.getBoundingClientRect().width, close.getBoundingClientRect().height, getComputedStyle(close).color.endsWith('0.5)')]).toEqual([24, 24, true]); // attenuazione nel colore (50%), non nell'opacità
 });
 
 test('centrato nella pagina, sopra lo sfondo nero al 50%', async () => {

@@ -14,6 +14,7 @@ interface Args {
 }
 
 function View({ selection, view, onChange }: Args) {
+  if (selection === 'multiple') return <DateCalendar key={`m-${view}`} selection="multiple" view={view} today={TODAY} defaultValue={[SINGLE, '2026-10-19', '2026-10-23']} onChange={onChange} />;
   return selection === 'range' ? (
     <DateCalendar key={`r-${view}`} selection="range" view={view} today={TODAY} defaultValue={RANGE} onChange={onChange} />
   ) : (
@@ -26,7 +27,7 @@ const meta = {
   title: 'Componenti/Form/Date Picker/Date Calendar',
   args: { selection: 'single', view: 'days', onChange: fn() },
   argTypes: {
-    selection: { name: 'Selection', description: 'Un giorno (single) o un intervallo (range).', control: { type: 'select' }, options: ['single', 'range'] },
+    selection: { name: 'Selection', description: 'Un giorno (single), un intervallo (range) o più giorni anche non consecutivi (multiple).', control: { type: 'select' }, options: ['single', 'range', 'multiple'] },
     view: { name: 'View', description: 'Vista iniziale: giorni, mesi o anni. Il click sul titolo passa alla vista successiva.', control: { type: 'select' }, options: ['days', 'months', 'years'] },
     onChange: { table: { disable: true } },
   },
