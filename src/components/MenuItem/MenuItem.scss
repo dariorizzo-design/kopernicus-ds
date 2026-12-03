@@ -5,7 +5,20 @@
 // Compresso: 40x40, solo icona al centro, badge in alto a destra (2 px sotto il bordo alto, 5 px fuori a destra).
 
 .kp-menu-entry { margin: 0; padding: 0; list-style: none; }
-.kp-menu-entry__sub { display: flex; flex-direction: column; gap: var(--kp-spacer-1); margin: var(--kp-spacer-1) 0 0; padding: 0; list-style: none; }
+// Sottovoci: il contenitore animato cambia altezza con grid-template-rows (da 0fr a 1fr e ritorno), così l'altezza è sempre quella vera.
+// A riposo non taglia nulla (l'anello di focus resta intero); durante l'animazione la lista è tagliata (overflow hidden).
+.kp-menu-entry__subwrap { display: grid; grid-template-rows: 1fr; }
+.kp-menu-entry__sub { display: flex; flex-direction: column; gap: var(--kp-spacer-1); margin: 0; padding: var(--kp-spacer-1) 0 0; list-style: none; }
+.kp-menu-entry__subwrap.is-opening, .kp-menu-entry__subwrap.is-closing { overflow: hidden; }
+.kp-menu-entry__subwrap.is-opening > .kp-menu-entry__sub, .kp-menu-entry__subwrap.is-closing > .kp-menu-entry__sub { min-height: 0; overflow: hidden; }
+.kp-menu-entry__subwrap.is-opening { animation: kp-menu-sub-open 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+.kp-menu-entry__subwrap.is-closing { grid-template-rows: 0fr; animation: kp-menu-sub-close 0.25s cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes kp-menu-sub-open { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+@keyframes kp-menu-sub-close { from { grid-template-rows: 1fr; } to { grid-template-rows: 0fr; } }
+// Con "riduci animazioni" il cambio è praticamente immediato (la durata minima serve perché la chiusura sia notificata)
+@media (prefers-reduced-motion: reduce) {
+  .kp-menu-entry__subwrap.is-opening, .kp-menu-entry__subwrap.is-closing { animation-duration: 1ms; }
+}
 
 .kp-menu-item {
   position: relative;
@@ -27,12 +40,14 @@
   border: 0;
   border-radius: var(--kp-border-radius-default);
 
-  &:hover:not(.is-active):not(.is-disabled) { background-color: var(--bs-tertiary-bg); }
+  &:hover:not(.is-active):not(.is-disabled) { background-color: var(--kp-hover-bg); }
   &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; }
   &.is-active { color: var(--kp-color-white); background-color: var(--bs-primary); }
   &.is-disabled { color: var(--bs-secondary-color); cursor: not-allowed; background-color: var(--bs-secondary-bg); }
 }
 .kp-menu-item-level-2 { padding-left: 48px; }
+// Sottovoce con icona: l'icona parte dove inizia il testo della voce padre (16 + 16 + 10 px)
+.kp-menu-item-level-2.kp-menu-item-with-icon { padding-left: 42px; }
 .kp-menu-item__icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 16px; height: 24px; }
 .kp-menu-item__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kp-menu-item__chevron { flex-shrink: 0; transition: transform 0.15s; }

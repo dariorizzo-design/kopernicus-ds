@@ -7,7 +7,7 @@
 // nella tessera non cambia lo sfondo (bianco o grigio del weekend).
 
 // Hover (cella interattiva o stato forzato): velo del 6% di body-color sopra lo sfondo, qualunque sia (weekend, non giustificato...).
-.kp-day-tile { --kp-day-hover-overlay: color-mix(in srgb, var(--bs-body-color) 6%, transparent); }
+.kp-day-tile { --kp-day-hover-overlay: var(--kp-hover-bg); }
 .kp-day-tile {
   display: flex; flex-direction: column; gap: var(--kp-spacer-1); min-width: 0;
   color: var(--bs-body-color); background-color: var(--bs-body-bg);

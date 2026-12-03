@@ -8,7 +8,7 @@ import './MenuItem.scss';
 export interface MenuItemProps {
   /** Testo della voce (Figma: Title). */
   label: string;
-  /** Icona Lucide (Figma: Icon). Solo livello 1: il livello 2 non ha icona. */
+  /** Icona Lucide (Figma: Icon). Al livello 2 è facoltativa: senza icona la sottovoce resta solo testo. */
   icon?: LucideIcon;
   /** Livello (Figma: Level): 1 voce principale, 2 sottovoce rientrata. */
   level?: 1 | 2;
@@ -46,12 +46,22 @@ export function MenuItem({
   const [inner, setInner] = useState(defaultExpanded);
   const hasChildren = children !== undefined && children !== null && !collapsed;
   const expanded = expandedProp ?? inner;
+  // Le sottovoci restano nella pagina finché l'animazione di chiusura non finisce. L'animazione parte solo dopo il primo cambio:
+  // una voce che nasce già aperta non si anima.
+  const [mounted, setMounted] = useState(expanded);
+  const [animate, setAnimate] = useState(false);
+  const [prevExpanded, setPrevExpanded] = useState(expanded);
+  if (prevExpanded !== expanded) {
+    setPrevExpanded(expanded);
+    setAnimate(true);
+    if (expanded) setMounted(true);
+  }
   const toggle = () => {
     if (expandedProp === undefined) setInner(!expanded);
     onExpandedChange?.(!expanded);
   };
 
-  const classes = ['kp-menu-item', `kp-menu-item-level-${level}`, active && 'is-active', disabled && 'is-disabled', collapsed && 'kp-menu-item-collapsed', className].filter(Boolean).join(' ');
+  const classes = ['kp-menu-item', `kp-menu-item-level-${level}`, level === 2 && Icon && 'kp-menu-item-with-icon', active && 'is-active', disabled && 'is-disabled', collapsed && 'kp-menu-item-collapsed', className].filter(Boolean).join(' ');
   const handle = (e: MouseEvent<HTMLElement>) => {
     if (disabled) return;
     if (hasChildren) toggle();
@@ -60,7 +70,7 @@ export function MenuItem({
   const badgeText = badge !== undefined ? notificationText('number', badge) : undefined;
   const content = (
     <>
-      {level === 1 && Icon && <span className="kp-menu-item__icon" aria-hidden="true"><Icon size={16} /></span>}
+      {Icon && <span className="kp-menu-item__icon" aria-hidden="true"><Icon size={16} /></span>}
       {!collapsed && <span className="kp-menu-item__title">{label}</span>}
       {badge !== undefined && <NotificationBadge count={badge} className="kp-menu-item__badge" />}
       {hasChildren && <ChevronDown size={16} aria-hidden="true" className="kp-menu-item__chevron" />}
@@ -80,7 +90,14 @@ export function MenuItem({
   return (
     <li className="kp-menu-entry">
       {collapsed ? <Tooltip text={label} placement="right" describe={false}>{control}</Tooltip> : control}
-      {hasChildren && expanded && <ul className="kp-menu-entry__sub">{children}</ul>}
+      {hasChildren && (expanded || mounted) && (
+        <div
+          className={['kp-menu-entry__subwrap', animate && (expanded ? 'is-opening' : 'is-closing')].filter(Boolean).join(' ')}
+          onAnimationEnd={e => { if (e.target === e.currentTarget) { if (!expanded) setMounted(false); setAnimate(false); } }}
+        >
+          <ul className="kp-menu-entry__sub">{children}</ul>
+        </div>
+      )}
     </li>
   );
 }

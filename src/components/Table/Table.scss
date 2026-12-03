@@ -56,8 +56,8 @@
 
   // Righe alternate e hover
   tbody tr:nth-child(odd) td { background-color: var(--bs-tertiary-bg); }
-  tbody tr:hover td { background-color: var(--bs-tertiary-bg); }
-  tbody tr:nth-child(odd):hover td { background-color: var(--bs-secondary-bg); }
+  tbody tr:hover td { background-color: var(--kp-hover-bg); }
+  tbody tr:nth-child(odd):hover td { background-color: var(--kp-hover-bg); }
   tbody tr.kp-table__empty td,
   tbody tr.kp-table__empty:hover td {
     text-align: center;

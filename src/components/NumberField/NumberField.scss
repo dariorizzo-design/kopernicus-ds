@@ -40,7 +40,7 @@
   cursor: pointer;
   background: none;
   border: 0;
-  &:hover:not(:disabled) { color: var(--bs-body-color); background-color: var(--bs-tertiary-bg); }
+  &:hover:not(:disabled) { color: var(--bs-body-color); background-color: var(--kp-hover-bg); }
   &:active:not(:disabled) { background-color: var(--bs-secondary-bg); }
   // Disabilitato: solo il colore dell'icona cambia (niente opacità, che schiarirebbe anche le linee e le renderebbe diverse da quella a sinistra)
   &:disabled { color: var(--kp-form-disabled-color, var(--bs-secondary-color)); cursor: default; }

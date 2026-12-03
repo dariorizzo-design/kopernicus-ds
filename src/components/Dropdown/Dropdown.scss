@@ -41,7 +41,7 @@
 
   // hover del mouse e voce evidenziata: grigio chiaro body-secondary-bg (gray/200; Dark gray/800), come l'hover del Calendar
   &:hover,
-  &.kp-dropdown-item-active { background-color: var(--bs-secondary-bg); }
+  &.kp-dropdown-item-active { background-color: var(--kp-hover-bg); }
 
   .kp-dropdown-item__icon { flex-shrink: 0; }
   // Il testo resta su una riga; se il menu è più stretto dello schermo va con i puntini

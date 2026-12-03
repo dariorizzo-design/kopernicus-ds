@@ -52,7 +52,7 @@ test('testi: inizio e titolo in medium, fine e sottotitolo secondari', async () 
 test('hover: sfondo tertiary-bg; senza orario la colonna resta vuota ma il testo c\'è per gli screen reader', async () => {
   const item = await mount();
   await userEvent.hover(item);
-  expect(css(item).backgroundColor).toBe('rgb(248, 249, 250)');
+  expect(css(item).backgroundColor).toBe('rgba(0, 0, 0, 0.075)'); // hover grigio comune: nero al 7,5%
   act(() => root!.render(<AgendaItem title="Chiusura uffici" />));
   expect(item.querySelector('.kp-agenda-item__sr')!.textContent).toBe('Tutto il giorno');
   expect(item.querySelector('.kp-agenda-item__start')).toBeNull();

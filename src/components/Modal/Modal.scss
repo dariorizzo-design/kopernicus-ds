@@ -88,7 +88,7 @@ html:has(.kp-modal[open]:not(.kp-modal-inline)) { overflow: hidden; }
   cursor: pointer;
 
   // stesso hover del Toast
-  &:hover { background-color: rgba(var(--bs-emphasis-color-rgb), .075); }
+  &:hover { background-color: var(--kp-hover-bg); }
 
   &:focus-visible {
     outline: 2px solid var(--kp-focus-ring-color);

@@ -233,6 +233,8 @@
   --kp-cyan-border-subtle: var(--kp-color-cyan-200);
   --kp-cyan-text-emphasis: var(--kp-color-cyan-800);
   --kp-focus-ring-color: var(--kp-color-blue-500);
+  /* Hover grigio di tutti i componenti: nero al 7,5% (in dark, bianco al 7,5%), come nel Toast */
+  --kp-hover-bg: rgba(var(--bs-emphasis-color-rgb), .075);
   --kp-form-disabled-color: var(--kp-color-gray-600);
 }
 
@@ -300,6 +302,7 @@
   --kp-cyan-border-subtle: var(--kp-color-cyan-700);
   --kp-cyan-text-emphasis: var(--kp-color-cyan-300);
   --kp-focus-ring-color: var(--kp-color-blue-300);
+  --kp-hover-bg: rgba(var(--bs-emphasis-color-rgb), .075);
   --kp-form-disabled-color: var(--kp-color-gray-500);
 }
 

@@ -70,7 +70,7 @@ test('elemento: padding 8/16, avatar 40, 16 px tra avatar, testi e ora; titolo 1
 test('hover (bottone): sfondo body-tertiary-bg', async () => {
   const el = await mount(three());
   await userEvent.hover(items(el)[1]);
-  expect(css(items(el)[1]).backgroundColor).toBe('rgb(248, 249, 250)');
+  expect(css(items(el)[1]).backgroundColor).toBe('rgba(0, 0, 0, 0.075)'); // hover grigio comune: nero al 7,5%
 });
 
 test('active: sfondo primary, titolo, descrizione e ora bianchi, aria-current', async () => {

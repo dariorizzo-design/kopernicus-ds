@@ -23,7 +23,7 @@
   border: 0;
   border-radius: var(--kp-calendar-event-radius);
 
-  &:hover { background-color: var(--bs-tertiary-bg); }
+  &:hover { background-color: var(--kp-hover-bg); }
   &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: -2px; }
 }
 .kp-agenda-item__time { display: flex; flex-direction: column; flex-shrink: 0; width: 64px; }

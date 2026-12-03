@@ -67,7 +67,7 @@ test('voce raggiunta con la tastiera: anello pieno da 2px all\'interno della voc
   expect(style.outlineWidth).toBe('2px');
   expect(style.outlineOffset).toBe('-2px');
   expect(style.outlineColor).toBe('rgb(13, 110, 253)'); // focus-ring-color (Light) = blue/500
-  expect(style.backgroundColor).toBe('rgb(233, 236, 239)'); // body-secondary-bg (Light) = gray/200
+  expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0.075)'); // hover grigio comune: nero al 7,5%
 });
 
 test('voce scelta raggiunta con la tastiera: anello body-bg staccato di 4 px dal bordo', async () => {

@@ -59,7 +59,7 @@
 .kp-calendar__mini-weekday { display: flex; align-items: center; justify-content: center; height: 24px; font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
 .kp-calendar__mini-blank { height: 28px; }
 .kp-calendar__mini-day { display: flex; align-items: center; justify-content: center; height: 28px; padding: 0; font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-body-color); cursor: pointer; background: none; border: 0; border-radius: var(--kp-border-radius-default);
-  &:hover { background-color: var(--bs-tertiary-bg); } &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 1px; } }
+  &:hover { background-color: var(--kp-hover-bg); } &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 1px; } }
 .kp-calendar__mini-day-holiday { color: var(--kp-event-red-text); }
 .kp-calendar__mini-num { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; }
 .kp-calendar__mini-num-today { width: 24px; height: 24px; font-weight: var(--kp-font-weight-medium); color: var(--kp-color-white); background-color: var(--bs-primary); border-radius: var(--kp-border-radius-pill); }

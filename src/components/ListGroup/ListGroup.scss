@@ -50,7 +50,7 @@
 
   &:hover:not(.active):not(.disabled):not(:disabled) {
     color: var(--bs-body-color);
-    background-color: var(--bs-tertiary-bg);
+    background-color: var(--kp-hover-bg);
   }
 
   &:focus-visible {

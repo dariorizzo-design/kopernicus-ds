@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Gauge } from 'lucide-react';
+import { CalendarDays, FileText, Gauge, IdCard } from 'lucide-react';
 import { fn } from 'storybook/test';
 import { devDocs } from '../../storybook/devDocs';
 import { MenuItem } from './MenuItem';
@@ -23,12 +23,12 @@ const meta = {
   parameters: {
     devDocs: devDocs(
       [
-        ['label, icon', 'Testo e icona Lucide (l\'icona solo al livello 1).'],
-        ['level', 'Livello (Figma: Level): 1 (predefinito) o 2, sottovoce rientrata e senza icona.'],
+        ['label, icon', 'Testo e icona Lucide. Al livello 2 l\'icona è facoltativa: senza, la sottovoce è solo testo.'],
+        ['level', 'Livello (Figma: Level): 1 (predefinito) o 2, sottovoce rientrata (con o senza icona).'],
         ['active, disabled', 'Voce della pagina corrente (`aria-current="page"`) e voce disabilitata.'],
         ['badge', 'Numero nel badge di notifica.'],
         ['collapsed', 'Versione compressa, solo icona (predefinito: lo stato del Side Menu).'],
-        ['children, expanded, defaultExpanded, onExpandedChange', 'Sottovoci: la voce mostra il chevron e le apre o chiude.'],
+        ['children, expanded, defaultExpanded, onExpandedChange', 'Sottovoci: la voce mostra il chevron e le apre o chiude, con una breve animazione dell\'altezza (quasi immediata con "riduci animazioni").'],
         ['href, onClick', 'Con `href` è un link, altrimenti un bottone.'],
       ],
       `<MenuItem icon={ShoppingCart} label="Ordini" badge={2}>
@@ -57,5 +57,16 @@ export const Stati: Story = {
         </Fragment>
       ))}
     </ul></li>
+  ),
+};
+
+/** Voce con sottovoci con icona: si aprono e chiudono con una breve animazione dell'altezza. */
+export const ConSottovoci: Story = {
+  tags: ['!dev'],
+  render: () => (
+    <MenuItem icon={IdCard} label="Il mio cartellino" defaultExpanded>
+      <MenuItem level={2} icon={CalendarDays} label="Presenze" active />
+      <MenuItem level={2} icon={FileText} label="Giustificativi" badge={1} />
+    </MenuItem>
   ),
 };

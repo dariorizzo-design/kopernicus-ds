@@ -1,11 +1,11 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { MenuItem } from '@ds/components/MenuItem/MenuItem';
-import { MenuSection } from '@ds/components/MenuSection/MenuSection';
 import { SideMenu } from '@ds/components/SideMenu/SideMenu';
 import { TabBar } from '@ds/components/TabBar/TabBar';
 import { TabBarItem } from '@ds/components/TabBarItem/TabBarItem';
-import { NAV } from './nav';
+import { IdCard } from 'lucide-react';
+import { AFTER_GROUP, BEFORE_GROUP, CARTELLINO_GROUP, DASHBOARD, HELP, NAV, type NavEntry } from './nav';
 import { UserMenu } from './UserMenu';
 import { useShell } from './useShell';
 
@@ -27,16 +27,28 @@ export function AppShell() {
     navigate(path);
   };
   const isActive = (path: string) => pathname === path;
+  const entry = (n: NavEntry) => <MenuItem key={n.path} icon={n.icon} label={n.label} href={n.path} active={isActive(n.path)} onClick={go(n.path)} />;
 
   return (
     <div className={['app', shell !== 'mobile' && 'app-with-menu', shell !== 'mobile' && collapsed && 'app-menu-collapsed'].filter(Boolean).join(' ')}>
       {shell !== 'mobile' && (
         <div className="app__menu">
           <SideMenu collapsed={collapsed} onCollapsedChange={setCollapsed} footer={<UserMenu onProfile={() => navigate('/profilo')} />}>
-            <MenuSection label="Area personale" />
-            {NAV.filter(n => n.path !== '/profilo').map(n => (
-              <MenuItem key={n.path} icon={n.icon} label={n.label} badge={n.badge} href={n.path} active={isActive(n.path)} onClick={go(n.path)} />
-            ))}
+            <MenuItem icon={DASHBOARD.icon} label={DASHBOARD.label} href={DASHBOARD.path} active={isActive(DASHBOARD.path)} onClick={go(DASHBOARD.path)} />
+            {BEFORE_GROUP.map(entry)}
+            <MenuItem
+              icon={IdCard}
+              label="Il mio cartellino"
+              defaultExpanded
+              // Con il menu compresso le sottovoci non si vedono: il click porta alla pagina principale del gruppo
+              onClick={e => { if (collapsed) go('/cartellino')(e); }}
+            >
+              {CARTELLINO_GROUP.map(n => (
+                <MenuItem key={n.path} level={2} icon={n.icon} label={n.label} badge={n.badge} href={n.path} active={isActive(n.path)} onClick={go(n.path)} />
+              ))}
+            </MenuItem>
+            {AFTER_GROUP.map(entry)}
+            {entry(HELP)}
           </SideMenu>
         </div>
       )}
@@ -49,7 +61,7 @@ export function AppShell() {
         <div className="app__tabbar">
           <TabBar>
             {NAV.map(n => (
-              <TabBarItem key={n.path} icon={n.icon} label={n.path === '/cartellino' ? 'Cartellino' : n.label} href={n.path} active={isActive(n.path)} onClick={go(n.path)} />
+              <TabBarItem key={n.path} icon={n.icon} label={n.label} href={n.path} active={isActive(n.path)} onClick={go(n.path)} />
             ))}
           </TabBar>
         </div>

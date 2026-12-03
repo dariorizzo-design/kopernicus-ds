@@ -35,7 +35,7 @@
 .kp-date-calendar .kp-date-calendar__title-button {
   cursor: pointer;
 
-  &:hover { background-color: var(--bs-secondary-bg); }
+  &:hover { background-color: var(--kp-hover-bg); }
   &:focus-visible {
     outline: 2px solid var(--kp-focus-ring-color);
     outline-offset: 2px;
@@ -75,7 +75,7 @@
   user-select: none;
 
   // hover: body-secondary-bg (più visibile di body-tertiary-bg di Figma, e diverso da primary-bg-subtle dell'intervallo)
-  &:hover { background-color: var(--bs-secondary-bg); }
+  &:hover { background-color: var(--kp-hover-bg); }
 
   // focus da tastiera: anello 2px all'interno della cella (le celle sono attaccate tra loro)
   &.kp-date-calendar__cell-keyboard:focus-visible,

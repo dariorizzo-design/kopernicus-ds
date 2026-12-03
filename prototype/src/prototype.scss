@@ -8,6 +8,13 @@
 .app-with-menu { padding-left: var(--app-menu-width); }
 .app__menu { position: fixed; z-index: 20; top: 0; bottom: 0; left: 0; width: var(--app-menu-width); }
 .app__menu .kp-side-menu { height: 100%; min-height: 0; overflow: hidden; }
+// Più spazio tra l'intestazione (logo e bottone comprimi, con la sua linea) e la prima voce: dalla linea dell'intestazione alla prima voce: gap 4 + 28 = 32 px
+.app__menu .kp-side-menu__header { margin-bottom: 28px; }
+// Centro assistenza: ultima voce dell'elenco, spinta in fondo, a 16 px dalla linea del footer (gap 4 + 12), separata dal profilo
+.app__menu .kp-side-menu__list > li:last-child { margin-top: auto; margin-bottom: 12px; }
+// Prova: voci del menu a 14 px (interlinea 20 px, altezza 36 px); icone sempre 16 px
+.app__menu .kp-menu-item { font-size: var(--kp-font-size-sm); line-height: 20px; padding-block: 8px; }
+.app__menu .kp-menu-item__icon { height: 20px; }
 .app__menu .kp-side-menu__list { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 .app__main { flex: 1; min-width: 0; padding: var(--kp-spacer-4) var(--kp-spacer-2-5); }
 // Margini della pagina (decisi): desktop (da 992 px) 24 px ai lati; tablet e telefono ancora provvisori (12 px)
@@ -73,7 +80,7 @@
 .user-menu__button {
   display: flex; gap: var(--kp-spacer-2); align-items: center; width: 100%; padding: var(--kp-spacer-1-5, 6px) var(--kp-spacer-2);
   color: var(--bs-body-color); text-align: left; cursor: pointer; background: none; border: 0; border-radius: var(--kp-border-radius-lg, 8px);
-  &:hover { background-color: rgba(var(--bs-emphasis-color-rgb), .075); }
+  &:hover { background-color: var(--kp-hover-bg); }
   &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; }
 }
 .user-menu-collapsed .user-menu__button { justify-content: center; padding-inline: 0; }

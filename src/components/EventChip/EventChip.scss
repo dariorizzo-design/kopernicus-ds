@@ -42,7 +42,7 @@
 .kp-event-chip__dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background-color: var(--bs-secondary); }
 .kp-event-chip__time { flex-shrink: 0; color: var(--bs-secondary-color); }
 .kp-event-chip__subtitle { flex-shrink: 0; color: var(--bs-secondary-color); }
-.kp-event-chip.kp-event-chip-kind-dot:hover { background-color: var(--bs-tertiary-bg); }
+.kp-event-chip.kp-event-chip-kind-dot:hover { background-color: var(--kp-hover-bg); }
 
 // block
 .kp-event-chip.kp-event-chip-kind-block { gap: 0; padding: var(--kp-spacer-2) var(--kp-spacer-2) var(--kp-spacer-1); border-left: 2px solid var(--bs-secondary); }

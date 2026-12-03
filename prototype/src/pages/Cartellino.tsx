@@ -63,8 +63,8 @@ export function Cartellino() {
       <PageHeader title="Il mio cartellino" description="Consulta le tue presenze e giustifica le giornate mancanti." />
       <section className="page__widgets" aria-label="Riepilogo">
         <Widget size="sm" tone="yellow" icon={CalendarClock} value={s.toJustify} label="da giustificare" onClick={justifyToDo} />
-        <Widget size="sm" tone="info" icon={Hourglass} value={s.pending} label="in attesa" href="/richieste" onClick={go('/richieste')} />
-        <Widget size="sm" tone="pink" icon={Palmtree} value={s.vacationLeft} label="ferie residue" href="/richieste" onClick={go('/richieste')} />
+        <Widget size="sm" tone="info" icon={Hourglass} value={s.pending} label="in attesa" href="/giustificativi" onClick={go('/giustificativi')} />
+        <Widget size="sm" tone="pink" icon={Palmtree} value={s.vacationLeft} label="ferie residue" href="/giustificativi" onClick={go('/giustificativi')} />
       </section>
       <section className="page__calendar" aria-label="Calendario">
         <EmployeeCalendar absences={absences} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" selectionMode="multiple" onDetailRequest={setDetailDay} selectedDates={selected} onSelectedDatesChange={setSelected} onDayClick={setLastDay} headerAction={<Button size="sm" iconLeft={CalendarCheck} onClick={() => setPickOpen(true)}>Giustifica</Button>} />
