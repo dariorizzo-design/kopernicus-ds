@@ -93,3 +93,33 @@ test('stacked: linea a sinistra dei comandi e tra i due, del colore del bordo de
   expect(getComputedStyle(stack).borderLeftColor).toBe(border);
   expect(getComputedStyle(btn(el, 'Diminuisci')).borderTopColor).toBe(border);
 });
+
+test('disabilitato: le linee dei comandi (a sinistra e tra le due frecce) hanno lo stesso grigio, quello del bordo del campo', async () => {
+  const el = await mount({ disabled: true });
+  const stack = el.querySelector('.kp-number-field__stack')!;
+  const left = getComputedStyle(stack).borderLeftColor;
+  const middle = getComputedStyle(btn(el, 'Diminuisci')).borderTopColor;
+  expect(left).toBe(middle);
+  expect(left).toBe(getComputedStyle(input(el)).borderTopColor);
+  expect(getComputedStyle(btn(el, 'Aumenta')).opacity).toBe('1');
+});
+
+test('stacked con validazione: l\'icona di esito sta a sinistra dei comandi, senza sovrapporsi', async () => {
+  const el = await mount({ validation: 'invalid', feedback: 'Errore' });
+  const icon = el.querySelector('.kp-field__validation')!.getBoundingClientRect();
+  const stack = el.querySelector('.kp-number-field__stack')!.getBoundingClientRect();
+  expect(icon.right).toBeLessThanOrEqual(stack.left);
+});
+
+test('disabilitato: nessuna interazione (niente click, selezione del testo, cursore del testo)', async () => {
+  let el = await mount({ disabled: true });
+  const box = el.querySelector('.kp-number-field__input')!;
+  expect(getComputedStyle(box).pointerEvents).toBe('none');
+  expect(getComputedStyle(box).userSelect).toBe('none');
+  expect(getComputedStyle(input(el)).caretColor).toBe('rgba(0, 0, 0, 0)');
+  expect(getComputedStyle(input(el)).cursor).toBe('default');
+  act(() => root?.unmount());
+  host?.remove();
+  el = await mount({ disabled: true, layout: 'sides' });
+  expect(getComputedStyle(el.querySelector('.kp-number-field__row')!).pointerEvents).toBe('none');
+});

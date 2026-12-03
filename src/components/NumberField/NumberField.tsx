@@ -144,7 +144,7 @@ export function NumberField({
       helpText={helpText}
       feedback={feedback}
       validation={validation}
-      className={['kp-number-field', `kp-number-field-${layout}`, `kp-number-field-${size}`, controls && 'kp-number-field-controls', className].filter(Boolean).join(' ')}
+      className={['kp-number-field', `kp-number-field-${layout}`, `kp-number-field-${size}`, controls && 'kp-number-field-controls', disabled && 'kp-number-field-disabled', className].filter(Boolean).join(' ')}
     >
       {layout === 'sides' ? (
         <div className="kp-number-field__row">

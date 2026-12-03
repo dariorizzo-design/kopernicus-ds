@@ -51,3 +51,14 @@
 .justify-time .kp-field .kp-field__control.form-control { padding-left: 36px; }
 .justify-time input[type='time']::-webkit-calendar-picker-indicator { display: none; }
 .justify-time__icon { position: absolute; top: 38px; left: 12px; color: var(--bs-secondary-color); pointer-events: none; }
+
+// Modale Giustifica: il riquadro con i giorni selezionati è blu chiaro (primary tenue mescolato al 50% con lo sfondo), senza bordo
+// tranne la linea a sinistra più spessa (4 px), con gli angoli a sinistra squadrati
+.justify-info {
+  padding: var(--kp-spacer-3);
+  color: var(--bs-primary-text-emphasis);
+  background-color: color-mix(in srgb, var(--bs-primary-bg-subtle) 50%, var(--bs-body-bg));
+  border: 0;
+  border-left: 4px solid var(--bs-primary);
+  border-radius: 0 var(--kp-border-radius-lg) var(--kp-border-radius-lg) 0;
+}

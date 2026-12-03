@@ -48,6 +48,9 @@ export const PROJECTS = [
   { value: 'INT-0001', label: 'INT-0001 · Formazione interna' },
 ];
 
+/** Commesse a cui il dipendente è assegnato. Con più di una, nella giustifica di un giorno le ore si dividono tra tutte. */
+export const ASSIGNED_PROJECTS = PROJECTS.slice(0, 2);
+
 /** Giorni scoperti da giustificare: passati, con "da giustificare" o con la richiesta rifiutata (e nessuna presenza valida). */
 export function uncoveredDays(absences: Absence[], today: string): string[] {
   const covered = new Set(absences.filter(a => a.type !== 'daGiustificare' && a.status !== 'rejected').map(a => a.date));

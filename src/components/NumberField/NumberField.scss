@@ -14,7 +14,9 @@
 .kp-number-field__input { position: relative; flex: 1 1 auto; min-width: 0; }
 
 // stacked
-.kp-number-field-stacked.kp-number-field-controls .kp-field__control { padding-right: calc(var(--kp-field-px) + 20px); }
+// Con la validazione (valid, invalid) l'icona di esito sta a sinistra dei comandi: il testo e l'icona lasciano loro 28 px
+.kp-number-field-stacked.kp-number-field-controls .kp-field__control { padding-right: calc(var(--kp-field-px) + 20px + var(--kp-field-end-count) * (var(--kp-field-icon) + var(--kp-field-gap))); }
+.kp-number-field-stacked.kp-number-field-controls .kp-field__end { right: calc(var(--kp-field-px) + 20px); }
 .kp-number-field__stack {
   position: absolute;
   top: 1px;
@@ -40,10 +42,20 @@
   border: 0;
   &:hover:not(:disabled) { color: var(--bs-body-color); background-color: var(--bs-tertiary-bg); }
   &:active:not(:disabled) { background-color: var(--bs-secondary-bg); }
-  &:disabled { color: var(--kp-form-disabled-color, var(--bs-secondary-color)); cursor: default; opacity: 0.5; }
+  // Disabilitato: solo il colore dell'icona cambia (niente opacità, che schiarirebbe anche le linee e le renderebbe diverse da quella a sinistra)
+  &:disabled { color: var(--kp-form-disabled-color, var(--bs-secondary-color)); cursor: default; }
   & + & { border-top: 1px solid var(--kp-form-border-color); }
 }
 
 // sides
 .kp-number-field__row { display: flex; gap: var(--kp-spacer-2); align-items: stretch; }
 .kp-number-field-sides .kp-field__control { text-align: center; }
+
+// Campo disabilitato: il bordo del campo è quello chiaro (border-color) e anche le linee dei comandi, a sinistra e tra le due frecce, hanno lo stesso grigio
+.kp-number-field-disabled .kp-number-field__stack { border-left-color: var(--bs-border-color); }
+.kp-number-field-disabled .kp-number-field__step + .kp-number-field__step { border-top-color: var(--bs-border-color); }
+
+// Campo disabilitato: niente interazione di nessun tipo (né click, né selezione del testo, né cursore del testo, né effetti sui comandi)
+.kp-number-field-disabled .kp-number-field__input,
+.kp-number-field-disabled .kp-number-field__row { pointer-events: none; user-select: none; }
+.kp-number-field-disabled .kp-field__control { caret-color: transparent; cursor: default; }
