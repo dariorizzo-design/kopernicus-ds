@@ -54,6 +54,8 @@
   .page__calendar .kp-emp-cal { flex: 1 1 auto; }
 }
 
+// Prova: leggera ombra sotto le celle dei giorni (non sulla cella selezionata, che ha già il suo bordo)
+.kp-emp-cal .kp-day-tile.kp-day-tile-tile:not(.kp-day-tile-selected) { box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
 // Selection Bar: posizionata dal componente FloatingBar vicino all'ultimo giorno cliccato
 .floating-bar { position: fixed; z-index: 20; }
 
