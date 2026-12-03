@@ -1,7 +1,8 @@
-import { Clock } from 'lucide-react';
+import { Clock, Download, FileText } from 'lucide-react';
 import { Button } from '@ds/components/Button/Button';
 import { ABSENCE_TYPES } from '@ds/components/AbsenceChip/absences';
 import { DatePicker } from '@ds/components/DatePicker/DatePicker';
+import { InputGroup } from '@ds/components/InputGroup/InputGroup';
 import { InputText } from '@ds/components/InputText/InputText';
 import { Modal } from '@ds/components/Modal/Modal';
 import { NumberField } from '@ds/components/NumberField/NumberField';
@@ -17,6 +18,17 @@ interface JustifyDetailModalProps {
   /** Le giustificazioni di quel giorno (a volte più di una: per esempio sede e permesso). */
   items: Absence[];
   onClose: () => void;
+}
+
+/** Certificato di esempio (nel prototipo non c'è un file vero): "Scarica" ne genera uno al volo. */
+const CERTIFICATE = { name: 'certificato-medico.pdf' };
+function downloadCertificate() {
+  const url = URL.createObjectURL(new Blob(['Certificato medico (esempio)'], { type: 'application/pdf' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = CERTIFICATE.name;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 /** Orario di un'assenza: "15–18" diventa 15:00 – 18:00; senza ore, l'orario di lavoro. */
@@ -86,7 +98,10 @@ export function JustifyDetailModal({ day, items, onClose }: JustifyDetailModalPr
               )}
               {type === 'malattia' && (
                 <>
-                  <InputText label="Certificato medico" defaultValue="certificato-medico.pdf" readOnly />
+                  <div className="justify-time">
+                    <InputGroup label="Certificato medico" layout="addon-right" addon="icon-button" addonIcon={Download} addonLabel="Scarica il certificato" addonProps={{ tooltip: false }} onAddonClick={downloadCertificate} defaultValue={CERTIFICATE.name} readOnly keepAddonButton />
+                    <FileText className="justify-time__icon" size={16} aria-hidden="true" />
+                  </div>
                   <InputText label="Numero di protocollo del certificato" defaultValue="2026A1234567" readOnly />
                 </>
               )}

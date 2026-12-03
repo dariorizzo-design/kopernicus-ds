@@ -37,6 +37,8 @@ export interface InputGroupProps
   disabled?: boolean;
   /** Sola lettura (Figma: State = readonly): i bottoni dell'addon (icon-button, button) non si mostrano. */
   readOnly?: boolean;
+  /** Con `readOnly`, tiene comunque il bottone dell'addon: per le azioni che non modificano il valore (scaricare, copiare). */
+  keepAddonButton?: boolean;
   /** Esito della validazione (Figma: State = valid / invalid). */
   validation?: InputFieldValidation;
   /** Testo mostrato quando il campo è vuoto (Figma: Placeholder text). */
@@ -48,7 +50,7 @@ export interface InputGroupProps
   /** Click sul bottone dell'addon (`icon-button` o `button`). */
   onAddonClick?: MouseEventHandler<HTMLButtonElement>;
   /** Altri attributi del bottone dell'addon (es. `aria-expanded`), più il suo `ref`. */
-  addonProps?: ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> };
+  addonProps?: ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement>; /** Solo con `icon-button`: `false` toglie il tooltip (predefinito true). */ tooltip?: boolean };
   /** Tipo HTML dell'input (`text`, `email`, `search`...). */
   type?: HTMLInputTypeAttribute;
 }
@@ -69,6 +71,7 @@ export function InputGroup({
   size = 'md',
   disabled = false,
   readOnly = false,
+  keepAddonButton = false,
   validation,
   addonLabel,
   onAddonClick,
@@ -85,7 +88,7 @@ export function InputGroup({
   const addonId = `${controlId}-addon`;
   const { text } = helpRowText({ helpText, feedback, validation });
   // In sola lettura niente bottoni d'azione: resta solo il campo (come nel Date Picker readonly)
-  const showAddon = !(readOnly && (addon === 'icon-button' || addon === 'button'));
+  const showAddon = !(readOnly && !keepAddonButton && (addon === 'icon-button' || addon === 'button'));
   // Il testo dell'addon (es. "€") fa parte della descrizione del campo
   const ariaDescribedBy =
     [describedBy, addon === 'text' && addonText ? addonId : undefined, text ? helpId : undefined].filter(Boolean).join(' ') || undefined;

@@ -82,15 +82,9 @@ test('chip: 14 px a qualunque larghezza; sotto 842 px solo l\'icona', async () =
   expect(getComputedStyle(el.querySelector('.kp-absence-chip__title')!).position).toBe('absolute'); // solo icona
 });
 
-test('solo icona: la richiesta rifiutata nasconde anche la seconda riga, che resta nel tooltip', async () => {
-  const el = await mount({ absences: [{ date: '2026-11-24', type: 'ferie', status: 'rejected' }] }, 800);
-  const chip = el.querySelector('.kp-absence-chip')!;
-  expect(getComputedStyle(chip.querySelector('.kp-absence-chip__detail')!).position).toBe('absolute');
-  expect(chip.getAttribute('title')).toBe('Ferie · Richiesta rifiutata');
-  act(() => root?.unmount());
-  host?.remove();
-  const wide = await mount({ absences: [{ date: '2026-11-24', type: 'ferie', status: 'rejected' }] }, 1200);
-  expect(getComputedStyle(wide.querySelector('.kp-absence-chip__detail')!).position).toBe('static'); // con spazio la riga c'è
+test('la richiesta rifiutata non compare nel calendario (solo nell\'elenco delle richieste)', async () => {
+  const el = await mount({ absences: [{ date: '2026-11-24', type: 'ferie', status: 'rejected' }, { date: '2026-11-25', type: 'sede' }] }, 1200);
+  expect(el.querySelectorAll('.kp-absence-chip')).toHaveLength(1); // solo "In sede"
 });
 
 test('selezione multipla: un giorno già giustificato non entra nella selezione e chiede il dettaglio; rifiutato e da giustificare sì', async () => {

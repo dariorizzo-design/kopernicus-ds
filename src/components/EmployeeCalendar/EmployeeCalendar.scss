@@ -29,4 +29,5 @@
 // numero, padding e un chip) e le tessere non hanno altezza minima propria; quello che non entra diventa "+N altri".
 .kp-emp-cal-fit .kp-emp-cal__grid { flex: 1 1 auto; }
 .kp-emp-cal-fit .kp-emp-cal__row { flex: 1 1 0; min-height: 75px; }
-.kp-emp-cal-fit .kp-day-tile-tile { min-height: 0; }
+// Padding verticale 6 px e 2 px tra numero e chip: 6 px in più per i chip, così due chip entrano da righe di circa 100 px
+.kp-emp-cal-fit .kp-day-tile-tile { gap: 2px; min-height: 0; padding-block: 6px; }

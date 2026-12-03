@@ -6,7 +6,7 @@
 //   rejected (richiesta rifiutata): senza sfondo, titolo barrato in body-color-secondary, icona rossa (event/red/text),
 //     seconda riga (detail) in testo regolare; in una cella non giustificata diventa tutto giallo (vedi Calendar Day Cell);
 //   dashed (in attesa): senza sfondo, bordo tratteggiato border-color, testo body-color-secondary.
-// Il testo a destra (ore) è in secondo piano (body-color-tertiary) e non si accorcia.
+// Il testo a destra (ore) è dello stesso colore del testo del chip e non si accorcia.
 
 .kp-absence-chip {
   display: inline-flex;
@@ -35,7 +35,7 @@
 .kp-absence-chip__detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kp-absence-chip__icon { flex-shrink: 0; }
 .kp-absence-chip__title { min-width: 0; overflow: hidden; font-weight: var(--kp-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
-.kp-absence-chip__trailing { flex-shrink: 0; margin-left: auto; padding-left: var(--kp-spacer-2); color: var(--bs-tertiary-color, var(--bs-secondary-color)); }
+.kp-absence-chip__trailing { flex-shrink: 0; margin-left: auto; padding-left: var(--kp-spacer-2); color: inherit; } // orari dello stesso colore del testo del chip
 
 @each $c in blue, yellow, purple, teal, orange, pink {
   .kp-absence-chip.kp-absence-chip-#{$c}.kp-absence-chip-subtle { color: var(--kp-event-#{$c}-text); background-color: var(--kp-event-#{$c}-bg); }

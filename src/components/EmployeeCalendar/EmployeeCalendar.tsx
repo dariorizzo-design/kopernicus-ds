@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { AbsenceChip, type AbsenceStatus } from '../AbsenceChip/AbsenceChip';
-import type { AbsenceType } from '../AbsenceChip/absences';
+import { ABSENCE_TYPES, type AbsenceType } from '../AbsenceChip/absences';
 import { CalendarDayCell } from '../CalendarDayCell/CalendarDayCell';
 import { CalendarHeader, CalendarWeekdays } from '../CalendarHeader/CalendarHeader';
+import { Tooltip } from '../Tooltip/Tooltip';
 import { addMonths, capitalize, fromISO, monthGrid, monthKey, todayISO, type ISODate } from '../DateCalendar/dates';
 import './EmployeeCalendar.scss';
 
@@ -23,7 +24,7 @@ const CHIP_GAP = 4;
  * Elenco delle assenze di un giorno che prende l'altezza disponibile nella tessera: i chip che non entrano si
  * nascondono e al loro posto compare "+N altri". Si ricalcola quando cambia lo spazio.
  */
-function DayAbsences({ children, onMore }: { children: ReactNode[]; onMore: () => void }) {
+function DayAbsences({ children, labels, onMore }: { children: ReactNode[]; /** Testo di ogni chip, nello stesso ordine: il tooltip di "+N" elenca quelli nascosti. */ labels: string[]; onMore: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState(0);
   const [corner, setCorner] = useState(false); // non c'è posto sotto i chip: "+N" in alto a destra, accanto al numero
@@ -58,9 +59,11 @@ function DayAbsences({ children, onMore }: { children: ReactNode[]; onMore: () =
     <div ref={ref} className="kp-emp-cal__chips">
       {children}
       {hidden > 0 && (
-        <button type="button" className={['kp-emp-cal__more', corner && 'kp-emp-cal__more-corner'].filter(Boolean).join(' ')} aria-label={`Altri ${hidden}`} onClick={onMore}>
-          {corner ? `+${hidden}` : `+${hidden} altri`}
-        </button>
+        <Tooltip text={labels.slice(labels.length - hidden).join(', ')} placement="bottom">
+          <button type="button" className={['kp-emp-cal__more', corner && 'kp-emp-cal__more-corner'].filter(Boolean).join(' ')} aria-label={`Altri ${hidden}`} onClick={onMore}>
+            {corner ? `+${hidden}` : `+${hidden} altri`}
+          </button>
+        </Tooltip>
       )}
     </div>
   );
@@ -189,9 +192,11 @@ export function EmployeeCalendar({
   /** Tessera di un giorno con le sue assenze; `index` è la posizione nella settimana (5 e 6 = weekend). */
   const cell = (d: ISODate, index: number, outside = false) => (
     <CalendarDayCell key={d} date={d} appearance="tile" locale={locale} today={d === today} weekend={index >= 5} holiday={holidayNames.has(d)} holidayName={holidayNames.get(d)} unjustified={unjustifiedSet.has(d)} selected={multiple ? selectedSet.has(d) : d === selectedDate} disabled={locked.has(d)} outside={outside} onDayClick={handleDayClick}>
-      {!outside && (() => {
-        const chips = absences.filter(a => a.date === d).map(a => <AbsenceChip key={`${a.type}-${a.hours ?? ''}`} type={a.type} hours={a.hours} status={a.status} data-chip="" />);
-        return overflow === 'more' ? <DayAbsences onMore={() => handleDayClick(d)}>{chips}</DayAbsences> : chips;
+      {(() => {
+        // Le richieste rifiutate non si vedono nel calendario (solo nell'elenco delle richieste)
+        const dayAbsences = absences.filter(a => a.date === d && a.status !== 'rejected');
+        const chips = dayAbsences.map(a => <AbsenceChip key={`${a.type}-${a.hours ?? ''}`} type={a.type} hours={a.hours} status={a.status} data-chip="" />);
+        return overflow === 'more' ? <DayAbsences labels={dayAbsences.map(a => [ABSENCE_TYPES[a.type].label, a.hours].filter(Boolean).join(' '))} onMore={() => handleDayClick(d)}>{chips}</DayAbsences> : chips;
       })()}
     </CalendarDayCell>
   );

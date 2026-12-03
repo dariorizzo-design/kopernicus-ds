@@ -5,6 +5,13 @@ import type { Absence } from '@ds/components/EmployeeCalendar/EmployeeCalendar';
 export const TODAY = '2026-11-26';
 
 export const ABSENCES: Absence[] = [
+  // fine ottobre: si vedono nei giorni grigi del mese dopo
+  { date: '2026-10-26', type: 'sede' },
+  { date: '2026-10-27', type: 'smart' },
+  { date: '2026-10-28', type: 'sede' },
+  { date: '2026-10-29', type: 'permesso', hours: '10–12' },
+  { date: '2026-10-29', type: 'sede' },
+  { date: '2026-10-30', type: 'ferie' },
   { date: '2026-11-02', type: 'sede' },
   { date: '2026-11-03', type: 'sede' },
   { date: '2026-11-04', type: 'smart' },

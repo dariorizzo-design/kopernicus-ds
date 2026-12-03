@@ -69,10 +69,11 @@ export function CalendarDayCell({
   const selected = selectedProp ?? innerSelected;
   const interactive = !disabled && (!!onDayClick || selectedProp === undefined);
   // Click su tutta la cella; i chip al suo interno hanno il proprio click e non contano come click sul giorno
+  // (a meno che siano quelli del calendario, `data-chip`, che non hanno un click proprio: contano come click sul giorno)
   const handleClick = (e: MouseEvent<HTMLDivElement>) => {
     if (!interactive) return;
     const button = (e.target as HTMLElement).closest('button');
-    if (button && !button.classList.contains('kp-day-tile__num')) return;
+    if (button && !button.classList.contains('kp-day-tile__num') && !button.hasAttribute('data-chip')) return;
     if (selectedProp === undefined) setInnerSelected(!selected);
     onSelectedChange?.(!selected);
     onDayClick?.(date);
