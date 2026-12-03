@@ -17,13 +17,15 @@ export interface SideMenuProps extends Omit<HTMLAttributes<HTMLElement>, 'childr
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Nome della navigazione per gli screen reader (predefinito "Menu principale"). */
   label?: string;
+  /** Spazio in fondo al menu, sotto le voci (per esempio la persona che ha fatto l'accesso). Riceve `collapsed` dal contesto del menu. */
+  footer?: ReactNode;
 }
 
 /**
  * Menu laterale dell'app (Figma: Side Menu), esteso (260 px) o compresso (64 px, solo icone), con il logo e il bottone
  * che lo comprime in alto. Contiene `MenuSection` e `MenuItem`, che si adattano da soli allo stato.
  */
-export function SideMenu({ children, logo, logoCollapsed, collapsed: collapsedProp, defaultCollapsed = false, onCollapsedChange, label = 'Menu principale', className, ...rest }: SideMenuProps) {
+export function SideMenu({ children, logo, logoCollapsed, collapsed: collapsedProp, defaultCollapsed = false, onCollapsedChange, label = 'Menu principale', footer, className, ...rest }: SideMenuProps) {
   const [inner, setInner] = useState(defaultCollapsed);
   const collapsed = collapsedProp ?? inner;
   const toggle = () => {
@@ -39,6 +41,7 @@ export function SideMenu({ children, logo, logoCollapsed, collapsed: collapsedPr
           <IconButton icon={PanelLeft} label={collapsed ? 'Espandi il menu' : 'Comprimi il menu'} color="secondary" variant="subtle" size="sm" tooltip={false} aria-expanded={!collapsed} onClick={toggle} />
         </div>
         <ul className="kp-side-menu__list">{children}</ul>
+        {footer && <div className="kp-side-menu__footer">{footer}</div>}
       </nav>
     </SideMenuContext>
   );

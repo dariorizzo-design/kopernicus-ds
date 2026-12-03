@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { MenuItem } from '@ds/components/MenuItem/MenuItem';
 import { MenuSection } from '@ds/components/MenuSection/MenuSection';
@@ -6,6 +6,7 @@ import { SideMenu } from '@ds/components/SideMenu/SideMenu';
 import { TabBar } from '@ds/components/TabBar/TabBar';
 import { TabBarItem } from '@ds/components/TabBarItem/TabBarItem';
 import { NAV } from './nav';
+import { UserMenu } from './UserMenu';
 import { useShell } from './useShell';
 
 /**
@@ -14,6 +15,9 @@ import { useShell } from './useShell';
  */
 export function AppShell() {
   const shell = useShell();
+  // Menu esteso o compresso: lo decide la pagina (serve a lasciare il posto giusto al contenuto); cambia anche con la larghezza della finestra
+  const [collapsed, setCollapsed] = useState(shell === 'compact');
+  useEffect(() => { setCollapsed(shell === 'compact'); }, [shell]);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const go = (path: string) => (e: MouseEvent<HTMLElement>) => {
@@ -25,13 +29,12 @@ export function AppShell() {
   const isActive = (path: string) => pathname === path;
 
   return (
-    <div className="app">
+    <div className={['app', shell !== 'mobile' && 'app-with-menu', shell !== 'mobile' && collapsed && 'app-menu-collapsed'].filter(Boolean).join(' ')}>
       {shell !== 'mobile' && (
         <div className="app__menu">
-          {/* key: al cambio di assetto il menu riparte esteso o compresso secondo la larghezza */}
-          <SideMenu key={shell} defaultCollapsed={shell === 'compact'}>
+          <SideMenu collapsed={collapsed} onCollapsedChange={setCollapsed} footer={<UserMenu onProfile={() => navigate('/profilo')} />}>
             <MenuSection label="Area personale" />
-            {NAV.map(n => (
+            {NAV.filter(n => n.path !== '/profilo').map(n => (
               <MenuItem key={n.path} icon={n.icon} label={n.label} badge={n.badge} href={n.path} active={isActive(n.path)} onClick={go(n.path)} />
             ))}
           </SideMenu>

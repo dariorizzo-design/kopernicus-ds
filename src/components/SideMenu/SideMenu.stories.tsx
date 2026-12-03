@@ -22,6 +22,7 @@ const meta = {
         ['children', 'Le voci (`MenuItem`) e le sezioni (`MenuSection`): leggono da sole se il menu è compresso.'],
         ['collapsed, defaultCollapsed, onCollapsedChange', 'Menu compresso (controllato o iniziale) e funzione chiamata quando cambia.'],
         ['logo, logoCollapsed', 'Logo esteso e logo quadrato (predefiniti: segnaposto). Compare quello giusto per lo stato.'],
+        ['footer', 'Spazio in fondo al menu, sotto le voci e separato da una linea (per esempio la persona che ha fatto l\'accesso). Resta in fondo anche quando le voci sono poche; legge lo stato esteso o compresso con `useSideMenu()`.'],
         ['label', 'Nome della navigazione per gli screen reader (predefinito "Menu principale").'],
       ],
       `<SideMenu>
