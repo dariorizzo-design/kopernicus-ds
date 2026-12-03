@@ -7,7 +7,7 @@ import { formatDMY, parseDMY, type ISODate } from '../DateCalendar/dates';
 import type { InputFieldSize, InputFieldValidation } from '../InputField/InputField';
 import './DatePicker.scss';
 
-export type DatePickerType = 'single' | 'range' | 'multiple';
+export type DatePickerType = 'single' | 'range';
 
 interface DatePickerBaseProps {
   /** Testo della label (Figma: Label text). Obbligatorio: è il nome accessibile del campo. */
@@ -61,28 +61,16 @@ interface RangeDatePickerProps {
   onChange?: (value: DateRange | undefined) => void;
 }
 
-/** Più date, anche non consecutive (Type = multiple): il calendario resta aperto e ogni click aggiunge o toglie un giorno. */
-interface MultipleDatePickerProps {
-  type: 'multiple';
-  value?: ISODate[];
-  defaultValue?: ISODate[];
-  /** Elenco ordinato delle date scelte (vuoto se non ce n'è nessuna). */
-  onChange?: (value: ISODate[]) => void;
-}
-
-export type DatePickerProps = DatePickerBaseProps & (SingleDatePickerProps | RangeDatePickerProps | MultipleDatePickerProps);
+export type DatePickerProps = DatePickerBaseProps & (SingleDatePickerProps | RangeDatePickerProps);
 
 const RANGE_SEPARATOR = ' – ';
-const LIST_SEPARATOR = ', ';
-type PickerValue = ISODate | DateRange | ISODate[] | undefined;
-const formatValue = (v: PickerValue) =>
-  !v ? '' : typeof v === 'string' ? formatDMY(v) : Array.isArray(v) ? v.map(formatDMY).join(LIST_SEPARATOR) : `${formatDMY(v.start)}${v.end ? RANGE_SEPARATOR + formatDMY(v.end) : ''}`;
+const formatValue = (v: ISODate | DateRange | undefined) =>
+  !v ? '' : typeof v === 'string' ? formatDMY(v) : `${formatDMY(v.start)}${v.end ? RANGE_SEPARATOR + formatDMY(v.end) : ''}`;
 
 /**
  * Date Picker del DS (Figma: Date Picker): Input Group con l'icona calendario e il DateCalendar in una finestra
  * sotto il campo. Il calendario si apre con un click sul campo (o sull'icona) e con Freccia giù; la data si può
- * anche scrivere (gg/mm/aaaa; per l'intervallo gg/mm/aaaa – gg/mm/aaaa; per più date separate da virgola). Il campo è una combobox
- * che apre un dialog. Con `type="multiple"` il calendario resta aperto e ogni click aggiunge o toglie un giorno.
+ * anche scrivere (gg/mm/aaaa; per l'intervallo gg/mm/aaaa – gg/mm/aaaa). Il campo è una combobox che apre un dialog.
  */
 export function DatePicker(props: DatePickerProps) {
   const {
@@ -105,10 +93,9 @@ export function DatePicker(props: DatePickerProps) {
     className,
   } = props;
   const isRange = props.type === 'range';
-  const isMultiple = props.type === 'multiple';
-  const placeholder = props.placeholder ?? (isRange ? `gg/mm/aaaa${RANGE_SEPARATOR}gg/mm/aaaa` : isMultiple ? `gg/mm/aaaa${LIST_SEPARATOR}gg/mm/aaaa` : 'gg/mm/aaaa');
+  const placeholder = props.placeholder ?? (isRange ? `gg/mm/aaaa${RANGE_SEPARATOR}gg/mm/aaaa` : 'gg/mm/aaaa');
 
-  const [inner, setInner] = useState<PickerValue>(props.defaultValue);
+  const [inner, setInner] = useState<ISODate | DateRange | undefined>(props.defaultValue);
   const value = props.value !== undefined ? props.value : inner;
   const [text, setText] = useState(formatValue(value));
   const [open, setOpen] = useState(false);
@@ -120,7 +107,7 @@ export function DatePicker(props: DatePickerProps) {
   const dialogId = `kp-date-picker-${useId()}-dialog`;
 
   // Se il valore cambia da fuori (o dal calendario), il testo del campo si aggiorna
-  useEffect(() => { setText(formatValue(value)); }, [isRange ? `${(value as DateRange | undefined)?.start}-${(value as DateRange | undefined)?.end}` : isMultiple ? (value as ISODate[] | undefined)?.join() : value]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setText(formatValue(value)); }, [isRange ? `${(value as DateRange | undefined)?.start}-${(value as DateRange | undefined)?.end}` : value]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const { refs, floatingStyles } = useFloating({
     open,
@@ -155,9 +142,9 @@ export function DatePicker(props: DatePickerProps) {
     };
   }, [open, refs]);
 
-  const commit = (next: PickerValue) => {
+  const commit = (next: ISODate | DateRange | undefined) => {
     if (props.value === undefined) setInner(next);
-    (props.onChange as ((v: PickerValue) => void) | undefined)?.(next);
+    (props.onChange as ((v: ISODate | DateRange | undefined) => void) | undefined)?.(next);
     setText(formatValue(next));
   };
 
@@ -183,14 +170,7 @@ export function DatePicker(props: DatePickerProps) {
   const readText = () => {
     const t = text.trim();
     if (t === formatValue(value)) return;
-    if (t === '') return commit(isMultiple ? [] : undefined);
-    if (isMultiple) {
-      // Date scritte a mano, separate da virgola o punto e virgola
-      const dates = t.split(/\s*[,;]\s*/).map(parseDMY);
-      if (dates.every(Boolean)) commit([...new Set(dates as ISODate[])].sort());
-      else onInvalidDate?.(text);
-      return;
-    }
+    if (t === '') return commit(undefined);
     if (!isRange) {
       const iso = parseDMY(t);
       if (iso) commit(iso);
@@ -226,12 +206,11 @@ export function DatePicker(props: DatePickerProps) {
   };
 
   const range = isRange ? (value as DateRange | undefined) : undefined;
-  const multiple = isMultiple ? ((value as ISODate[] | undefined) ?? []) : [];
-  const single = !isRange && !isMultiple ? (value as ISODate | undefined) : undefined;
+  const single = !isRange ? (value as ISODate | undefined) : undefined;
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- da tastiera si apre con Freccia giù sul campo
-    <div ref={wrapperRef} className={['kp-date-picker', isRange && 'kp-date-picker-range', isMultiple && 'kp-date-picker-multiple', className].filter(Boolean).join(' ')} onClick={onGroupClick}>
+    <div ref={wrapperRef} className={['kp-date-picker', isRange && 'kp-date-picker-range', className].filter(Boolean).join(' ')} onClick={onGroupClick}>
       <InputGroup
         id={id}
         label={label}
@@ -258,8 +237,7 @@ export function DatePicker(props: DatePickerProps) {
         onKeyDown={onInputKeyDown}
         autoComplete="off"
       />
-      {name && !isRange && !isMultiple && <input type="hidden" name={name} value={single ?? ''} />}
-      {name && isMultiple && multiple.map(d => <input key={d} type="hidden" name={name} value={d} />)}
+      {name && !isRange && <input type="hidden" name={name} value={single ?? ''} />}
       {name && isRange && (
         <>
           <input type="hidden" name={`${name}-start`} value={range?.start ?? ''} />
@@ -271,24 +249,11 @@ export function DatePicker(props: DatePickerProps) {
           ref={refs.setFloating}
           id={dialogId}
           role="dialog"
-          aria-label={isRange || isMultiple ? 'Scegli le date' : 'Scegli la data'}
+          aria-label={isRange ? 'Scegli le date' : 'Scegli la data'}
           className="kp-date-picker__dialog"
           style={floatingStyles}
         >
-          {isMultiple ? (
-            <DateCalendar
-              selection="multiple"
-              defaultValue={multiple}
-              min={min}
-              max={max}
-              isDateDisabled={isDateDisabled}
-              locale={locale}
-              today={today}
-              autoFocus={focusCalendar}
-              onKeyDown={onCalendarKeyDown}
-              onChange={dates => commit(dates)} // resta aperto: si scelgono più giorni
-            />
-          ) : isRange ? (
+          {isRange ? (
             <DateCalendar
               selection="range"
               defaultValue={range}

@@ -16,7 +16,7 @@ import {
 import './DateCalendar.scss';
 
 export type DateCalendarView = 'days' | 'months' | 'years';
-export type DateCalendarSelection = 'single' | 'range' | 'multiple';
+export type DateCalendarSelection = 'single' | 'range';
 /** Intervallo di date: `end` manca finché non si sceglie la fine. */
 export interface DateRange {
   start: ISODate;
@@ -63,24 +63,14 @@ interface RangeDateCalendarProps {
   onChange?: (value: DateRange) => void;
 }
 
-/** Scelta di più giorni, anche non consecutivi: ogni click aggiunge o toglie un giorno. */
-interface MultipleDateCalendarProps {
-  selection: 'multiple';
-  value?: ISODate[];
-  defaultValue?: ISODate[];
-  /** Chiamata a ogni giorno aggiunto o tolto, con l'elenco ordinato. */
-  onChange?: (value: ISODate[]) => void;
-}
-
-export type DateCalendarProps = DateCalendarBaseProps & (SingleDateCalendarProps | RangeDateCalendarProps | MultipleDateCalendarProps);
+export type DateCalendarProps = DateCalendarBaseProps & (SingleDateCalendarProps | RangeDateCalendarProps);
 
 const YEARS_PER_PAGE = 12;
 /** Primo anno della pagina di 12 anni che contiene l'anno (pagine 2020–2031, 2032–2043...). */
 const yearPageStart = (year: number) => year - ((((year - 2020) % YEARS_PER_PAGE) + YEARS_PER_PAGE) % YEARS_PER_PAGE);
 
 /**
- * Calendario del DS (Figma: Calendar, con le celle Day Cell): vista giorni, mesi e anni; scelta di un giorno, di un intervallo
- * o di più giorni (`selection="multiple"`).
+ * Calendario del DS (Figma: Calendar, con le celle Day Cell): vista giorni, mesi e anni; scelta singola o intervallo.
  * Segue lo schema ARIA della griglia di date: solo il giorno attivo è raggiungibile con Tab, le frecce muovono
  * tra i giorni, Pagina su/giù cambiano mese (con Maiusc l'anno), Invio o Spazio scelgono.
  */
@@ -100,16 +90,13 @@ export function DateCalendar(props: DateCalendarProps) {
   } = props;
   const isRange = props.selection === 'range';
 
-  const isMultiple = props.selection === 'multiple';
-  const [innerMultiple, setInnerMultiple] = useState<ISODate[]>(isMultiple ? ((props.defaultValue as ISODate[] | undefined) ?? []) : []);
-  const multiple = isMultiple ? ((props.value as ISODate[] | undefined) ?? innerMultiple) : [];
-  const [innerSingle, setInnerSingle] = useState<ISODate | undefined>(!isRange && !isMultiple ? (props.defaultValue as ISODate | undefined) : undefined);
+  const [innerSingle, setInnerSingle] = useState<ISODate | undefined>(!isRange ? (props.defaultValue as ISODate | undefined) : undefined);
   const [innerRange, setInnerRange] = useState<DateRange | undefined>(isRange ? (props.defaultValue as DateRange | undefined) : undefined);
-  const single = !isRange && !isMultiple ? ((props.value as ISODate | undefined) ?? innerSingle) : undefined;
+  const single = !isRange ? ((props.value as ISODate | undefined) ?? innerSingle) : undefined;
   const range = isRange ? ((props.value as DateRange | undefined) ?? innerRange) : undefined;
 
   const [view, setView] = useState<DateCalendarView>(initialView);
-  const [focusDate, setFocusDate] = useState<ISODate>(() => clamp(single ?? range?.start ?? multiple[0] ?? defaultMonth ?? today, min, max));
+  const [focusDate, setFocusDate] = useState<ISODate>(() => clamp(single ?? range?.start ?? defaultMonth ?? today, min, max));
   const [hoverDate, setHoverDate] = useState<ISODate>();
   const [keyboardNav, setKeyboardNav] = useState(false);
   const pendingFocus = useRef(autoFocus);
@@ -141,12 +128,6 @@ export function DateCalendar(props: DateCalendarProps) {
   const selectDay = (iso: ISODate) => {
     setFocusDate(iso);
     if (isDisabled(iso)) return;
-    if (isMultiple) {
-      const next = (multiple.includes(iso) ? multiple.filter(d => d !== iso) : [...multiple, iso]).sort();
-      if (props.value === undefined) setInnerMultiple(next);
-      (props.onChange as MultipleDateCalendarProps['onChange'])?.(next);
-      return;
-    }
     if (!isRange) {
       if (props.value === undefined) setInnerSingle(iso);
       (props.onChange as SingleDateCalendarProps['onChange'])?.(iso);
@@ -221,7 +202,7 @@ export function DateCalendar(props: DateCalendarProps) {
   const previewEnd = range && rangeEnd && rangeEnd > range.start ? rangeEnd : undefined;
 
   const dayClass = (iso: ISODate) => {
-    const selected = isMultiple ? multiple.includes(iso) : isRange ? iso === range?.start || iso === range?.end : iso === single;
+    const selected = isRange ? iso === range?.start || iso === range?.end : iso === single;
     const start = isRange && range && iso === range.start && previewEnd !== undefined;
     const end = isRange && previewEnd !== undefined && iso === previewEnd;
     const inRange = isRange && range && previewEnd !== undefined && iso > range.start && iso < previewEnd;
@@ -270,7 +251,7 @@ export function DateCalendar(props: DateCalendarProps) {
         <IconButton icon={ChevronRight} label={navLabels[1]} color="secondary" variant="text" size="sm" onClick={() => page(1)} />
       </div>
 
-      <div role="grid" aria-multiselectable={isMultiple || undefined} className="kp-date-calendar__grid" aria-labelledby={titleId} onKeyDown={onGridKeyDown} onMouseLeave={() => setHoverDate(undefined)}>
+      <div role="grid" className="kp-date-calendar__grid" aria-labelledby={titleId} onKeyDown={onGridKeyDown} onMouseLeave={() => setHoverDate(undefined)}>
         {view === 'days' && (
           <>
             <div role="row" className="kp-date-calendar__row kp-date-calendar__weekdays">
@@ -292,7 +273,7 @@ export function DateCalendar(props: DateCalendarProps) {
                     data-active={iso === focusDate}
                     tabIndex={iso === focusDate ? 0 : -1}
                     aria-label={fmt.day.format(fromISO(iso))}
-                    aria-selected={isMultiple ? multiple.includes(iso) : isRange ? iso === range?.start || iso === range?.end : iso === single}
+                    aria-selected={isRange ? iso === range?.start || iso === range?.end : iso === single}
                     aria-current={iso === today ? 'date' : undefined}
                     aria-disabled={isDisabled(iso) || undefined}
                     className={dayClass(iso)}

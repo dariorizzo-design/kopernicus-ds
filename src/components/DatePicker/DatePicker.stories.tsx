@@ -33,10 +33,6 @@ function View({ type, state, value, ...props }: Args) {
     const end = b ? parseDMY(b) : undefined;
     return <DatePicker key={`r-${value}`} {...common} type="range" defaultValue={start ? { start, end } : undefined} />;
   }
-  if (type === 'multiple') {
-    const dates = value.split(/\s*[,;]\s*/).map(parseDMY).filter(Boolean) as string[];
-    return <DatePicker key={`m-${value}`} {...common} type="multiple" defaultValue={dates} />;
-  }
   return <DatePicker key={`s-${value}`} {...common} defaultValue={parseDMY(value)} />;
 }
 
@@ -61,9 +57,9 @@ const meta = {
     label: { name: 'Label', description: 'Testo della label. Obbligatorio: è il nome accessibile del campo.', control: 'text' },
     helpText: { name: 'Help text', description: 'Testo d\'aiuto sotto il campo.', control: 'text' },
     feedback: { name: 'Feedback text', description: 'Messaggio mostrato con State = valid / invalid, al posto dell\'aiuto.', control: 'text' },
-    type: { name: 'Type', description: 'Una data (single), un intervallo (range) o più date anche non consecutive (multiple).', control: { type: 'select' }, options: ['single', 'range', 'multiple'] },
+    type: { name: 'Type', description: 'Una data (single) o un intervallo (range).', control: { type: 'select' }, options: ['single', 'range'] },
     size: { name: 'Size', description: 'Taglia del campo.', control: { type: 'select' }, options: SIZES },
-    state: stateControl(FIELD_STATES, 'Stato del campo. In readonly l\'icona calendario non si mostra. Il focus si prova con Tab.'),
+    state: stateControl(FIELD_STATES, 'Stato del campo. Il focus si prova con Tab.'),
     value: { name: 'Value', description: 'Valore iniziale come si scrive nel campo: gg/mm/aaaa (intervallo: gg/mm/aaaa – gg/mm/aaaa).', control: 'text' },
     name: { table: { disable: true } },
     onChange: { table: { disable: true } },
@@ -73,8 +69,7 @@ const meta = {
   parameters: {
     devDocs: devDocs(
       [
-        ['value, defaultValue', 'Data come `"AAAA-MM-GG"` (es. `"2026-10-15"`); con `type="range"` un oggetto `{ start, end }`; con `type="multiple"` un elenco di date.'],
-        ['type="multiple"', 'Più date, anche non consecutive: il calendario resta aperto e ogni click aggiunge o toglie un giorno; il campo le elenca separate da virgola (si possono anche scrivere così). `onChange` riceve l\'elenco ordinato.'],
+        ['value, defaultValue', 'Data come `"AAAA-MM-GG"` (es. `"2026-10-15"`); con `type="range"` un oggetto `{ start, end }`.'],
         ['onChange', 'Riceve la data scelta o scritta (o `undefined` se il campo viene svuotato); con l\'intervallo `{ start, end }`.'],
         ['onInvalidDate', 'Riceve il testo scritto quando non è una data valida: il valore non cambia, la pagina mostra l\'errore con `validation="invalid"` e `feedback`.'],
         ['min, max, isDateDisabled', 'Limiti del calendario, come nel DateCalendar.'],
