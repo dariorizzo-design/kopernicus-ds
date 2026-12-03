@@ -67,21 +67,18 @@ test('selezione multipla: ogni click aggiunge o toglie un giorno non giustificat
   expect(seen.at(-1)).toEqual(['2026-10-31', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07', '2026-11-08', '2026-11-09', '2026-11-10', '2026-11-30']);
 });
 
-test('chip: 16 px da 1132 px di larghezza in su, 14 px sotto; sotto 842 px solo l\'icona', async () => {
+test('chip: 14 px a qualunque larghezza; sotto 842 px solo l\'icona', async () => {
   const size = (el: HTMLElement) => {
     const chip = el.querySelector('.kp-absence-chip')!;
     return [getComputedStyle(chip).fontSize, Math.round(chip.querySelector('svg')!.getBoundingClientRect().width)];
   };
-  let el = await mount({}, 1132);
-  expect(size(el)).toEqual(['16px', 16]);
-  act(() => root?.unmount());
-  host?.remove();
-  el = await mount({}, 1131);
+  let el = await mount({}, 1300);
   expect(size(el)).toEqual(['14px', 14]);
-  expect(getComputedStyle(el.querySelector('.kp-absence-chip__title')!).position).toBe('static'); // sopra 842 px il testo c'è
+  expect(getComputedStyle(el.querySelector('.kp-absence-chip__title')!).position).toBe('static'); // il testo c'è
   act(() => root?.unmount());
   host?.remove();
   el = await mount({}, 800);
+  expect(size(el)).toEqual(['14px', 14]);
   expect(getComputedStyle(el.querySelector('.kp-absence-chip__title')!).position).toBe('absolute'); // solo icona
 });
 

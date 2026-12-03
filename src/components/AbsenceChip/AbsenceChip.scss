@@ -1,5 +1,5 @@
 // Absence Chip del DS Kopernicus (Figma: Absence Chip / Attendance Chip).
-// Riga con padding 4/8, testo 16 px interlinea 1.5 (alta 32 px), icona 16 px (il block resta a 14 px), titolo medium, raggio 8 px (token border-radius lg),
+// Riga con padding 4/8, testo 14 px interlinea 1.5 (alta 29 px), icona 14 px, titolo medium, raggio 8 px (token border-radius lg),
 // 4 px tra icona e testo. Nessun bordo: solo sfondo e testo. Nessun hover: il click è del giorno.
 //   subtle: sfondo event/<colore>/bg, testo event/<colore>/text (grigio: body-secondary-bg e body-color-secondary);
 //   ghost ("Da giustificare"): senza sfondo né bordo, solo icona e testo event/yellow/text;
@@ -19,7 +19,7 @@
   padding: calc(var(--kp-spacer-1) - 1px) calc(var(--kp-spacer-2) - 1px);
   margin: 0;
   font-family: inherit;
-  font-size: var(--kp-font-size-base);
+  font-size: var(--kp-font-size-sm);
   line-height: 1.5;
   text-align: left;
   cursor: inherit;

@@ -34,7 +34,7 @@
   .page__widgets { gap: var(--kp-spacer-4); }
 }
 
-// Desktop: il calendario prende tutto lo spazio rimasto in altezza (decisione: scorre tutta la pagina, ogni riga alta almeno 78 px)
+// Desktop: il calendario prende tutto lo spazio rimasto in altezza (decisione: scorre tutta la pagina, ogni riga alta almeno 75 px)
 @media (min-width: 992px) {
   .app__main { display: flex; flex-direction: column; }
   .page { flex: 1 1 auto; }
@@ -44,3 +44,10 @@
 
 // Selection Bar: posizionata dal componente FloatingBar vicino all'ultimo giorno cliccato
 .floating-bar { position: fixed; z-index: 20; }
+
+// Modale Giustifica: campi orario con l'orologio a sinistra (come l'icona dei campi con icona). Quello del browser, a destra, si nasconde.
+// La label sopra è alta 27 px, il campo 38.
+.justify-time { position: relative; }
+.justify-time .kp-field .kp-field__control.form-control { padding-left: 36px; }
+.justify-time input[type='time']::-webkit-calendar-picker-indicator { display: none; }
+.justify-time__icon { position: absolute; top: 38px; left: 12px; color: var(--bs-secondary-color); pointer-events: none; }

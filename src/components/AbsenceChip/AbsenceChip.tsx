@@ -63,7 +63,7 @@ export function AbsenceChip({ type, kind = 'chip', hours, status = 'approved', r
   return (
     <button type="button" title={[t.label, hours, rejected ? reason : undefined].filter(Boolean).join(' · ')} className={classes} {...rest}>
       <span className="kp-absence-chip__row">
-        <Icon size={16} aria-hidden="true" className="kp-absence-chip__icon" />
+        <Icon size={14} aria-hidden="true" className="kp-absence-chip__icon" />
         <span className="kp-absence-chip__title">{t.label}</span>
         {hours && <span className="kp-absence-chip__trailing">{hours}</span>}
       </span>

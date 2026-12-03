@@ -1,0 +1,49 @@
+// Number Field del DS Kopernicus: Input Field (type number) con comandi per aumentare e diminuire.
+// Il campo è un <input type="number">: le frecce del browser si nascondono e al loro posto ci sono i comandi del DS.
+//   stacked: freccia su e freccia giù impilate dentro il campo, a destra, ognuna alta metà campo, con una linea a sinistra e una tra le due
+//            (colore del bordo del campo); il testo lascia loro 28 px.
+//   sides:   bottone − a sinistra e + a destra (Icon Button subtle secondary della stessa taglia del campo), 8 px dal campo.
+// I comandi non si raggiungono con Tab (basta il campo, con Freccia su e giù) e quando sono al limite (min, max) sono disabilitati.
+
+.kp-number-field {
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button { margin: 0; appearance: none; }
+  input[type='number'] { appearance: textfield; }
+}
+
+.kp-number-field__input { position: relative; flex: 1 1 auto; min-width: 0; }
+
+// stacked
+.kp-number-field-stacked.kp-number-field-controls .kp-field__control { padding-right: calc(var(--kp-field-px) + 20px); }
+.kp-number-field__stack {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  display: flex;
+  flex-direction: column;
+  width: 28px;
+  overflow: hidden;
+  border-left: 1px solid var(--kp-form-border-color);
+  border-radius: 0 calc(var(--kp-form-border-radius) - 1px) calc(var(--kp-form-border-radius) - 1px) 0;
+}
+.kp-number-field__step {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0;
+  color: var(--bs-secondary-color);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  &:hover:not(:disabled) { color: var(--bs-body-color); background-color: var(--bs-tertiary-bg); }
+  &:active:not(:disabled) { background-color: var(--bs-secondary-bg); }
+  &:disabled { color: var(--kp-form-disabled-color, var(--bs-secondary-color)); cursor: default; opacity: 0.5; }
+  & + & { border-top: 1px solid var(--kp-form-border-color); }
+}
+
+// sides
+.kp-number-field__row { display: flex; gap: var(--kp-spacer-2); align-items: stretch; }
+.kp-number-field-sides .kp-field__control { text-align: center; }

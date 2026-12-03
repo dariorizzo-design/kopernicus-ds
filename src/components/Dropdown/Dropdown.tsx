@@ -25,6 +25,8 @@ export interface DropdownItemProps extends Omit<ComponentPropsWithRef<'div'>, 'c
   text: ReactNode;
   /** Icona Lucide a sinistra (Figma: Show Icon + Icon). */
   icon?: LucideIcon;
+  /** Colore dell'icona (valore CSS, di solito un token). Senza, ha il colore del testo. Nella voce scelta (`selected`) l'icona è come il testo, bianca sul fondo blu. */
+  iconColor?: string;
   /** Checkbox a sinistra, per le scelte multiple (Figma: Show Checkbox): la voce scelta si riconosce dalla spunta. */
   showCheckbox?: boolean;
   /** Voce scelta (Figma: State = selected). */
@@ -36,7 +38,7 @@ export interface DropdownItemProps extends Omit<ComponentPropsWithRef<'div'>, 'c
 }
 
 /** Voce del Dropdown (Figma: Dropdown Item). È un `option` del listbox. */
-export function DropdownItem({ text, icon: Icon, showCheckbox = false, selected = false, active = false, focused = false, className, ...rest }: DropdownItemProps) {
+export function DropdownItem({ text, icon: Icon, iconColor, showCheckbox = false, selected = false, active = false, focused = false, className, ...rest }: DropdownItemProps) {
   const classes = [
     'kp-dropdown-item',
     showCheckbox && 'kp-dropdown-item-with-check',
@@ -51,7 +53,7 @@ export function DropdownItem({ text, icon: Icon, showCheckbox = false, selected 
         // Solo visiva: lo stato lo comunica aria-selected della voce
         <span className={['kp-dropdown-item__check', selected && 'kp-dropdown-item__check-checked'].filter(Boolean).join(' ')} aria-hidden="true" />
       )}
-      {Icon && <Icon className="kp-dropdown-item__icon" size={16} aria-hidden="true" />}
+      {Icon && <Icon className="kp-dropdown-item__icon" size={16} style={iconColor && !selected ? { color: iconColor } : undefined} aria-hidden="true" />}
       <span className="kp-dropdown-item__text">{text}</span>
     </div>
   );

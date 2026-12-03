@@ -38,7 +38,7 @@ const meta = {
       [
         ['absences', 'Assenze `{ date, type, hours?, start?, end?, status? }`: `type` è sede, smart, malattia, permesso, ferie, trasferta o daGiustificare; `hours` sono le ore del permesso nel chip ("14–16"); `status` è approved (predefinito), pending (in attesa) o rejected (rifiutata).'],
         ['holidays', 'Giorni festivi: una data ("AAAA-MM-GG") o `{ date, name }` con il nome della festività. Numero e nome in rosso, senza fondo rosso.'],
-        ['overflow', 'Cosa fare se le assenze di un giorno non entrano nella tessera: `grow` (predefinito) la tessera si allunga; `more` la tessera prende l\'altezza che il contenitore le lascia, mostra almeno un chip e nasconde gli altri dietro "+N altri" (o "+N" accanto al numero se non c\'è posto sotto). Dai al calendario un contenitore con altezza e scorre solo se le righe scendono sotto 78 px.'],
+        ['overflow', 'Cosa fare se le assenze di un giorno non entrano nella tessera: `grow` (predefinito) la tessera si allunga; `more` la tessera prende l\'altezza che il contenitore le lascia, mostra almeno un chip e nasconde gli altri dietro "+N altri" (o "+N" accanto al numero se non c\'è posto sotto). Dai al calendario un contenitore con altezza e scorre solo se le righe scendono sotto 75 px.'],
         ['headerAction', 'Bottone d\'azione a destra nell\'intestazione, per esempio `<Button size="sm" iconLeft={CalendarCheck}>Giustifica</Button>`.'],
         ['unjustifiedDays', 'Giorni non giustificati ("AAAA-MM-GG"), per esempio con una richiesta rifiutata: sfondo giallo. I giorni con un chip "Da giustificare" lo sono già.'],
         ['date, defaultDate, onDateChange', 'Mese mostrato, qualsiasi giorno del mese (controllato o iniziale) e funzione chiamata al cambio. Predefinito: oggi.'],
@@ -53,7 +53,7 @@ const meta = {
   onDayClick={openDay}
 />`,
     ),
-    docs: { description: { component: 'Calendario presenze del dipendente (Figma: **Employee calendar**): vista mensile, composto da Calendar Header (frecce, titolo e Oggi), Calendar Day Cell (aspetto tile) e Absence Chip. Sabato e domenica in grigio pieno, festivi con numero e nome in rosso, giorni non giustificati in giallo, giorni di altri mesi tenui. I chip hanno testo e icona da 16 px dai 1132 px di larghezza del calendario in su, 14 px sotto. Sotto gli 842 px mostrano solo l\'icona (il nome si legge al passaggio del mouse).' } },
+    docs: { description: { component: 'Calendario presenze del dipendente (Figma: **Employee calendar**): vista mensile, composto da Calendar Header (frecce, titolo e Oggi), Calendar Day Cell (aspetto tile) e Absence Chip. Sabato e domenica in grigio pieno, festivi con numero e nome in rosso, giorni non giustificati in giallo, giorni di altri mesi tenui. Sotto gli 842 px mostrano solo l\'icona (il nome si legge al passaggio del mouse).' } },
   },
   render: a => <EmployeeCalendar key={a.selectedDate} absences={ABSENCES} holidays={[{ date: '2026-12-08', name: 'Immacolata' }, { date: '2026-11-01', name: 'Ognissanti' }, { date: '2026-11-27', name: 'Santo Patrono' }]} unjustifiedDays={['2026-11-09']} defaultSelectedDate={a.selectedDate || undefined} defaultDate="2026-11-26" today="2026-11-26" onDayClick={a.onDayClick} />,
 } satisfies Meta<Args>;

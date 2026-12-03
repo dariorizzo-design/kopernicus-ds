@@ -7,7 +7,7 @@
 .kp-emp-cal__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--kp-spacer-1); }
 
 // Sotto gli 842 px di larghezza (circa 1150 px di finestra con il menu aperto) le tessere mostrano solo l'icona dei chip:
-// con testo da 16 px i nomi non ci stanno più
+// i nomi nei chip non ci stanno più
 @container (max-width: 842px) {
   // Solo l'icona, ma il testo resta per gli screen reader (nome accessibile del chip)
   .kp-emp-cal .kp-absence-chip__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -25,16 +25,8 @@
 // Senza posto sotto i chip il "+N" va in alto a destra, sulla riga del numero (posizionato sulla tessera, quindi non tagliato dall'elenco)
 .kp-emp-cal__more-corner { position: absolute; top: var(--kp-spacer-2); right: var(--kp-spacer-2); align-self: auto; line-height: 24px; }
 
-// overflow="more": il calendario si adatta all'altezza che gli dà il contenitore. Le righe si dividono lo spazio (minimo 78 px, 75 sotto i 1132 px:
+// overflow="more": il calendario si adatta all'altezza che gli dà il contenitore. Le righe si dividono lo spazio (minimo 75 px:
 // numero, padding e un chip) e le tessere non hanno altezza minima propria; quello che non entra diventa "+N altri".
 .kp-emp-cal-fit .kp-emp-cal__grid { flex: 1 1 auto; }
-.kp-emp-cal-fit .kp-emp-cal__row { flex: 1 1 0; min-height: 78px; }
+.kp-emp-cal-fit .kp-emp-cal__row { flex: 1 1 0; min-height: 75px; }
 .kp-emp-cal-fit .kp-day-tile-tile { min-height: 0; }
-
-// Sotto i 1132 px di larghezza (circa 1440 px di finestra con il menu aperto) i chip tornano a 14 px (icona compresa): nelle tessere
-// più strette il testo da 16 px taglia i nomi. La riga minima scende di 3 px (chip da 29 px invece di 32).
-@container (max-width: 1131px) {
-  .kp-emp-cal .kp-absence-chip:not(.kp-absence-chip-block) { font-size: var(--kp-font-size-sm); }
-  .kp-emp-cal .kp-absence-chip:not(.kp-absence-chip-block) .kp-absence-chip__icon { width: 14px; height: 14px; }
-  .kp-emp-cal-fit .kp-emp-cal__row { min-height: 75px; }
-}

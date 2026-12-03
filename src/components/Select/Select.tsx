@@ -29,6 +29,8 @@ interface SelectBaseProps {
   placeholder?: string;
   /** Icona Lucide a sinistra nel campo (Figma: Show Icon + Icon dell'Input Field). */
   icon?: LucideIcon;
+  /** Colore dell'icona del campo (valore CSS, di solito un token). Senza, ha il colore del testo. */
+  iconColor?: string;
   /** Opzioni della lista. */
   options: SelectOption[];
   /** Nome del campo nel form: il valore viene inviato con un campo nascosto (uno per voce, con `multiple`). */
@@ -85,6 +87,7 @@ export function Select({
   validation,
   size = 'md',
   icon,
+  iconColor,
   placeholder,
   options,
   multiple = false,
@@ -261,6 +264,7 @@ export function Select({
         id={controlId}
         size={size}
         icon={icon}
+        iconColor={iconColor}
         validation={validation}
         placeholder={placeholder}
         options={options}
@@ -301,6 +305,7 @@ export function Select({
               id={optionId(i)}
               text={option.label}
               icon={option.icon}
+              iconColor={option.iconColor}
               showCheckbox={multiple}
               selected={isSelected(option.value)}
               active={i === activeIndex}

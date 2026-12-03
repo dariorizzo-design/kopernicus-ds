@@ -15,6 +15,8 @@ export interface SelectOption {
   label: string;
   /** Icona Lucide mostrata accanto alla voce nella lista aperta. */
   icon?: LucideIcon;
+  /** Colore dell'icona (valore CSS, di solito un token: `var(--kp-event-teal-text)`). Senza, ha il colore del testo. */
+  iconColor?: string;
 }
 
 /** Dimensione delle icone per ogni taglia (come in Figma). */
@@ -30,6 +32,8 @@ export interface InputFieldProps
   validation?: InputFieldValidation;
   /** Icona Lucide a sinistra, solo per `type="select"` (Figma: Show Icon + Icon). */
   icon?: LucideIcon;
+  /** Colore dell'icona a sinistra (valore CSS, di solito un token). Senza, ha il colore del testo. */
+  iconColor?: string;
   /** Tipo HTML dell'input quando `type="text"` (es. `email`, `password`). */
   inputType?: HTMLInputTypeAttribute;
   /** Righe visibili della textarea (Figma: 3). */
@@ -49,6 +53,7 @@ export function InputField({
   size = 'md',
   validation,
   icon: Icon,
+  iconColor,
   inputType = 'text',
   rows = 3,
   placeholder,
@@ -154,7 +159,7 @@ export function InputField({
 
   return (
     <span className={wrapperClass}>
-      {showIcon && <Icon className="kp-field__icon kp-field__start" size={iconSize} aria-hidden="true" />}
+      {showIcon && <Icon className="kp-field__icon kp-field__start" size={iconSize} style={iconColor ? { color: iconColor } : undefined} aria-hidden="true" />}
       {control}
       {endIcons > 0 && (
         <span className="kp-field__end" aria-hidden="true">

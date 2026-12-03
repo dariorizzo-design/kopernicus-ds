@@ -3,6 +3,7 @@ import './styles';
 
 export * from './components/Button';
 export * from './components/InputText';
+export * from './components/NumberField';
 export * from './components/Dropdown';
 export * from './components/Select';
 export * from './components/SearchBar';

@@ -5,6 +5,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { composeStories } from '@storybook/react-vite';
 import * as stories from './Select.stories';
+import { Home, Palmtree } from 'lucide-react';
 import { Select } from './Select';
 import '../../styles';
 
@@ -76,4 +77,21 @@ test('vicino al fondo dello schermo la lista si apre sopra il campo', async () =
   await nextFrame();
   const menu = el.querySelector('.kp-dropdown-menu') as HTMLElement;
   expect(menu.getBoundingClientRect().bottom).toBeLessThanOrEqual(field.getBoundingClientRect().top);
+});
+
+test('icona colorata: iconColor sul campo e sulle voci della lista', async () => {
+  const options = [
+    { value: 'smart', label: 'Smart working', icon: Home, iconColor: 'rgb(10, 88, 202)' },
+    { value: 'ferie', label: 'Ferie', icon: Palmtree, iconColor: 'rgb(153, 53, 86)' },
+  ];
+  const el = await mount(<Select label="Tipo" options={options} defaultValue="smart" icon={Home} iconColor="rgb(10, 88, 202)" />);
+  expect(getComputedStyle(el.querySelector('.kp-field__start')!).color).toBe('rgb(10, 88, 202)');
+  await userEvent.click(el.querySelector('button.kp-field__control')!);
+  await nextFrame();
+  const icons = [...document.querySelectorAll<HTMLElement>('.kp-dropdown-item__icon')];
+  // La voce scelta (Smart working, sul fondo blu) ha l'icona bianca come il testo; le altre il loro colore
+  const text = getComputedStyle(document.querySelector('[role="option"][aria-selected="true"]')!).color;
+  expect(getComputedStyle(icons[0]).color).toBe(text);
+  expect(getComputedStyle(icons[0]).color).toBe('rgb(255, 255, 255)');
+  expect(getComputedStyle(icons[1]).color).toBe('rgb(153, 53, 86)');
 });

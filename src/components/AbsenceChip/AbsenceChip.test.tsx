@@ -21,11 +21,11 @@ afterEach(() => {
 });
 const css = (el: Element) => getComputedStyle(el);
 
-test('chip: riga alta 32 px (bordo compreso), testo 16, raggio 8 con sfondo tenue; ore a destra', async () => {
+test('chip: riga alta 29 px (bordo compreso), testo e icona 14, raggio 8 con sfondo tenue; ore a destra', async () => {
   const chip = await mount({ type: 'permesso', hours: '14–16' }, 40);
-  expect(chip.getBoundingClientRect().height).toBeCloseTo(32, 0);
-  expect(getComputedStyle(chip).fontSize).toBe('16px');
-  expect(chip.querySelector('svg')!.getBoundingClientRect().width).toBe(16);
+  expect(chip.getBoundingClientRect().height).toBeCloseTo(29, 0);
+  expect(getComputedStyle(chip).fontSize).toBe('14px');
+  expect(chip.querySelector('svg')!.getBoundingClientRect().width).toBe(14);
   expect(getComputedStyle(chip).borderTopLeftRadius).toBe('8px');
   expect(getComputedStyle(chip).paddingTop).toBe('3px'); // 4 px meno il bordo
   expect(getComputedStyle(chip).paddingLeft).toBe('7px'); // 8 px meno il bordo
