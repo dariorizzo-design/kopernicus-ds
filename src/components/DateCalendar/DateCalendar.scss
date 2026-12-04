@@ -135,3 +135,6 @@
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
+
+// In fondo al calendario (per esempio "Conferma" del Date Picker): sotto la griglia, a tutta larghezza
+.kp-date-calendar .kp-date-calendar__footer { display: flex; flex-direction: column; padding-top: var(--kp-spacer-1); }

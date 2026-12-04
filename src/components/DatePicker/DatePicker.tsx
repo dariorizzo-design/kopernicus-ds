@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent
 import { CalendarDays } from 'lucide-react';
 import { autoUpdate, flip, offset, useFloating } from '@floating-ui/react-dom';
 import { InputGroup } from '../InputGroup/InputGroup';
+import { Button } from '../Button/Button';
 import { DateCalendar, type DateRange } from '../DateCalendar/DateCalendar';
 import { formatDMY, parseDMY, type ISODate } from '../DateCalendar/dates';
 import type { InputFieldSize, InputFieldValidation } from '../InputField/InputField';
@@ -56,6 +57,8 @@ interface SingleDatePickerProps {
 /** Un intervallo di date (Figma: Type = range). */
 interface RangeDatePickerProps {
   type: 'range';
+  /** Con `allowSingle` si può scegliere un solo giorno (il valore è `{ start }`, senza `end`) o un intervallo; il calendario si chiude con "Conferma". */
+  allowSingle?: boolean;
   value?: DateRange;
   defaultValue?: DateRange;
   onChange?: (value: DateRange | undefined) => void;
@@ -206,6 +209,9 @@ export function DatePicker(props: DatePickerProps) {
   };
 
   const range = isRange ? (value as DateRange | undefined) : undefined;
+  const allowSingle = props.type === 'range' && Boolean(props.allowSingle);
+  // Con `allowSingle` il calendario si chiude solo con "Conferma", che compare appena c'è un giorno (o un intervallo) scelto
+  const hasChoice = allowSingle && Boolean(range?.start);
   const single = !isRange ? (value as ISODate | undefined) : undefined;
 
   return (
@@ -256,7 +262,8 @@ export function DatePicker(props: DatePickerProps) {
           {isRange ? (
             <DateCalendar
               selection="range"
-              defaultValue={range}
+              // Riaperto con un giorno solo già scelto, un nuovo click ricomincia la scelta (non allunga il giorno in un intervallo)
+              defaultValue={allowSingle && range && !range.end ? { start: range.start, end: range.start } : range}
               min={min}
               max={max}
               isDateDisabled={isDateDisabled}
@@ -264,8 +271,13 @@ export function DatePicker(props: DatePickerProps) {
               today={today}
               autoFocus={focusCalendar}
               onKeyDown={onCalendarKeyDown}
+              // Scelto un giorno o un intervallo, "Conferma" chiude il calendario
+              footer={hasChoice ? <Button className="w-100" onClick={() => close(true)}>Conferma</Button> : undefined}
               onChange={r => {
-                if (r.end) {
+                if (allowSingle) {
+                  // Con `allowSingle` non si chiude da solo: il campo si aggiorna a ogni scelta e "Conferma" chiude
+                  commit(r.end && r.end !== r.start ? r : { start: r.start });
+                } else if (r.end) {
                   commit(r);
                   close(true);
                 }

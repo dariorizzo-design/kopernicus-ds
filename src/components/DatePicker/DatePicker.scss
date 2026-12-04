@@ -4,6 +4,7 @@
 // (23 per l'intervallo "gg/mm/aaaa – gg/mm/aaaa"), più i padding (e l'icona di validazione) del campo.
 .kp-date-picker {
   display: inline-block;
+  vertical-align: top; // in una riga con altri campi sta in alto con loro, non sulla linea di base del testo
   max-width: 100%;
 
   .kp-input-group.input-group > .kp-field {

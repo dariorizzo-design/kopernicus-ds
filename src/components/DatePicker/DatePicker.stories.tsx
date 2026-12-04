@@ -70,6 +70,7 @@ const meta = {
     devDocs: devDocs(
       [
         ['value, defaultValue', 'Data come `"AAAA-MM-GG"` (es. `"2026-10-15"`); con `type="range"` un oggetto `{ start, end }`.'],
+        ['allowSingle', 'Solo con `type="range"`: si sceglie **un solo giorno o un intervallo** (un secondo giorno). Il campo si aggiorna a ogni scelta e il calendario si chiude con il bottone "Conferma" in fondo (o con Esc / un click fuori). Il valore è `{ start }` per un giorno solo, `{ start, end }` per un intervallo.'],
         ['onChange', 'Riceve la data scelta o scritta (o `undefined` se il campo viene svuotato); con l\'intervallo `{ start, end }`.'],
         ['onInvalidDate', 'Riceve il testo scritto quando non è una data valida: il valore non cambia, la pagina mostra l\'errore con `validation="invalid"` e `feedback`.'],
         ['min, max, isDateDisabled', 'Limiti del calendario, come nel DateCalendar.'],
@@ -81,6 +82,8 @@ const meta = {
       `const [giorno, setGiorno] = useState<string | undefined>();
 
 <DatePicker label="Data" name="data" value={giorno} onChange={setGiorno} />
+
+<DatePicker label="Date" type="range" allowSingle onChange={date => salva(date)} /> {/* un giorno o un intervallo */}
 
 <DatePicker label="Periodo" type="range" min="2026-01-01" onChange={periodo => salva(periodo)} />`,
     ),

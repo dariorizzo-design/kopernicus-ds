@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { IconButton } from '../Button/IconButton';
 import {
@@ -40,6 +40,8 @@ interface DateCalendarBaseProps {
   defaultMonth?: ISODate;
   /** Al primo render porta il focus sul giorno attivo (lo usa il Date Picker quando apre il calendario). */
   autoFocus?: boolean;
+  /** Contenuto in fondo al calendario, dentro lo stesso riquadro (il Date Picker ci mette "Conferma"). */
+  footer?: ReactNode;
   /** Tasti premuti nel calendario (il Date Picker lo usa per Esc). */
   onKeyDown?: (e: KeyboardEvent<HTMLDivElement>) => void;
   className?: string;
@@ -85,6 +87,7 @@ export function DateCalendar(props: DateCalendarProps) {
     defaultMonth,
     autoFocus = false,
     onKeyDown,
+    footer,
     className,
     id,
   } = props;
@@ -325,6 +328,7 @@ export function DateCalendar(props: DateCalendarProps) {
             </div>
           ))}
       </div>
+      {footer && <div className="kp-date-calendar__footer">{footer}</div>}
     </div>
   );
 }
