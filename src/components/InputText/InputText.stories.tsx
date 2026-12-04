@@ -52,6 +52,7 @@ const meta = {
       [
         ...FIELD_STATE_DEV_ROWS,
         ['type', 'Tipo HTML dell\'input: `text` (predefinito), `email`, `password`, `tel`, `number`, `url`, `search`.'],
+        ['icon, iconColor', 'Icona Lucide a sinistra, dentro il campo, e suo colore. Per un simbolo che descrive il campo (€, un orologio, una lente). Un addon attaccato al campo (Input Group) è invece per le azioni, come aprire un calendario o scaricare un file.'],
         ['value', 'Valore, quando è la pagina a gestirlo (insieme a `onChange`). Per un valore iniziale basta `defaultValue` (Value).'],
         ['onChange', 'Evento React dell\'input: il nuovo valore è in `event.target.value`.'],
         ['name', 'Nome del campo nel form.'],

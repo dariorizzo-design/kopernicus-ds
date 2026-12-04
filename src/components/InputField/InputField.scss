@@ -82,7 +82,7 @@ $kp-field-sizes: (
   }
 }
 
-// Icona a sinistra (select con Show Icon)
+// Icona a sinistra (select e campi di testo con Show Icon)
 .kp-field.kp-field-with-icon .kp-field__control {
   padding-left: calc(var(--kp-field-px) + var(--kp-field-icon) + var(--kp-field-gap));
 }

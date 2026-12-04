@@ -2,6 +2,8 @@
 import { afterEach, expect, test } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { Clock } from 'lucide-react';
+import { InputText } from './InputText';
 import { composeStories } from '@storybook/react-vite';
 import * as stories from './InputText.stories';
 import '../../styles';
@@ -51,4 +53,16 @@ test('colori: label body-color, aiuto body-color-secondary, feedback form/invali
   expect(getComputedStyle(normal.querySelector('label')!).color).toBe('rgb(33, 37, 41)'); // gray/900
   expect(getComputedStyle(normal.querySelector('.kp-form-field__help')!).color).toBe('rgba(33, 37, 41, 0.75)');
   expect(getComputedStyle(invalid.querySelector('.kp-form-field__help')!).color).toBe('rgb(176, 42, 55)'); // red/600
+});
+
+test('icon: l\'icona sta dentro il campo, a sinistra del testo, e non cambia l\'altezza', async () => {
+  const el = await mount(<><InputText label="Senza" /><InputText label="Con icona" icon={Clock} /></>);
+  const [plain, withIcon] = [...el.querySelectorAll<HTMLElement>('.kp-input-text')];
+  expect(withIcon.getBoundingClientRect().height).toBe(plain.getBoundingClientRect().height);
+  const input = withIcon.querySelector<HTMLInputElement>('input')!;
+  const icon = withIcon.querySelector('.kp-field__icon')!.getBoundingClientRect();
+  const field = input.getBoundingClientRect();
+  expect(icon.left).toBeGreaterThanOrEqual(field.left);
+  expect(icon.right).toBeLessThan(field.left + parseFloat(getComputedStyle(input).paddingLeft));
+  expect(parseFloat(getComputedStyle(input).paddingLeft)).toBeGreaterThan(parseFloat(getComputedStyle(plain.querySelector('input')!).paddingLeft));
 });

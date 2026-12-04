@@ -68,7 +68,8 @@ export function InputField({
   // Il select in sola lettura diventa un input readonly con il testo dell'opzione scelta
   // (selezionabile, senza freccia). In entrambi i casi un campo nascosto invia il valore nel form.
   const readOnlySelect = isSelect && readOnly;
-  const showIcon = isSelect && Icon;
+  // L'icona a sinistra c'è nel select e nei campi di testo (non nella textarea)
+  const showIcon = (isSelect || type !== 'textarea') && Icon;
   const showChevron = isSelect && !readOnly;
   const ValidationIcon = validation === 'valid' ? Check : validation === 'invalid' ? CircleAlert : undefined;
   const endIcons = (ValidationIcon ? 1 : 0) + (showChevron ? 1 : 0);

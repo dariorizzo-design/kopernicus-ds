@@ -1,4 +1,5 @@
 import { useId, type HTMLInputTypeAttribute } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { InputField, type InputFieldProps, type InputFieldSize, type InputFieldValidation } from '../InputField/InputField';
 import { FormField, helpRowText } from '../FormField/FormField';
 
@@ -29,6 +30,11 @@ export interface InputTextProps
   placeholder?: string;
   /** Valore iniziale (Figma: Value text). */
   defaultValue?: string;
+  /**
+   * Icona Lucide a sinistra, dentro il campo (Figma: Show Icon + Icon). Per un simbolo che descrive il campo (€, orologio, lente):
+   * un addon attaccato al campo (Input Group) è invece per le azioni, come aprire un calendario o scaricare un file.
+   */
+  icon?: LucideIcon;
   /** Tipo HTML dell'input (`text`, `email`, `password`, `tel`, `number`...). */
   type?: HTMLInputTypeAttribute;
 }
