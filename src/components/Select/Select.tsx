@@ -27,6 +27,11 @@ interface SelectBaseProps {
   validation?: InputFieldValidation;
   /** Testo mostrato finché non si sceglie un'opzione (Figma: Placeholder text). */
   placeholder?: string;
+  /**
+   * All'apertura la lista scorre fino alla voce scelta (predefinito `true`). Con `false` si apre sempre dall'inizio, in ordine,
+   * anche se la voce scelta è più in basso (la voce scelta resta evidenziata).
+   */
+  scrollToSelected?: boolean;
   /** Icona Lucide a sinistra nel campo (Figma: Show Icon + Icon dell'Input Field). */
   icon?: LucideIcon;
   /** Colore dell'icona del campo (valore CSS, di solito un token). Senza, ha il colore del testo. */
@@ -88,6 +93,7 @@ export function Select({
   size = 'md',
   icon,
   iconColor,
+  scrollToSelected = true,
   placeholder,
   options,
   multiple = false,
@@ -144,9 +150,20 @@ export function Select({
     ],
   });
 
+  // Con `scrollToSelected={false}` la prima volta dopo l'apertura la lista resta all'inizio
+  const startAtTop = useRef(false);
+  useEffect(() => { startAtTop.current = open && !scrollToSelected; }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // La voce evidenziata resta visibile quando la lista scorre
   useEffect(() => {
-    if (open && activeIndex >= 0) document.getElementById(optionId(activeIndex))?.scrollIntoView({ block: 'nearest' });
+    if (!open || activeIndex < 0) return;
+    if (startAtTop.current) {
+      startAtTop.current = false;
+      const list = document.getElementById(listId);
+      if (list) list.scrollTop = 0;
+      return;
+    }
+    document.getElementById(optionId(activeIndex))?.scrollIntoView({ block: 'nearest' });
   }, [open, activeIndex]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => window.clearTimeout(typeahead.current.timer), []);

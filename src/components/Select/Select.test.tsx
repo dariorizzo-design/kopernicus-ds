@@ -95,3 +95,19 @@ test('icona colorata: iconColor sul campo e sulle voci della lista', async () =>
   expect(getComputedStyle(icons[0]).color).toBe('rgb(255, 255, 255)');
   expect(getComputedStyle(icons[1]).color).toBe('rgb(153, 53, 86)');
 });
+
+test('scrollToSelected: di default la lista scorre alla voce scelta; con false si apre dall\'inizio', async () => {
+  const options = Array.from({ length: 20 }, (_, i) => ({ value: `v${i}`, label: `Voce ${i + 1}` }));
+  const el = await mount(<><Select label="A" options={options} defaultValue="v18" /><Select label="B" options={options} defaultValue="v18" scrollToSelected={false} /></>);
+  const [a, b] = [...el.querySelectorAll<HTMLElement>('[role="combobox"]')];
+  const listTop = () => el.querySelector<HTMLElement>('[role="listbox"]')!.scrollTop;
+  await userEvent.click(a);
+  await act(() => new Promise(r => requestAnimationFrame(() => r(undefined))));
+  expect(listTop()).toBeGreaterThan(0);
+  await userEvent.keyboard('{Escape}');
+  await userEvent.click(b);
+  await act(() => new Promise(r => requestAnimationFrame(() => r(undefined))));
+  expect(listTop()).toBe(0);
+  // la voce scelta resta evidenziata anche se non si vede
+  expect(el.querySelector('[role="option"][aria-selected="true"]')?.textContent).toContain('Voce 19');
+});

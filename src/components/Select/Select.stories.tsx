@@ -114,6 +114,7 @@ const meta = {
         ...FIELD_STATE_DEV_ROWS,
         ['multiple', 'Scelta multipla (Show Checkbox del Dropdown): le voci hanno la checkbox, la lista resta aperta mentre si spunta e nel campo compaiono le voci scelte separate da virgola. `value`, `defaultValue` e `onChange` usano un elenco di valori.'],
         ['options', 'Le opzioni della lista: `{ value, label, icon?, iconColor? }` (l\'icona compare accanto alla voce nella lista aperta; `iconColor` la colora, di solito con un token come `var(--kp-event-teal-text)`).'],
+        ['scrollToSelected', 'Predefinito `true`: aprendo la lista, scorre fino alla voce scelta. Con `false` si apre sempre dall\'inizio, in ordine, e la voce scelta resta evidenziata anche se non si vede (utile per liste lunghe in ordine alfabetico).'],
         ['icon, iconColor', 'Icona Lucide a sinistra nel campo e suo colore (valore CSS, di solito un token). Senza `iconColor` ha il colore del testo.'],
         ['value', 'Valore scelto, quando è la pagina a gestirlo (insieme a `onChange`). Per un valore iniziale basta `defaultValue` (Value).'],
         ['onChange', 'Riceve il nuovo valore (stringa) quando si sceglie un\'opzione diversa.'],
