@@ -53,7 +53,7 @@ export function Giustificativi() {
     { key: 'causale', header: 'Causale', sortable: true },
     { key: 'from', header: 'Periodo', sortable: true, render: period },
     { key: 'hours', header: 'Ore', value: r => r.hours ?? '—' },
-    { key: 'sentOn', header: 'Inviato il', type: 'date', sortable: true },
+    { key: 'sentOn', header: 'Inviato il', sortable: true, render: r => fmt(r.sentOn, true) },
     { key: 'status', header: 'Stato', type: 'status', value: r => STATUS_LABEL[r.status], badgeColor: r => STATUS_COLOR[r.status] },
   ];
 
