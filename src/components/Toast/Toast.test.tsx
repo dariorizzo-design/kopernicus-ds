@@ -4,6 +4,8 @@ import { page, userEvent } from 'vitest/browser';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { Toast, type ToastProps } from './Toast';
+import { Modal } from '../Modal/Modal';
+import { useState } from 'react';
 import { ToastProvider } from './ToastProvider';
 import { useToast, type ToastApi } from './useToast';
 import '../../styles';
@@ -156,6 +158,36 @@ test('provider con una Modal aperta: i toast vanno dentro la Modal, sopra, con l
   await expect.poll(() => dialog.contains(region())).toBe(false); // l'evento close arriva dopo
   expect(titles()).toEqual(['Sopra la modal']);
   dialog.remove();
+});
+
+test('toast() chiamato mentre la Modal si smonta (stesso act): nessun errore, il toast compare nella pagina', async () => {
+  let api!: ToastApi;
+  let closeModal!: () => void;
+  function App() {
+    api = useToast();
+    const [open, setOpen] = useState(true);
+    closeModal = () => setOpen(false);
+    return open ? <Modal title="Giustifica" open onClose={() => {}}>Corpo</Modal> : null;
+  }
+  await mount(<ToastProvider><App /></ToastProvider>);
+  expect(document.querySelector('dialog:modal')).not.toBeNull();
+  const errors: unknown[] = [];
+  const onError = (e: ErrorEvent) => { errors.push(e.error); e.preventDefault(); };
+  window.addEventListener('error', onError);
+  try {
+    await act(async () => {
+      closeModal();
+      api({ title: 'Salvato', color: 'success' });
+    });
+    await sleep(100);
+  } finally {
+    window.removeEventListener('error', onError);
+  }
+  expect(errors).toEqual([]);
+  expect(titles()).toEqual(['Salvato']);
+  expect(region().isConnected).toBe(true);
+  expect(region().parentElement).toBe(document.body);
+  expect(region().matches(':popover-open')).toBe(true);
 });
 
 test('provider su mobile (375): toast larghi quanto lo schermo meno 16 px per lato', async () => {

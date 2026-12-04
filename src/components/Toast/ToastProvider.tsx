@@ -112,7 +112,9 @@ export function ToastProvider({ children, max = 3, label = 'Notifiche' }: ToastP
   const hasItems = items.length > 0;
   useLayoutEffect(() => {
     const el = region.current;
-    if (!el || typeof el.showPopover !== 'function') return;
+    // Se la Modal che ospitava la pila è già stata tolta dalla pagina, showPopover() lancerebbe InvalidStateError:
+    // si aspetta che `container` torni null (effetto qui sotto) e la pila rientri nella pagina.
+    if (!el || !el.isConnected || typeof el.showPopover !== 'function') return;
     const open = el.matches(':popover-open');
     if (hasItems && !open) el.showPopover();
     if (!hasItems && open) el.hidePopover();
@@ -122,6 +124,8 @@ export function ToastProvider({ children, max = 3, label = 'Notifiche' }: ToastP
   useEffect(() => {
     if (!container) return;
     const back = () => setContainer(null);
+    // La Modal può essere già stata tolta prima che l'osservatore parta (chiusa e toast() nello stesso istante)
+    if (!container.isConnected) { back(); return; }
     container.addEventListener('close', back);
     const observer = new MutationObserver(() => { if (!container.isConnected) back(); });
     observer.observe(document.body, { childList: true, subtree: true });
