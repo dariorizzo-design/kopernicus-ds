@@ -50,7 +50,12 @@ test('scheda: alta 40, padding 8/16, testo 16/24 body-color; attiva sfondo prima
   expect([css(link).padding, css(link).fontSize, css(link).lineHeight, css(link).color, css(link).backgroundColor]).toEqual([
     '8px 16px', '16px', '24px', 'rgb(33, 37, 41)', 'rgba(0, 0, 0, 0)',
   ]);
-  expect([css(active).backgroundColor, css(active).color]).toEqual(['rgb(13, 110, 253)', 'rgb(255, 255, 255)']);
+  // Lo sfondo primary è la pillola, sotto la scheda attiva: stessa posizione e misure della scheda
+  await new Promise(r => setTimeout(r, 400)); // il font si carica e le schede cambiano di poco: la pillola le segue (animando)
+  const pill = el.querySelector('.kp-tabs__pill')!;
+  expect([css(pill).backgroundColor, css(active).color]).toEqual(['rgb(13, 110, 253)', 'rgb(255, 255, 255)']);
+  const [p, t] = [pill.getBoundingClientRect(), active.getBoundingClientRect()];
+  expect([p.left, p.top, p.width, p.height]).toEqual([t.left, t.top, t.width, t.height]);
   expect(css(disabled).color).toBe('rgba(33, 37, 41, 0.75)');
 });
 
@@ -99,4 +104,32 @@ test('colori in Dark: barra body-tertiary-bg scura, testo gray/300', async () =>
   document.documentElement.setAttribute('data-bs-theme', 'dark');
   const el = await mount();
   expect([css(el.querySelector('[role="tablist"]')!).backgroundColor, css(tabs(el)[1]).color]).toEqual(['rgb(43, 48, 53)', 'rgb(222, 226, 230)']);
+});
+
+test('la pillola scorre sulla scheda scelta: parte già al suo posto, poi si anima in circa 200 ms', async () => {
+  const el = await mount();
+  const pill = el.querySelector<HTMLElement>('.kp-tabs__pill')!;
+  await new Promise(r => setTimeout(r, 50)); // l'animazione si accende dopo la prima misura
+  expect(css(pill).transitionProperty).toContain('transform');
+  expect(css(pill).transitionDuration.split(',')[0]).toBe('0.2s');
+  const [, b] = tabs(el);
+  await userEvent.click(b);
+  await new Promise(r => setTimeout(r, 20));
+  const mid = pill.getBoundingClientRect().left; // a metà strada: tra la prima scheda e la seconda
+  await new Promise(r => setTimeout(r, 400));
+  const end = pill.getBoundingClientRect();
+  expect(end.left).toBe(b.getBoundingClientRect().left);
+  expect(end.width).toBe(b.getBoundingClientRect().width);
+  expect(mid).toBeLessThan(end.left);
+  expect(css(b).color).toBe('rgb(255, 255, 255)');
+});
+
+test('la pillola segue anche i cambi di larghezza della barra (fill)', async () => {
+  const el = await mount({ layout: 'fill' }, 560);
+  await new Promise(r => setTimeout(r, 50));
+  host!.style.width = '400px';
+  await new Promise(r => setTimeout(r, 400));
+  const active = tabs(el)[0].getBoundingClientRect();
+  const pill = el.querySelector('.kp-tabs__pill')!.getBoundingClientRect();
+  expect([pill.left, pill.width]).toEqual([active.left, active.width]);
 });
