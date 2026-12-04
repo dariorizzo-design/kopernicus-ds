@@ -1,4 +1,4 @@
-// Test con stili veri: misure e colori come nel componente Figma Widget.
+// Test con stili veri: misure e colori del Widget (un solo layout: icona, titolo e descrizione, cifra a destra).
 import { afterEach, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { act } from 'react';
@@ -9,12 +9,12 @@ import '../../styles';
 
 let root: Root | undefined;
 let host: HTMLElement | undefined;
-async function mount(props: Partial<WidgetProps> = {}, width = 240) {
+async function mount(props: Partial<WidgetProps> = {}, width = 400) {
   host = document.createElement('div');
   host.style.width = `${width}px`;
   document.body.appendChild(host);
   root = createRoot(host);
-  await act(async () => root!.render(<Widget icon={TrendingUp} value="12" label="descrizione" title="Titolo" onClick={() => {}} {...props} />));
+  await act(async () => root!.render(<Widget icon={TrendingUp} value="12" title="Titolo" description="descrizione" onClick={() => {}} {...props} />));
   return host.querySelector('.kp-widget')!;
 }
 afterEach(() => {
@@ -22,62 +22,77 @@ afterEach(() => {
   host?.remove();
 });
 const css = (el: Element) => getComputedStyle(el);
+const q = (w: Element, sel: string) => w.querySelector(sel)!;
 
-test('sm: alto circa 60 px (padding 12 su tutti i lati), largo 240, raggio 16, valore 28 medium, icona 32 px', async () => {
+test('misure: largo 320, alto circa 66, padding 12/16, raggio 16, icona 32 px', async () => {
   const w = await mount();
   const r = w.getBoundingClientRect();
-  expect(r.width).toBeCloseTo(240, 0);
-  expect(r.height).toBeCloseTo(60, 0);
+  expect(r.width).toBeCloseTo(320, 0);
+  expect(r.height).toBeCloseTo(66, 0);
   expect(css(w).paddingTop).toBe('12px');
-  expect(css(w).paddingLeft).toBe('12px');
+  expect(css(w).paddingLeft).toBe('16px');
   expect(css(w).borderTopLeftRadius).toBe('16px');
-  expect(css(w.querySelector('.kp-widget__value')!).fontSize).toBe('28px');
-  expect(css(w.querySelector('.kp-widget__value')!).fontWeight).toBe('500');
-  expect(w.querySelector('.kp-widget__icon')!.getBoundingClientRect().width).toBeCloseTo(32, 0);
-  expect(w.querySelector('.kp-widget__title')).toBeNull();
+  expect(q(w, '.kp-widget__icon').getBoundingClientRect().width).toBeCloseTo(32, 0);
 });
 
-test('md: alto 149 px, titolo 16 medium, valore 48 light', async () => {
-  const w = await mount({ size: 'md' });
-  expect(w.getBoundingClientRect().height).toBeCloseTo(149, 0);
-  expect(css(w.querySelector('.kp-widget__title')!).fontSize).toBe('16px');
-  expect(css(w.querySelector('.kp-widget__value')!).fontSize).toBe('48px');
-  expect(css(w.querySelector('.kp-widget__value')!).fontWeight).toBe('300');
+test('testi: titolo 16 medium, descrizione 14, cifra 32 medium con unità 20, tutto nero (la cifra non prende il tono)', async () => {
+  const w = await mount({ tone: 'pink', unit: 'h' });
+  expect(css(q(w, '.kp-widget__title')).fontSize).toBe('16px');
+  expect(css(q(w, '.kp-widget__title')).fontWeight).toBe('500');
+  expect(css(q(w, '.kp-widget__description')).fontSize).toBe('14px');
+  expect(css(q(w, '.kp-widget__value')).fontSize).toBe('32px');
+  expect(css(q(w, '.kp-widget__value')).fontWeight).toBe('500');
+  expect(css(q(w, '.kp-widget__unit')).fontSize).toBe('20px');
+  expect(css(q(w, '.kp-widget__value')).color).toBe(css(q(w, '.kp-widget__unit')).color);
+  expect(css(q(w, '.kp-widget__value')).color).toBe('rgb(33, 37, 41)');
+});
+
+test('ordine: icona, testi, cifra; la cifra sta a destra del widget', async () => {
+  const w = await mount();
+  const icon = q(w, '.kp-widget__icon').getBoundingClientRect();
+  const text = q(w, '.kp-widget__text').getBoundingClientRect();
+  const value = q(w, '.kp-widget__value').getBoundingClientRect();
+  expect(icon.right).toBeLessThanOrEqual(text.left);
+  expect(text.right).toBeLessThanOrEqual(value.left);
+  expect(w.getBoundingClientRect().right - value.right).toBeCloseTo(17, 0); // bordo 1 + padding 16
+});
+
+test('numero negativo: segno meno, stessi colori', async () => {
+  const w = await mount({ value: -4, unit: 'h' });
+  expect(q(w, '.kp-widget__value').textContent).toBe('−4h');
+  expect(css(q(w, '.kp-widget__value')).color).toBe('rgb(33, 37, 41)');
+  expect(w.getBoundingClientRect().height).toBeCloseTo(66, 0);
 });
 
 test('toni: neutral e warning', async () => {
   const w = await mount();
-  expect(css(w.querySelector('.kp-widget__icon')!).backgroundColor).toBe('rgb(248, 249, 250)');
-  act(() => root!.render(<Widget tone="warning" icon={TrendingUp} value="1" label="x" />));
+  expect(css(q(w, '.kp-widget__icon')).backgroundColor).toBe('rgb(248, 249, 250)');
+  act(() => root!.render(<Widget tone="warning" icon={TrendingUp} value="1" title="T" description="x" />));
   const icon = host!.querySelector('.kp-widget__icon')!;
   expect(css(icon).backgroundColor).toBe('rgb(255, 243, 205)');
   expect(css(icon).color).toBe('rgb(102, 77, 3)');
 });
 
-test('larghezza fissa di 240 px, qualunque sia il contenitore', async () => {
-  let w = await mount({}, 400);
-  expect(w.getBoundingClientRect().width).toBeCloseTo(240, 0);
+test('larghezza fissa di 320 px, qualunque sia il contenitore', async () => {
+  let w = await mount({}, 500);
+  expect(w.getBoundingClientRect().width).toBeCloseTo(320, 0);
   act(() => root?.unmount());
   host?.remove();
-  w = await mount({}, 150);
-  expect(w.getBoundingClientRect().width).toBeCloseTo(240, 0);
+  w = await mount({}, 200);
+  expect(w.getBoundingClientRect().width).toBeCloseTo(320, 0);
 });
 
-test('interattivo: tutto il widget è un bottone; la freccia è decorativa e senza onClick né href non c\'è', async () => {
+test('interattivo: tutto il widget è un bottone, senza bottoni annidati; senza onClick né href è statico', async () => {
   const fn = vi.fn();
   const w = await mount({ onClick: fn });
   expect(w.tagName).toBe('BUTTON');
-  expect(w.querySelectorAll('button')).toHaveLength(0); // niente bottone annidato
-  const arrow = w.querySelector('.kp-widget__action')!;
-  expect(arrow.getAttribute('aria-hidden')).toBe('true');
-  await userEvent.click(w.querySelector('.kp-widget__label')!); // click sul testo
-  await userEvent.click(arrow); // click sulla freccia
+  expect(w.querySelectorAll('button')).toHaveLength(0);
+  await userEvent.click(q(w, '.kp-widget__description'));
+  await userEvent.click(q(w, '.kp-widget__value'));
   expect(fn).toHaveBeenCalledTimes(2);
   expect(css(w).cursor).toBe('pointer');
-  act(() => root!.render(<Widget icon={TrendingUp} value="1" label="x" />));
-  const plain = host!.querySelector('.kp-widget')!;
-  expect(plain.tagName).toBe('DIV');
-  expect(plain.querySelector('.kp-widget__action')).toBeNull();
+  act(() => root!.render(<Widget icon={TrendingUp} value="1" title="T" description="x" />));
+  expect(host!.querySelector('.kp-widget')!.tagName).toBe('DIV');
 });
 
 test('con href tutto il widget è un link; hover con ombra e focus con anello', async () => {

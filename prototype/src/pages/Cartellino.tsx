@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from 'react';
-import { CalendarCheck, CalendarClock, Hourglass, Palmtree } from 'lucide-react';
+import { CalendarCheck, CalendarClock, Hourglass } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@ds/components/Button/Button';
 import { EmployeeCalendar } from '@ds/components/EmployeeCalendar/EmployeeCalendar';
@@ -62,12 +62,11 @@ export function Cartellino() {
     <div className="page">
       <PageHeader title="Il mio cartellino" description="Consulta le tue presenze e giustifica le giornate mancanti." />
       <section className="page__widgets" aria-label="Riepilogo">
-        <Widget size="sm" tone="yellow" icon={CalendarClock} value={s.toJustify} label="da giustificare" onClick={justifyToDo} />
-        <Widget size="sm" tone="info" icon={Hourglass} value={s.pending} label="in attesa" href="/giustificativi" onClick={go('/giustificativi')} />
-        <Widget size="sm" tone="pink" icon={Palmtree} value={s.vacationLeft} label="ferie residue" href="/giustificativi" onClick={go('/giustificativi')} />
+        <Widget tone="yellow" icon={CalendarClock} title="Da giustificare" description="giorni" value={s.toJustify} onClick={justifyToDo} />
+        <Widget tone="info" icon={Hourglass} title="In attesa" description="richieste" value={s.pending} href="/giustificativi" onClick={go('/giustificativi')} />
       </section>
       <section className="page__calendar" aria-label="Calendario">
-        <EmployeeCalendar absences={absences} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" selectionMode="multiple" onDetailRequest={setDetailDay} selectedDates={selected} onSelectedDatesChange={setSelected} onDayClick={setLastDay} headerAction={<Button size="sm" iconLeft={CalendarCheck} onClick={() => setPickOpen(true)}>Giustifica</Button>} />
+        <EmployeeCalendar absences={absences} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" selectionMode="multiple" onDetailRequest={setDetailDay} selectedDates={selected} onSelectedDatesChange={setSelected} onDayClick={setLastDay} headerAction={<Button iconLeft={CalendarCheck} onClick={() => setPickOpen(true)}>Giustifica</Button>} />
       </section>
     </div>
       {/* Barra della selezione: compare vicino all'ultimo giorno cliccato (sotto, o sopra se manca posto) */}

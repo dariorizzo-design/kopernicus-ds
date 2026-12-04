@@ -56,6 +56,15 @@
 
 // Prova: leggera ombra sotto le celle dei giorni (non sulla cella selezionata, che ha già il suo bordo)
 .kp-emp-cal .kp-day-tile.kp-day-tile-tile:not(.kp-day-tile-selected) { box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+// Giustificativi: schede dello stato a sinistra e azione principale a destra, sulla stessa linea (vanno a capo se non c'è posto)
+.requests__bar { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); align-items: center; justify-content: space-between; }
+
+.requests__year { width: 76px; }
+
+// Giustificativi, ricerca: larga 2 colonne su 12 (con un minimo per far stare la lente e il testo); su mobile tutta la riga
+.requests__search { width: 100%; }
+@media (min-width: 768px) { .requests__search { width: calc(100% / 6); min-width: 220px; } }
+
 // Selection Bar: posizionata dal componente FloatingBar vicino all'ultimo giorno cliccato
 .floating-bar { position: fixed; z-index: 20; }
 
@@ -91,5 +100,8 @@
 .user-menu__who { display: flex; flex-direction: column; padding: var(--kp-spacer-1) var(--kp-spacer-3) var(--kp-spacer-2); margin-bottom: var(--kp-spacer-1); line-height: 1.3; border-bottom: 1px solid var(--bs-border-color); }
 .user-menu__who .user-menu__name { flex: none; }
 .user-menu__chevron { flex-shrink: 0; color: var(--bs-secondary-color); }
-.user-menu__popover { position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 1000; width: 100%; min-width: 0; }
+// Menu esteso: traslato di 16 px a destra e alzato di 16 px (8 px sopra la linea del footer, che prima toccava)
+.user-menu__popover { position: absolute; bottom: calc(100% + 16px); left: 16px; z-index: 1000; width: 100%; min-width: 0; }
+// Voci del menu a 14 px (come quelle del menu laterale): interlinea 20 px e padding 8 px, quindi altezza sempre 36 px
+.user-menu__popover .kp-dropdown-item { padding-block: 8px; font-size: var(--kp-font-size-sm); line-height: 20px; }
 .user-menu-collapsed .user-menu__popover { bottom: 0; left: calc(100% + 24px); width: max-content; min-width: 200px; }

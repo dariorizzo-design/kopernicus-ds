@@ -1,1 +1,1 @@
-export { Widget, type WidgetProps, type WidgetSize, type WidgetTone } from './Widget';
+export { Widget, type WidgetProps, type WidgetTone } from './Widget';

@@ -1,12 +1,13 @@
 // Search Bar del DS Kopernicus: campo di ricerca a pillola (raggio pill), con la lente a sinistra e la crocetta a destra.
 // Stesse altezze di Input Field e Button: sm 31, md 38, lg 48 px (padding verticale 4/6/8, testo sm/base/lead, interlinea 1,5).
+// Margine uguale su tutti i lati: la lente e la crocetta stanno dal bordo quanto distano dall'alto e dal basso (sm 8, md 10, lg 12 px).
 // Bordo form/border-color; focus: bordo form/focus/border-color e alone di 3 px (form/focus/shadow-color), come l'Input Field.
 // Disabilitato: fondo body-secondary-bg e testo form/disabled-color. La crocetta è un bottone tondo da icona + 8 px, hover secondary-bg.
 
 $kp-search-sizes: (
-  sm: (py: var(--kp-spacer-1),   px: var(--kp-spacer-2-5), fs: var(--kp-font-size-sm),   icon: 14px),
-  md: (py: var(--kp-spacer-1-5), px: var(--kp-spacer-3),   fs: var(--kp-font-size-base), icon: 16px),
-  lg: (py: var(--kp-spacer-2),   px: calc(var(--kp-spacer-3) + var(--kp-spacer-1)), fs: var(--kp-font-size-lead), icon: 20px),
+  sm: (py: var(--kp-spacer-1),   px: var(--kp-spacer-2),   fs: var(--kp-font-size-sm),   icon: 14px),
+  md: (py: var(--kp-spacer-1-5), px: calc(var(--kp-spacer-1-5) + var(--kp-spacer-1)), fs: var(--kp-font-size-base), icon: 16px),
+  lg: (py: var(--kp-spacer-2),   px: var(--kp-spacer-2-5), fs: var(--kp-font-size-lead), icon: 20px),
 );
 
 .kp-search {
