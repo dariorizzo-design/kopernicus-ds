@@ -84,6 +84,11 @@ export interface TableProps<T> {
   pageSizeOptions?: number[];
   onPageChange?: (page: number) => void;
   onPageSizeChange?: (pageSize: number) => void;
+  /**
+   * Click su una riga (per aprirne il dettaglio). La riga diventa cliccabile (cursore a mano, focus con la tastiera,
+   * Invio o Spazio per aprirla); i click sui controlli dentro la riga (checkbox, azioni, link) non la aprono.
+   */
+  onRowClick?: (row: T) => void;
   /** Testo quando non ci sono righe. */
   emptyText?: string;
   /** Lingua per numeri, importi e confronti (predefinita italiano) e simbolo della valuta (predefinito €). */
@@ -122,6 +127,7 @@ export function Table<T>({
   defaultPage = 1,
   pageSize: pageSizeProp,
   defaultPageSize = 25,
+  onRowClick,
   pageSizeOptions,
   onPageChange,
   onPageSizeChange,
@@ -295,7 +301,13 @@ export function Table<T>({
               </tr>
             ) : (
               visible.map(({ row, id }) => (
-                <tr key={id}>
+                <tr
+                  key={id}
+                  className={onRowClick ? 'kp-table__row-clickable' : undefined}
+                  tabIndex={onRowClick ? 0 : undefined}
+                  onClick={onRowClick ? e => { if (!(e.target as HTMLElement).closest('button, a, input, label')) onRowClick(row); } : undefined}
+                  onKeyDown={onRowClick ? e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRowClick(row); } } : undefined}
+                >
                   {selectable && (
                     <td className="kp-table__check">
                       <Checkbox

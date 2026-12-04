@@ -115,3 +115,26 @@ test('in Dark: righe alternate e intestazione con i colori Dark', async () => {
   expect(getComputedStyle(cells(el)[0][0]).backgroundColor).toBe('rgb(43, 48, 53)');
   expect(getComputedStyle(el.querySelector('thead th')!).backgroundColor).toBe('rgb(33, 37, 41)');
 });
+
+test('onRowClick: la riga è cliccabile e apribile da tastiera; i controlli dentro non la aprono', async () => {
+  const fn = vi.fn();
+  const el = await mount(<Table caption="T" columns={COLS} rows={ROWS} selectable defaultPageSize={5} onRowClick={fn} />);
+  const rows = [...el.querySelectorAll<HTMLElement>('tbody tr')];
+  expect(getComputedStyle(rows[0]).cursor).toBe('pointer');
+  await userEvent.click(rows[1].children[1] as HTMLElement);
+  expect(fn).toHaveBeenCalledTimes(1);
+  expect(fn.mock.calls[0][0].id).toBe('1');
+  await userEvent.click(rows[2].querySelector('input[type="checkbox"]')!); // la checkbox seleziona, non apre
+  expect(fn).toHaveBeenCalledTimes(1);
+  rows[3].focus();
+  await userEvent.keyboard('{Enter}');
+  expect(fn).toHaveBeenCalledTimes(2);
+  expect(fn.mock.calls[1][0].id).toBe('3');
+});
+
+test('senza onRowClick le righe non sono cliccabili né focalizzabili', async () => {
+  const el = await mount(<Table caption="T" columns={COLS} rows={ROWS} defaultPageSize={5} />);
+  const tr = el.querySelector<HTMLElement>('tbody tr')!;
+  expect(tr.getAttribute('tabindex')).toBeNull();
+  expect(getComputedStyle(tr).cursor).not.toBe('pointer');
+});

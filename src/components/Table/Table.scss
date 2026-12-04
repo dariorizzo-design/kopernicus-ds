@@ -58,6 +58,9 @@
   tbody tr:nth-child(odd) td { background-color: var(--bs-tertiary-bg); }
   tbody tr:hover td { background-color: var(--kp-hover-bg); }
   tbody tr:nth-child(odd):hover td { background-color: var(--kp-hover-bg); }
+  // Riga cliccabile (onRowClick)
+  tbody tr.kp-table__row-clickable { cursor: pointer; }
+  tbody tr.kp-table__row-clickable:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: -2px; }
   tbody tr.kp-table__empty td,
   tbody tr.kp-table__empty:hover td {
     text-align: center;
