@@ -66,20 +66,26 @@ test('numero negativo: segno meno, stessi colori', async () => {
 
 test('toni: neutral e warning', async () => {
   const w = await mount();
-  expect(css(q(w, '.kp-widget__icon')).backgroundColor).toBe('rgb(248, 249, 250)');
+  expect(css(q(w, '.kp-widget__icon')).backgroundColor).toBe('rgb(233, 236, 239)'); // secondary-bg: più scuro del fondo del widget
   act(() => root!.render(<Widget tone="warning" icon={TrendingUp} value="1" title="T" description="x" />));
   const icon = host!.querySelector('.kp-widget__icon')!;
   expect(css(icon).backgroundColor).toBe('rgb(255, 243, 205)');
   expect(css(icon).color).toBe('rgb(102, 77, 3)');
 });
 
-test('larghezza fissa di 320 px, qualunque sia il contenitore', async () => {
+test('larghezza minima di 320 px, qualunque sia il contenitore; si allunga con il contenuto invece di andare a capo', async () => {
   let w = await mount({}, 500);
   expect(w.getBoundingClientRect().width).toBeCloseTo(320, 0);
   act(() => root?.unmount());
   host?.remove();
   w = await mount({}, 200);
   expect(w.getBoundingClientRect().width).toBeCloseTo(320, 0);
+  act(() => root?.unmount());
+  host?.remove();
+  // Titolo lungo e cifra larga: il widget cresce e resta alto come gli altri (niente righe in più)
+  w = await mount({ title: 'Titolo molto più lungo del solito (2025)', value: '366,40', unit: '€' }, 800);
+  expect(w.getBoundingClientRect().width).toBeGreaterThan(320);
+  expect(w.getBoundingClientRect().height).toBeCloseTo(66, 0);
 });
 
 test('interattivo: tutto il widget è un bottone, senza bottoni annidati; senza onClick né href è statico', async () => {

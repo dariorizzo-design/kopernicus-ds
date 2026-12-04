@@ -29,7 +29,7 @@ const format = (value: string | number) => (typeof value === 'number' && value <
 
 /**
  * Riepilogo con una cifra in evidenza, per esempio "ROL residui 32 h" o "Ferie residue 14 gg".
- * Un solo layout, largo 320 px e basso (circa 66 px): icona a sinistra, titolo e descrizione al centro, cifra grande a destra.
+ * Un solo layout, largo almeno 320 px (si allunga se il contenuto lo richiede) e basso (circa 66 px): icona a sinistra, titolo e descrizione al centro, cifra grande a destra.
  * Con `href` o `onClick` è interattivo su tutta la superficie (link o bottone, un solo punto di focus) con ombra in hover.
  */
 export function Widget({ tone = 'neutral', icon: Icon, title, description, value, unit, href, onClick, className, ...rest }: WidgetProps) {

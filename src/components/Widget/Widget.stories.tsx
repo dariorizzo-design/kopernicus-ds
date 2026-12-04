@@ -36,7 +36,7 @@ const meta = {
     ),
     docs: { description: { component: 'Riepilogo con una cifra in evidenza, per esempio "ROL residui", "Ferie residue" o "Da giustificare". **Un solo layout**: icona a sinistra, titolo e descrizione al centro, cifra grande a destra; il tono colora il riquadro dell\'icona.\n\n' +
           '### Misure\n\n' +
-          'Il Widget ha una **larghezza fissa di 320 px** e un\'altezza di circa **66 px**: non si adatta al contenitore. Nella pagina i widget si dispongono uno accanto all\'altro e vanno a capo quando non c\'è più posto.\n\n' +
+          'Il Widget ha una **larghezza minima di 320 px** e un\'altezza di circa **66 px**: non si adatta al contenitore, ma si allunga (senza andare a capo) se titolo, descrizione o cifra hanno bisogno di più spazio. Nella pagina i widget si dispongono uno accanto all\'altro e vanno a capo quando non c\'è più posto.\n\n' +
           '### Testi\n\n' +
           'Titolo e descrizione stanno su una riga: se sono lunghi il widget cresce in altezza, quindi meglio testi brevi.\n\n' +
           '### Saldo negativo\n\n' +

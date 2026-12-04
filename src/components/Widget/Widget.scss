@@ -1,6 +1,6 @@
 // Widget del DS Kopernicus: riepilogo con una cifra in evidenza. Un solo layout.
-// Larghezza fissa di 320 px, alto circa 66 px: padding 12/16, raggio xl (16 px), sfondo body-bg, bordo border-color-translucent.
-// Da sinistra: riquadro dell'icona 32x32 (raggio 8) con sfondo <tono>-bg-subtle e icona <tono>-text-emphasis (neutral: tertiary-bg e
+// Larghezza minima di 320 px (si allunga, hug del contenuto, se titolo e cifra non ci stanno), alto circa 66 px: padding 12/16, raggio xl (16 px), sfondo body-bg, bordo border-color-translucent.
+// Da sinistra: riquadro dell'icona 32x32 (raggio 8) con sfondo <tono>-bg-subtle e icona <tono>-text-emphasis (neutral e info: secondary-bg, un grigio più scuro del fondo del widget, e
 // secondary-color), titolo h6 medium con sotto la descrizione sm, cifra h2 medium (unità h5) allineata a destra.
 
 .kp-widget {
@@ -10,7 +10,8 @@
   align-items: center;
   margin: 0;
   padding: var(--kp-spacer-2-5) var(--kp-spacer-3);
-  width: 320px;
+  width: max-content; // si allunga con il contenuto (titolo e descrizione su una riga)
+  min-width: 320px;
   flex-shrink: 0;
   color: var(--bs-body-color);
   background-color: var(--bs-body-bg);
@@ -25,7 +26,7 @@
   width: 32px;
   height: 32px;
   color: var(--bs-secondary-color);
-  background-color: var(--bs-tertiary-bg);
+  background-color: var(--bs-secondary-bg); // grigio un po' più scuro del fondo del widget, così il riquadro si vede
   border-radius: var(--kp-border-radius-lg);
 }
 .kp-widget__text { display: flex; flex: 1; flex-direction: column; min-width: 0; text-align: left; }
@@ -56,9 +57,12 @@
   &:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; }
 }
 
-@each $t in warning, success, danger, info {
+@each $t in warning, success, danger {
   .kp-widget-#{$t} .kp-widget__icon { color: var(--bs-#{$t}-text-emphasis); background-color: var(--bs-#{$t}-bg-subtle); }
 }
+
+// info è grigio in questo DS (secondary-bg-subtle, quasi come il fondo del widget): stesso grigio del neutro
+.kp-widget-info .kp-widget__icon { color: var(--bs-info-text-emphasis); background-color: var(--bs-secondary-bg); }
 
 // Colori delle presenze (come le Absence Chip): sfondo event/<colore>/bg e icona event/<colore>/text; gray = malattia.
 @each $c in blue, yellow, purple, teal, orange, pink {
