@@ -1,4 +1,5 @@
 // Dati finti del prototipo: si modificano a mano. Il prototipo li legge da qui (nessun server).
+import { BedDouble, Fuel, ParkingCircle, Receipt, Train, Utensils, type LucideIcon } from 'lucide-react';
 import type { Absence } from '@ds/components/EmployeeCalendar/EmployeeCalendar';
 
 /** Giorno "di oggi" del prototipo: fisso, così le schermate sono sempre uguali. */
@@ -118,3 +119,54 @@ export const BALANCES: Record<number, { ferie: YearBalance; rol: YearBalance }> 
   2026: { ferie: { carry: 6, accrued: 26, used: 18 }, rol: { carry: 16, accrued: 56, used: 40 } },
 };
 export const balanceLeft = (b: YearBalance) => b.carry + b.accrued - b.used;
+
+/** Stato di una nota spesa. */
+export type ExpenseStatus = 'draft' | 'pending' | 'approved' | 'reimbursed' | 'rejected';
+
+/** Categorie di spesa (provvisorie, da confermare), con icona e colore (il colore acceso delle presenze). */
+export interface ExpenseCategory { value: string; label: string; icon: LucideIcon; iconColor: string }
+const solid = (color: string) => `var(--kp-event-${color}-solid)`;
+export const EXPENSE_CATEGORIES: ExpenseCategory[] = [
+  { value: 'pasti', label: 'Pasti', icon: Utensils, iconColor: solid('orange') },
+  { value: 'trasporti', label: 'Trasporti', icon: Train, iconColor: solid('blue') },
+  { value: 'carburante', label: 'Carburante', icon: Fuel, iconColor: solid('purple') },
+  { value: 'hotel', label: 'Hotel', icon: BedDouble, iconColor: solid('teal') },
+  { value: 'parcheggio', label: 'Parcheggio', icon: ParkingCircle, iconColor: solid('pink') },
+  { value: 'altro', label: 'Altro', icon: Receipt, iconColor: 'var(--bs-secondary)' },
+];
+
+/** Nota spesa: una spesa con la sua ricevuta (dati finti). */
+export interface Expense {
+  id: string;
+  date: string;
+  description: string;
+  /** Vuota solo in una bozza. */
+  category: string;
+  /** Commessa, non obbligatoria. */
+  project?: string;
+  /** Importo in euro; per una spesa all'estero è quello in valuta e `currency` dice quale. Manca solo in una bozza. */
+  amount?: number;
+  currency?: string;
+  /** Rimborso in euro di una spesa in valuta: lo calcola l'amministrazione, quindi manca finché non lo ha fatto. */
+  refund?: number;
+  /** Ricevuta (obbligatoria per inviare; una bozza può non averla ancora). */
+  file?: File;
+  status: ExpenseStatus;
+}
+
+export const EXPENSES: Expense[] = [
+  { id: 'N-0312', date: '2026-11-24', description: 'Pranzo con il cliente, Trattoria Da Mario', category: 'pasti', project: 'PRJ-0142', amount: 42.5, status: 'pending' },
+  { id: 'N-0309', date: '2026-11-19', description: 'Autostrada Milano–Bologna', category: 'trasporti', project: 'PRJ-0187', amount: 18.3, status: 'approved' },
+  { id: 'N-0301', date: '2026-11-12', description: 'Hotel Centrale, 2 notti', category: 'hotel', project: 'PRJ-0142', amount: 210, status: 'reimbursed' },
+  { id: 'N-0298', date: '2026-11-05', description: 'Parcheggio stazione', category: 'parcheggio', amount: 12, status: 'rejected' },
+  { id: 'N-0295', date: '2026-11-02', description: 'Carburante', category: 'carburante', project: 'PRJ-0187', amount: 65, status: 'draft' },
+  { id: 'N-0290', date: '2026-10-28', description: 'Taxi aeroporto', category: 'trasporti', amount: 38, status: 'reimbursed' },
+  { id: 'N-0284', date: '2026-10-21', description: 'Cena di lavoro', category: 'pasti', project: 'INT-0001', amount: 54.8, status: 'reimbursed' },
+  { id: 'N-0271', date: '2026-10-09', description: 'Treno Roma–Milano', category: 'trasporti', project: 'PRJ-0142', amount: 89, status: 'approved' },
+  { id: 'N-0266', date: '2026-10-02', description: 'Taxi a Londra', category: 'trasporti', amount: 45, currency: 'GBP', status: 'pending' },
+  { id: 'N-0240', date: '2026-09-05', description: 'Cena a New York', category: 'pasti', project: 'PRJ-0142', amount: 60, currency: 'USD', refund: 55.2, status: 'reimbursed' },
+  { id: 'N-0188', date: '2025-12-11', description: 'Cena con il team', category: 'pasti', project: 'INT-0001', amount: 96.4, status: 'reimbursed' },
+  { id: 'N-0171', date: '2025-10-23', description: 'Hotel a Torino, 1 notte', category: 'hotel', project: 'PRJ-0142', amount: 128, status: 'reimbursed' },
+  { id: 'N-0150', date: '2025-07-08', description: 'Biglietto aereo Milano–Parigi', category: 'trasporti', amount: 142, status: 'reimbursed' },
+  { id: 'N-0250', date: '2026-09-18', description: 'Materiale per workshop', category: 'altro', project: 'INT-0001', amount: 76.2, status: 'reimbursed' },
+];

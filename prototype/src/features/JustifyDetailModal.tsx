@@ -69,16 +69,10 @@ export function JustifyDetailModal({ day, items, onClose }: JustifyDetailModalPr
               {WITH_TIME.includes(type) && (
                 <div className="row g-3">
                   <div className="col-6">
-                    <div className="justify-time">
-                      <InputText label="Dalle" type="time" defaultValue={from} readOnly />
-                      <Clock className="justify-time__icon" size={16} aria-hidden="true" />
-                    </div>
+                    <InputText label="Dalle" type="time" defaultValue={from} readOnly icon={Clock} />
                   </div>
                   <div className="col-6">
-                    <div className="justify-time">
-                      <InputText label="Alle" type="time" defaultValue={to} readOnly />
-                      <Clock className="justify-time__icon" size={16} aria-hidden="true" />
-                    </div>
+                    <InputText label="Alle" type="time" defaultValue={to} readOnly icon={Clock} />
                   </div>
                 </div>
               )}

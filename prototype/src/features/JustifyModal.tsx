@@ -1,8 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CircleAlert, CircleCheck, Clock } from 'lucide-react';
 import { Button } from '@ds/components/Button/Button';
-import { ABSENCE_TYPES } from '@ds/components/AbsenceChip/absences';
-import type { AbsenceType } from '@ds/components/AbsenceChip/absences';
 import type { DateRange } from '@ds/components/DateCalendar/DateCalendar';
 import { DatePicker } from '@ds/components/DatePicker/DatePicker';
 import { FileUpload } from '@ds/components/FileUpload/FileUpload';
@@ -13,11 +11,17 @@ import { Select } from '@ds/components/Select/Select';
 import { Textarea } from '@ds/components/Textarea/Textarea';
 import type { Absence } from '@ds/components/EmployeeCalendar/EmployeeCalendar';
 import { ASSIGNED_PROJECTS, PROJECTS, TODAY } from '../data/mock';
-import { TYPE_OPTIONS, WITH_PROJECT, WITH_TIME, WORK_HOURS, splitHours, typeColor } from './justify';
+import { WITH_PROJECT, WORK_HOURS, splitHours } from './justify';
+import { CATEGORIES, categoryOf, defaultCausaleOf, type CalendarType } from './causali';
 
 export interface JustifyRequest {
   days: string[];
-  type: Exclude<AbsenceType, 'daGiustificare'>;
+  /** Come si disegna nel calendario. */
+  type: CalendarType;
+  /** Causale scelta (per esempio "Permesso Legge 104/1992"); per sede e smart working il nome del tipo. */
+  causale: string;
+  /** Presenza (sede, smart working, trasferta): non è una richiesta da approvare. */
+  presence: boolean;
   from: string;
   to: string;
   hours?: string;
@@ -34,12 +38,16 @@ interface JustifyModalProps {
   onEditDays?: () => void;
   /** I giorni si scelgono nella modale, con un intervallo di date (aperta dall'intestazione, senza giorni già scelti). */
   pickDates?: boolean;
+  /** Titolo della modale (predefinito "Giustifica"). */
+  title?: string;
+  /** Con le presenze (sede, smart working, trasferta) tra i tipi: dal calendario sì, dalla pagina Giustificativi no. */
+  presences?: boolean;
   /** Assenze, per sapere quali giorni sono già giustificati e non si possono scegliere (serve con `pickDates`). */
   absences?: Absence[];
 }
 
 /** Tutti i giorni da `start` a `end` compresi ("AAAA-MM-GG"); vuoto finché non c'è la fine. */
-function rangeDays(range?: DateRange): string[] {
+export function rangeDays(range?: DateRange): string[] {
   if (!range?.end) return [];
   const days: string[] = [];
   for (let d = new Date(`${range.start}T12:00:00`); d <= new Date(`${range.end}T12:00:00`); d.setDate(d.getDate() + 1)) {
@@ -74,13 +82,19 @@ function daysByMonth(days: string[]) {
  * sede e smart working hanno la commessa con le ore, permesso e trasferta l'orario,
  * la malattia orario, certificato e numero di protocollo, le ferie solo le note.
  */
-export function JustifyModal({ days, open, onClose, onSubmit, onEditDays, pickDates = false, absences = [] }: JustifyModalProps) {
+export function JustifyModal({ days, open, onClose, onSubmit, onEditDays, pickDates = false, absences = [], title = 'Giustifica', presences = true }: JustifyModalProps) {
   const multiple = !pickDates && days.length > 1;
   const [range, setRange] = useState<DateRange | undefined>();
   const justified = new Set(absences.filter(a => a.type !== 'daGiustificare' && a.status !== 'rejected').map(a => a.date));
-  // Giorni dell'intervallo scelto: tutti quelli compresi, tranne i già giustificati
-  const dates = rangeDays(range).filter(d => !justified.has(d));
-  const [type, setType] = useState<JustifyRequest['type']>('sede');
+  // Giorni scelti: un giorno solo o tutti quelli dell'intervallo, tranne i già giustificati
+  const dates = (range?.end ? rangeDays(range) : range ? [range.start] : []).filter(d => !justified.has(d));
+  const categories = presences ? CATEGORIES : CATEGORIES.filter(c => !c.presence);
+  const [categoryValue, setCategoryValue] = useState(categories[0].value);
+  const category = categoryOf(categoryValue);
+  const [causaleValue, setCausaleValue] = useState(defaultCausaleOf(category));
+  const causale = category.causali?.find(c => c.value === causaleValue) ?? category.causali?.find(c => c.value === defaultCausaleOf(category));
+  // Tipo del calendario (sede, permesso...) e campi che dipendono dalla scelta
+  const type = category.calendarType;
   const [date, setDate] = useState<string | undefined>(days[0]);
   const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<{ file?: string; protocol?: string; time?: string; total?: string; dates?: string }>({});
@@ -96,8 +110,10 @@ export function JustifyModal({ days, open, onClose, onSubmit, onEditDays, pickDa
     : total < WORK_HOURS.hours
       ? `Mancano ${fmt(difference)} h da assegnare`
       : `${fmt(difference)} h in più del previsto`;
-  const defaults = type === 'permesso' ? { from: '15:00', to: '18:00' } : { from: WORK_HOURS.from, to: WORK_HOURS.to };
-  const withTime = WITH_TIME.includes(type);
+  const defaults = category.causali ? { from: '15:00', to: '18:00' } : { from: WORK_HOURS.from, to: WORK_HOURS.to };
+  // Con le causali l'orario lo dice la causale; senza, solo trasferta e malattia hanno l'orario
+  const withTime = category.causali ? Boolean(causale?.time) : type === 'trasferta' || type === 'malattia';
+  const needsAttachment = Boolean(causale?.attachment);
   const formId = 'justify-form';
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -107,21 +123,24 @@ export function JustifyModal({ days, open, onClose, onSubmit, onEditDays, pickDa
     const to = withTime ? String(data.get('to') ?? '') : WORK_HOURS.to;
     const protocol = String(data.get('protocol') ?? '').trim();
     const next: typeof errors = {};
-    if (pickDates && !range?.end) next.dates = 'Scegli le date.';
+    if (pickDates && !range) next.dates = 'Scegli almeno una data.';
     else if (pickDates && dates.length === 0) next.dates = 'Tutti i giorni scelti sono già giustificati.';
     if (WITH_PROJECT.includes(type) && splitMode && !totalOk) next.total = totalText;
     if (withTime && from >= to) next.time = "L'orario di fine deve essere dopo quello di inizio.";
     if (type === 'malattia') {
       if (!file) next.file = 'Il certificato medico è obbligatorio.';
       if (!protocol) next.protocol = 'Inserisci il numero di protocollo.';
-    }
+    } else if (needsAttachment && !file) next.file = 'Per questa causale serve un allegato.';
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     onSubmit({
       days: pickDates ? dates : multiple ? days : [date ?? days[0]],
       type,
+      causale: causale?.label ?? category.label,
+      presence: Boolean(category.presence),
       from,
       to,
+      hours: withTime ? `${from.slice(0, 2)}–${to.slice(0, 2)}` : undefined,
       note: String(data.get('note') ?? ''),
     });
   };
@@ -131,7 +150,7 @@ export function JustifyModal({ days, open, onClose, onSubmit, onEditDays, pickDa
     <Modal
       key={`${pickDates}-${days.join()}`}
       open={open}
-      title="Giustifica"
+      title={title}
       size="md"
       onClose={onClose}
       footer={
@@ -158,13 +177,22 @@ export function JustifyModal({ days, open, onClose, onSubmit, onEditDays, pickDa
         )}
         <div className="row g-3">
           <div className={multiple ? 'col-12' : pickDates ? 'col' : 'col-7'}>
-            <Select label="Tipo di giustificativo" name="type" options={TYPE_OPTIONS} value={type} onChange={v => { setType(v as JustifyRequest['type']); setErrors({}); }} icon={ABSENCE_TYPES[type].icon} iconColor={typeColor(type)} />
+            <Select
+              label="Tipo di giustificativo"
+              name="type"
+              options={categories.map(c => ({ value: c.value, label: c.label, icon: c.icon, iconColor: c.color }))}
+              value={categoryValue}
+              onChange={v => { setCategoryValue(v); setCausaleValue(defaultCausaleOf(categoryOf(v))); setFile(null); setErrors({}); }}
+              icon={category.icon}
+              iconColor={category.color}
+            />
           </div>
           {pickDates && (
             <div className="col-auto">
               <DatePicker
                 type="range"
-                label="Intervallo di date"
+                allowSingle
+                label="Date"
                 value={range}
                 onChange={r => { setRange(r); setErrors(x => ({ ...x, dates: undefined })); }}
                 today={TODAY}
@@ -179,20 +207,25 @@ export function JustifyModal({ days, open, onClose, onSubmit, onEditDays, pickDa
             </div>
           )}
         </div>
+        {/* Scelto un tipo con più causali (per esempio Permesso), compare l'elenco delle sue causali */}
+        {category.causali && (
+          <Select
+            label={category.subLabel ?? 'Causale'}
+            name="causale"
+            scrollToSelected={false}
+            options={category.causali.map(c => ({ value: c.value, label: c.label }))}
+            value={causale?.value}
+            onChange={v => { setCausaleValue(v); setFile(null); setErrors({}); }}
+          />
+        )}
         {/* Sede e smart working: solo un testo con l'orario di lavoro. Permesso, trasferta e malattia: orario modificabile. Ferie: niente. */}
         {withTime && (
-          <div className="row g-3" key={type}>
+          <div className="row g-3" key={`${categoryValue}-${causaleValue}`}>
             <div className="col-6">
-              <div className="justify-time">
-                <InputText label="Dalle" name="from" type="time" defaultValue={defaults.from} validation={errors.time ? 'invalid' : undefined} />
-                <Clock className="justify-time__icon" size={16} aria-hidden="true" />
-              </div>
+              <InputText label="Dalle" name="from" type="time" defaultValue={defaults.from} validation={errors.time ? 'invalid' : undefined} icon={Clock} />
             </div>
             <div className="col-6">
-              <div className="justify-time">
-                <InputText label="Alle" name="to" type="time" defaultValue={defaults.to} validation={errors.time ? 'invalid' : undefined} feedback={errors.time} />
-                <Clock className="justify-time__icon" size={16} aria-hidden="true" />
-              </div>
+              <InputText label="Alle" name="to" type="time" defaultValue={defaults.to} validation={errors.time ? 'invalid' : undefined} feedback={errors.time} icon={Clock} />
             </div>
           </div>
         )}
@@ -232,6 +265,19 @@ export function JustifyModal({ days, open, onClose, onSubmit, onEditDays, pickDa
               <div className="col-3"><NumberField label="Ore" name="hours" defaultValue={WORK_HOURS.hours} min={0} max={24} step={0.5} disabled /></div>
             </div>
           ))}
+        {needsAttachment && type !== 'malattia' && (
+          <FileUpload
+            key={`file-${causale?.value}`}
+            type="dropzone"
+            label="Allegato"
+            helpText="Obbligatorio. PDF o JPG fino a 10 MB."
+            accept=".pdf,.jpg,.jpeg"
+            value={file}
+            onChange={f => { setFile(f); setErrors(x => ({ ...x, file: undefined })); }}
+            validation={errors.file ? 'invalid' : undefined}
+            feedback={errors.file}
+          />
+        )}
         {type === 'malattia' && (
           <>
             <FileUpload

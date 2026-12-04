@@ -68,11 +68,13 @@
 // Selection Bar: posizionata dal componente FloatingBar vicino all'ultimo giorno cliccato
 .floating-bar { position: fixed; z-index: 20; }
 
-// Modale Giustifica: campi orario con l'orologio a sinistra (come l'icona dei campi con icona). Quello del browser, a destra, si nasconde.
+// Campi orario (Input Text con icona): l'orologio del browser, a destra, si nasconde.
+.kp-field-with-icon input[type='time']::-webkit-calendar-picker-indicator { display: none; }
+
+// Campi con un file (ricevuta, certificato): l'icona a sinistra sta dentro il campo, e a destra c'è il bottone "Scarica" (addon, perché è un'azione).
 // La label sopra è alta 27 px, il campo 38.
 .justify-time { position: relative; }
 .justify-time .kp-field .kp-field__control.form-control { padding-left: 36px; }
-.justify-time input[type='time']::-webkit-calendar-picker-indicator { display: none; }
 .justify-time__icon { position: absolute; top: 38px; left: 12px; color: var(--bs-secondary-color); pointer-events: none; }
 
 // Modale Giustifica: il riquadro con i giorni selezionati è blu chiaro (primary tenue mescolato al 50% con lo sfondo), senza bordo

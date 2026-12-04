@@ -1,6 +1,5 @@
-import { useState, type MouseEvent } from 'react';
-import { CalendarCheck, CalendarClock, Hourglass } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { CalendarClock, Plus } from 'lucide-react';
 import { Button } from '@ds/components/Button/Button';
 import { EmployeeCalendar } from '@ds/components/EmployeeCalendar/EmployeeCalendar';
 import { SelectionBar } from '@ds/components/SelectionBar/SelectionBar';
@@ -9,18 +8,16 @@ import { Widget } from '@ds/components/Widget/Widget';
 import { ABSENCES, HOLIDAYS, TODAY, summary } from '../data/mock';
 import { JustifyDetailModal } from '../features/JustifyDetailModal';
 import { JustifyModal, type JustifyRequest } from '../features/JustifyModal';
+import { addRequests, toRanges } from '../data/requests';
+import { BalanceWidget } from '../layout/BalanceWidget';
 import { FloatingBar } from '../layout/FloatingBar';
 import { PageHeader } from '../layout/PageHeader';
 
+/** Mese di oggi, per esempio "novembre". */
+const MONTH = new Intl.DateTimeFormat('it-IT', { month: 'long' }).format(new Date(`${TODAY}T12:00:00`));
+
 /** Il mio cartellino: riepiloghi e calendario delle presenze del dipendente. */
 export function Cartellino() {
-  const navigate = useNavigate();
-  // I widget sono link veri (href): il click cambia pagina senza ricaricare, salvo Cmd/Ctrl/Maiusc (nuova scheda)
-  const go = (path: string) => (e: MouseEvent<HTMLElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault();
-    navigate(path);
-  };
   const toast = useToast();
   // Le assenze sono nello stato: inviando un giustificativo i giorni diventano richieste in attesa
   const [absences, setAbsences] = useState(ABSENCES);
@@ -45,11 +42,13 @@ export function Cartellino() {
     setJustifyDays(days);
   };
   const submitJustify = (r: JustifyRequest) => {
-    const hours = r.type === 'permesso' ? `${r.from.slice(0, 2)}–${r.to.slice(0, 2)}` : undefined;
+    const hours = r.type === 'permesso' ? r.hours : undefined;
     setAbsences(list => [
       ...list.filter(a => !(r.days.includes(a.date) && (a.type === 'daGiustificare' || a.status === 'rejected'))),
       ...r.days.map(date => ({ date, type: r.type, hours, status: 'pending' as const })),
     ]);
+    // Le assenze e le richieste finiscono anche nell'elenco Giustificativi; le presenze (sede, smart working, trasferta) no
+    if (!r.presence) addRequests(toRanges(r.days).map(([from, to]) => ({ causale: r.causale, from, to, hours: r.hours, sentOn: TODAY })));
     setJustifyDays(undefined);
     setPickOpen(false);
     setSelected([]);
@@ -62,11 +61,12 @@ export function Cartellino() {
     <div className="page">
       <PageHeader title="Il mio cartellino" description="Consulta le tue presenze e giustifica le giornate mancanti." />
       <section className="page__widgets" aria-label="Riepilogo">
-        <Widget tone="yellow" icon={CalendarClock} title="Da giustificare" description="giorni" value={s.toJustify} onClick={justifyToDo} />
-        <Widget tone="info" icon={Hourglass} title="In attesa" description="richieste" value={s.pending} href="/giustificativi" onClick={go('/giustificativi')} />
+        <Widget tone="yellow" icon={CalendarClock} title="Da giustificare" description={`nel mese di ${MONTH}`} value={s.toJustify} unit="gg" onClick={justifyToDo} />
+        <BalanceWidget kind="rol" />
+        <BalanceWidget kind="ferie" />
       </section>
       <section className="page__calendar" aria-label="Calendario">
-        <EmployeeCalendar absences={absences} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" selectionMode="multiple" onDetailRequest={setDetailDay} selectedDates={selected} onSelectedDatesChange={setSelected} onDayClick={setLastDay} headerAction={<Button iconLeft={CalendarCheck} onClick={() => setPickOpen(true)}>Giustifica</Button>} />
+        <EmployeeCalendar absences={absences} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" selectionMode="multiple" onDetailRequest={setDetailDay} selectedDates={selected} onSelectedDatesChange={setSelected} onDayClick={setLastDay} headerAction={<Button iconLeft={Plus} onClick={() => setPickOpen(true)}>Nuova richiesta</Button>} />
       </section>
     </div>
       {/* Barra della selezione: compare vicino all'ultimo giorno cliccato (sotto, o sopra se manca posto) */}
@@ -76,15 +76,15 @@ export function Cartellino() {
             appearance="inverted"
             count={selected.length}
             label={selected.length === 1 ? '1 giorno selezionato' : `${selected.length} giorni selezionati`}
-            actionLabel="Giustifica"
-            actionIcon={CalendarCheck}
+            actionLabel="Nuova richiesta"
+            actionIcon={Plus}
             onAction={() => setJustifyDays([...selected].sort())}
             onCancel={() => setSelected([])}
           />
         </FloatingBar>
       )}
-      {pickOpen && <JustifyModal days={[]} pickDates absences={absences} open onClose={() => setPickOpen(false)} onSubmit={submitJustify} />}
-      {justifyDays && <JustifyModal days={justifyDays} open onClose={() => { setJustifyDays(undefined); if (fromWidget) { setFromWidget(false); setSelected([]); } }} onSubmit={submitJustify} />}
+      {pickOpen && <JustifyModal days={[]} pickDates title="Nuova richiesta" absences={absences} open onClose={() => setPickOpen(false)} onSubmit={submitJustify} />}
+      {justifyDays && <JustifyModal days={justifyDays} title="Nuova richiesta" open onClose={() => { setJustifyDays(undefined); if (fromWidget) { setFromWidget(false); setSelected([]); } }} onSubmit={submitJustify} />}
       {detailDay && <JustifyDetailModal day={detailDay} items={detailItems} onClose={() => setDetailDay(undefined)} />}
     </>
   );
