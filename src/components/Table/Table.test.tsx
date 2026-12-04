@@ -50,9 +50,9 @@ test('righe alternate dalla prima e hover come in Figma', async () => {
   expect(getComputedStyle(first[0]).backgroundColor).toBe('rgb(248, 249, 250)'); // body-tertiary-bg
   expect(getComputedStyle(second[0]).backgroundColor).toBe('rgb(255, 255, 255)'); // body-bg
   await userEvent.hover(second[0]);
-  expect(getComputedStyle(second[0]).backgroundColor).toBe('rgba(0, 0, 0, 0.075)'); // hover grigio comune: nero al 7,5%
+  expect(getComputedStyle(second[0]).backgroundColor).toBe('color(srgb 0.423529 0.458824 0.490196 / 0.15)'); // hover grigio comune: gray-600 al 15%
   await userEvent.hover(first[0]);
-  expect(getComputedStyle(first[0]).backgroundColor).toBe('rgba(0, 0, 0, 0.075)'); // hover grigio comune
+  expect(getComputedStyle(first[0]).backgroundColor).toBe('color(srgb 0.423529 0.458824 0.490196 / 0.15)'); // hover grigio comune
   await userEvent.unhover(first[0]);
 });
 

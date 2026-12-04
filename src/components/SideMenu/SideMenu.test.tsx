@@ -64,7 +64,7 @@ test('stati: active primary con testo bianco, disabled grigio, hover tertiary-bg
   expect((disabled as HTMLButtonElement).disabled).toBe(true);
   const ordini = items.find(i => i.textContent?.startsWith('Ordini'))!;
   await userEvent.hover(ordini);
-  expect(css(ordini).backgroundColor).toBe('rgba(0, 0, 0, 0.075)'); // hover grigio comune: nero al 7,5%
+  expect(css(ordini).backgroundColor).toBe('color(srgb 0.423529 0.458824 0.490196 / 0.15)'); // hover grigio comune: gray-600 al 15%
 });
 
 test('sottovoci: il click apre e chiude, con aria-expanded e livello 2 rientrato di 48 px', async () => {

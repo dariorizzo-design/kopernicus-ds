@@ -57,7 +57,7 @@ test('scheda: alta 40, padding 8/16, testo 16/24 body-color; attiva sfondo prima
 test('hover: sfondo body-secondary-bg', async () => {
   const el = await mount();
   await userEvent.hover(tabs(el)[1]);
-  expect(css(tabs(el)[1]).backgroundColor).toBe('rgba(0, 0, 0, 0.075)'); // hover grigio comune: nero al 7,5%
+  expect(css(tabs(el)[1]).backgroundColor).toBe('color(srgb 0.423529 0.458824 0.490196 / 0.15)'); // hover grigio comune: gray-600 al 15%
 });
 
 test('icona 16 px a 8 px dal testo', async () => {

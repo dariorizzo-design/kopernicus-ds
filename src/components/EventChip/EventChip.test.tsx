@@ -50,7 +50,7 @@ test('dot: riga alta 25 px, pallino 8 px nel colore solid, orario secondario e t
 test('dot: hover con sfondo tertiary-bg; senza pallino con showDot false', async () => {
   const chip = await mount({ kind: 'dot' });
   await userEvent.hover(chip);
-  expect(css(chip).backgroundColor).toBe('rgba(0, 0, 0, 0.075)'); // hover grigio comune: nero al 7,5%
+  expect(css(chip).backgroundColor).toBe('color(srgb 0.423529 0.458824 0.490196 / 0.15)'); // hover grigio comune: gray-600 al 15%
   act(() => root!.render(<EventChip kind="dot" showDot={false} title="Riunione di team" time="09:00" />));
   expect(chip.querySelector('.kp-event-chip__dot')).toBeNull();
 });
