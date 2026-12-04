@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ComponentPropsWithRef, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { X } from 'lucide-react';
 import { Button } from '../Button/Button';
+import { IconButton } from '../Button/IconButton';
 import './Modal.scss';
 
 /** Elementi raggiungibili con Tab. */
@@ -165,9 +166,7 @@ export function Modal({
         <div className="kp-modal__header">
           <h2 id={titleId} className="kp-modal__title">{title}</h2>
           {showCloseButton && (
-            <button type="button" className="kp-modal__close" aria-label={closeLabel} onClick={onClose}>
-              <X size={20} aria-hidden="true" />
-            </button>
+            <IconButton icon={X} label={closeLabel} variant="text" color="secondary" size="sm" tooltip={false} className="kp-modal__close" onClick={onClose} />
           )}
         </div>
       )}

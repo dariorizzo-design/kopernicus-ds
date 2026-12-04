@@ -3,7 +3,7 @@
 // - larghezze Figma: sm 320, md 500, lg 800, xl 1140; sotto 576 px il Modal prende la larghezza della pagina meno 8 px per lato;
 // - intestazione, corpo e piede con padding spacer/3 (16), separati da un bordo border-color;
 // - titolo h5 (20 px, medium, interlinea 1.2); corpo testo body (16/24); piede con i bottoni a destra, 8 px tra l'uno e l'altro;
-// - X 24 × 24 come .btn-close di Bootstrap: colore del testo al 50%, sfondo in hover come il Toast, anello di focus pieno del DS;
+// - X: Icon Button del DS (text, secondary, sm), come gli altri bottoni con icona;
 // - sfondo (backdrop) nero al 50%; mentre il Modal è aperto la pagina sotto non scorre;
 // - contenuto lungo: intestazione e piede restano fermi, scorre solo il corpo.
 
@@ -74,27 +74,8 @@ html:has(.kp-modal[open]:not(.kp-modal-inline)) { overflow: hidden; }
 }
 
 .kp-modal .kp-modal__close {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  color: rgba(var(--bs-body-color-rgb), .5); // l'attenuazione sta nel colore, non nell'opacità: lo sfondo in hover resta pieno
-  background: transparent;
-  border: 0;
-  border-radius: var(--kp-border-radius-sm);
-  cursor: pointer;
-
-  // stesso hover del Toast
-  &:hover { background-color: var(--kp-hover-bg); }
-
-  &:focus-visible {
-    outline: 2px solid var(--kp-focus-ring-color);
-    outline-offset: 2px;
-    color: var(--bs-body-color);
-  }
+  // L'Icon Button sm è alto 31: il margine negativo tiene l'intestazione alta 57, come in Figma
+  margin: -3.5px -4px -3.5px 0;
 }
 
 .kp-modal .kp-modal__body {
