@@ -100,7 +100,6 @@ export function Dashboard() {
       {todayToJustify
         ? <span className="dash__today-state">Da giustificare</span>
         : <span className="dash__today-state">{todayType ? ABSENCE_TYPES[todayType].label : 'Nessuna presenza registrata'}</span>}
-      {todayToJustify && <Button className="dash__today-cta" iconRight={ArrowRight} onClick={go('/cartellino', [TODAY])}>Giustifica oggi</Button>}
     </>
   );
 
@@ -108,7 +107,7 @@ export function Dashboard() {
     <div className="page">
       <PageHeader title="Dashboard" description="Il riepilogo di quello che ti riguarda." />
       <div className="dash">
-        <Card className="dash__today" tone="primary" icon={CalendarDays} title="Oggi">
+        <Card className="dash__today" tone="primary" icon={CalendarDays} title="Oggi" actionsAlign="start" actions={todayToJustify ? <Button iconRight={ArrowRight} onClick={go('/cartellino', [TODAY])}>Giustifica oggi</Button> : undefined}>
           {todayInner}
         </Card>
 

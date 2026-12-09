@@ -121,6 +121,7 @@ const meta = {
         ['children', 'Altro contenuto sotto il testo, a 24 px (Show Form): un form, una tabella, una lista...'],
         ['infoText, actions', 'Piede (Card Footer): testo informativo a sinistra e bottoni a destra (`IconButton` e fino a 3 `Button`). Senza tutti e due il piede non si mostra (Show Footer spento).'],
         ['tone', '`neutral` (predefinito, sfondo bianco) o `primary`: azzurro tenue, per mettere una card in evidenza (es. "Oggi").'],
+        ['actionsAlign', 'Posizione dei bottoni nel piede: `end` (a destra, come nella Modal, predefinito) o `start` (a sinistra, prima del testo informativo).'],
         ['headerAction', 'Elemento a destra del titolo, es. un `Badge` ("2 nuove") o una data.'],
         ['titleAs', 'Tag del titolo secondo la gerarchia della pagina (predefinito `h3`); l\'aspetto non cambia.'],
         ['className, ...', 'Classe CSS in più e gli altri attributi di `<div>`.'],
@@ -158,13 +159,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Card azzurra con un bottone, come "Oggi" nella Dashboard. */
+/** Card azzurra con il bottone a sinistra nel piede, come "Oggi" nella Dashboard. */
 export const InEvidenza: Story = {
   tags: ['!dev'],
   name: 'In evidenza (primary)',
   render: () => (
     <div style={{ width: 340, maxWidth: '100%' }}>
-      <Card tone="primary" icon={CalendarDays} title="Oggi" text="Giovedì 26 novembre · Da giustificare" actions={<Button iconRight={ArrowRight}>Giustifica oggi</Button>} />
+      <Card tone="primary" icon={CalendarDays} title="Oggi" text="Giovedì 26 novembre · Da giustificare" actions={<Button iconRight={ArrowRight}>Giustifica oggi</Button>} actionsAlign="start" />
     </div>
   ),
 };

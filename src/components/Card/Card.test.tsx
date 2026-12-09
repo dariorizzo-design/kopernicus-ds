@@ -76,14 +76,15 @@ test('contenuto: padding 24, 8 px tra sottotitolo e testo, 24 px prima del conte
   expect(el.querySelector('.kp-card__header, .kp-card__footer')).toBeNull(); // senza titolo e piede non si mostrano
 });
 
-test('piede: alto 70 (padding 16/24 + bottone 38, senza linea), testo small grigio a sinistra, bottoni a destra', async () => {
+test('piede: alto 62 (bottone 38 + 24 sotto, i 24 sopra sono del contenuto; senza linea), 24 dai bordi, testo small grigio a sinistra, bottoni a destra', async () => {
   const el = await mount(full);
   const footer = el.querySelector<HTMLElement>('.kp-card__footer')!;
-  expect(footer.getBoundingClientRect().height).toBe(70);
+  expect(footer.getBoundingClientRect().height).toBe(62);
   const info = getComputedStyle(footer.querySelector('.kp-card__info')!);
   expect([info.fontSize, info.lineHeight, info.color]).toEqual(['14px', '21px', 'rgba(33, 37, 41, 0.75)']);
   const btn = footer.querySelector('button')!.getBoundingClientRect();
   expect(footer.getBoundingClientRect().right - btn.right).toBe(24);
+  expect(footer.getBoundingClientRect().bottom - btn.bottom).toBe(24);
 });
 
 test('solo bottoni nel piede: stanno a destra', async () => {
@@ -113,4 +114,12 @@ test('tone primary: sfondo azzurro tenue e testi primary-text-emphasis; in Dark 
   expect(getComputedStyle(card).color).toBe(getComputedStyle(probe).color);
   expect(getComputedStyle(el.querySelector('.kp-card__title')!).color).toBe(getComputedStyle(probe).color);
   expect(getComputedStyle(card).backgroundColor).not.toBe('rgb(255, 255, 255)');
+});
+
+test('actionsAlign start: i bottoni stanno a sinistra, a 24 px dal bordo, prima del testo informativo', async () => {
+  const el = await mount(<Card text="Testo" infoText="Info" actions={<Button>Button</Button>} actionsAlign="start" />);
+  const footer = el.querySelector<HTMLElement>('.kp-card__footer')!;
+  const btn = footer.querySelector('button')!.getBoundingClientRect();
+  expect(btn.left - footer.getBoundingClientRect().left).toBe(24);
+  expect(footer.querySelector('.kp-card__info')!.getBoundingClientRect().left).toBeGreaterThan(btn.right);
 });
