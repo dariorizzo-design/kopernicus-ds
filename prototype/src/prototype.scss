@@ -115,24 +115,17 @@
   .dash { grid-template-columns: minmax(340px, 1fr) minmax(0, 1fr); gap: var(--kp-spacer-4); }
   .dash__pair { grid-column: 1 / -1; }
 }
-.dash-tile { box-sizing: border-box; min-width: 0; padding: var(--kp-spacer-4); background: var(--bs-body-bg); border: 1px solid var(--bs-border-color-translucent); border-radius: var(--kp-border-radius-xl); }
-.dash-tile__label { display: flex; gap: var(--kp-spacer-2); align-items: center; font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
 
-.dash__today { display: flex; flex-direction: column; gap: var(--kp-spacer-1); align-items: flex-start; color: var(--bs-primary-text-emphasis); background: color-mix(in srgb, var(--bs-primary-bg-subtle) 50%, var(--bs-body-bg)); } // azzurro più chiaro di prima (metà tra il subtle e il bianco); il bordo è quello delle altre card (.dash-tile)
-.dash__today .dash-tile__label { color: inherit; }
+.dash__today { height: 100%; } // la card di oggi è alta quanto la settimana
+.dash .dash__today .kp-card__body { flex: 1; gap: var(--kp-spacer-1); align-items: flex-start; }
 .dash__today-date { white-space: nowrap; font-size: var(--kp-font-size-h3); font-weight: var(--kp-font-weight-medium); line-height: 1.2; }
+.dash .dash__today .dash__today-cta { margin-top: auto; } // il bottone sta in fondo alla card
 .dash__today-state { margin-bottom: var(--kp-spacer-3); font-size: var(--kp-font-size-sm); } // spazio minimo sopra il bottone, che sta in fondo alla tessera
-.dash__today-cta { display: inline-flex; white-space: nowrap; gap: var(--kp-spacer-2); align-items: center; margin-top: auto; padding: 8px 16px; font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); color: #fff; background: var(--bs-primary); border-radius: var(--kp-border-radius-lg); }
-.dash__today-link { font: inherit; text-align: left; cursor: pointer; }
-// Il clic è di tutta la card, ma lo stato hover lo mostra il bottone: stesso blu scuro del Button primary del DS in hover e in active
-.dash__today-cta { transition: background-color 150ms ease-out; }
-.dash__today-link:hover .dash__today-cta { background: var(--kp-button-primary-hover-bg); }
-.dash__today-link:active .dash__today-cta { background: var(--kp-button-primary-active-bg); }
-.dash__today-link:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .dash__today-cta { transition: none; } }
 
-.dash__week-head { justify-content: space-between; margin-bottom: var(--kp-spacer-3); }
-.dash__days, .dash__legend, .dash__list { margin: 0; padding: 0; list-style: none; }
+
+.dash .kp-list-group { margin-inline: calc(-1 * var(--kp-spacer-3)); width: auto; } // il testo delle righe resta allineato al titolo della card
+.dash__week-range { font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
+.dash__days, .dash__legend { margin: 0; padding: 0; list-style: none; }
 .dash__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--kp-spacer-2); }
 .dash__day { display: flex; flex-direction: column; gap: 2px; align-items: center; width: 100%; padding: 8px 0; font: inherit; color: var(--bs-body-color); cursor: pointer; background: var(--bs-tertiary-bg); border: 1px solid transparent; border-radius: var(--kp-border-radius-lg); }
 .dash__day:hover { background-image: linear-gradient(var(--kp-hover-bg), var(--kp-hover-bg)); } // come l'hover del calendario: un velo sopra lo sfondo, qualunque sia
@@ -146,21 +139,9 @@
 .dash__legend { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); margin-top: var(--kp-spacer-3); font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
 .dash__legend li { display: flex; gap: var(--kp-spacer-1); align-items: center; }
 .dash__day-icon { display: flex; align-items: center; justify-content: center; min-height: 16px; }
-.dash__state-todo { color: var(--kp-color-yellow-700); } // giallo meno scuro del testo evento (yellow-800, che sembrava nero): contrasto sul fondo giallo 3,9:1
+.dash__state-todo { color: var(--kp-event-yellow-icon); }
 .dash__state-ok { color: var(--kp-color-green-400); }
 
-.dash__title { margin: 0 0 var(--kp-spacer-3); font-size: var(--kp-font-size-h6); font-weight: var(--kp-font-weight-medium); }
-.dash__list li + li { border-top: 1px solid var(--bs-border-color-translucent); }
-.dash__action { display: flex; gap: var(--kp-spacer-3); align-items: center; width: 100%; padding: 12px 8px; margin: 0; font: inherit; color: var(--bs-body-color); text-align: left; cursor: pointer; background: none; border: 0; border-radius: 0; }
-.dash__action:hover { background: var(--kp-hover-bg); }
-.dash__action:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: -2px; }
-.dash__action-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--kp-border-radius-lg); }
-.dash__action-icon.is-warning { color: var(--kp-color-yellow-700); background: var(--bs-warning-bg-subtle); }
-.dash__action-icon.is-danger { color: var(--bs-danger-text-emphasis); background: var(--bs-danger-bg-subtle); }
-.dash__action-icon.is-secondary { color: var(--bs-secondary-color); background: var(--bs-secondary-bg); }
-.dash__action-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.dash__action-title { font-size: var(--kp-font-size-sm); }
-.dash__action-detail { font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
 // Stato vuoto: icona su fondo quadrato come i widget, titolo e dettaglio centrati
 .dash__empty { display: flex; flex-direction: column; gap: var(--kp-spacer-1); align-items: center; padding: var(--kp-spacer-4) 0 calc(var(--kp-spacer-5) - 8px); text-align: center; } // sotto più spazio che sopra: sopra c'è già il gap del titolo, così il contenuto è al centro dell'area
 .dash__empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: var(--kp-spacer-2); color: var(--bs-secondary-color); background: var(--bs-secondary-bg); border-radius: var(--kp-border-radius-lg); }
@@ -176,20 +157,3 @@
 // Cosa devi fare + Comunicazioni dell'HR, affiancate (una sopra l'altra sotto i 992 px)
 .dash__pair { display: grid; gap: inherit; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 992px) { .dash__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.dash__title { display: flex; gap: var(--kp-spacer-2); align-items: center; }
-.dash__comms-head { display: flex; gap: var(--kp-spacer-2); align-items: center; justify-content: space-between; margin-bottom: var(--kp-spacer-3); }
-.dash__comms-head .dash__title { margin: 0; }
-.dash__comm { display: flex; gap: var(--kp-spacer-3); align-items: center; width: 100%; padding: 12px 8px; margin: 0; font: inherit; color: var(--bs-body-color); text-align: left; cursor: pointer; background: none; border: 0; border-radius: 0; }
-.dash__comm:hover { background: var(--kp-hover-bg); }
-.dash__comm:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: -2px; }
-.dash__comm-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; }
-.dash__comm-dot.is-unread { background: var(--bs-primary); }
-.dash__comm-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.dash__comm-title { overflow: hidden; font-size: var(--kp-font-size-sm); text-overflow: ellipsis; white-space: nowrap; }
-.dash__comm-meta { font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
-
-// Prova: nel calendario l'icona gialla ("Da giustificare" e richiesta rifiutata su un giorno scoperto) è yellow-700, come nella settimana della Dashboard
-// (yellow-800 sembrava nero); vale anche per l'icona del widget giallo "Da giustificare". Il testo resta yellow-800: sul fondo giallo yellow-700 non arriva a 4.5:1.
-.page .kp-absence-chip.kp-absence-chip-yellow .kp-absence-chip__icon,
-.page .kp-day-tile.kp-day-tile-unjustified .kp-absence-chip-rejected .kp-absence-chip__icon,
-.page .kp-widget-yellow .kp-widget__icon { color: var(--kp-color-yellow-700); }

@@ -65,6 +65,32 @@
   flex-shrink: 0;
 }
 
+// Riga d'azione: riquadro 32 px con icona 18 (stessi colori del Widget) e chevron a destra
+.kp-list-group .kp-list-group__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--bs-secondary-color);
+  background-color: var(--bs-secondary-bg);
+  border-radius: var(--kp-border-radius-lg);
+}
+@each $t in warning, success, danger {
+  .kp-list-group .kp-list-group__icon-#{$t} { color: var(--bs-#{$t}-text-emphasis); background-color: var(--bs-#{$t}-bg-subtle); }
+}
+.kp-list-group .kp-list-group__icon-warning { color: var(--kp-event-yellow-icon); }
+
+.kp-list-group .kp-list-group__dot { flex-shrink: 0; width: .5rem; height: .5rem; border-radius: 50%; }
+.kp-list-group .kp-list-group__dot.is-unread { background-color: var(--bs-primary); }
+
+.kp-list-group .kp-list-group__chevron {
+  flex-shrink: 0;
+  color: var(--bs-secondary-color);
+}
+.kp-list-group .kp-list-group__item.active .kp-list-group__chevron { color: inherit; }
+
 .kp-list-group .kp-list-group__content {
   display: flex;
   flex: 1 1 auto;

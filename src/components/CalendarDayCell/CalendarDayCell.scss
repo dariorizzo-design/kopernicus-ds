@@ -46,7 +46,7 @@
 .kp-day-tile.kp-day-tile-unjustified.kp-day-tile-tile,
 .kp-day-tile.kp-day-tile-unjustified.kp-day-tile-grid { background-color: var(--kp-event-yellow-bg); }
 .kp-day-tile.kp-day-tile-unjustified .kp-absence-chip-rejected,
-.kp-day-tile.kp-day-tile-unjustified .kp-absence-chip-rejected .kp-absence-chip__icon { color: var(--kp-event-yellow-text); }
+.kp-day-tile.kp-day-tile-unjustified .kp-absence-chip-rejected .kp-absence-chip__icon { color: var(--kp-event-yellow-icon); }
 // Altro mese: testo secondario su sfondo tenue (senza opacità, che farebbe scendere il contrasto sotto 4.5:1)
 .kp-day-tile.kp-day-tile-outside.kp-day-tile-tile { color: var(--bs-secondary-color); background-color: var(--bs-tertiary-bg); }
 .kp-day-tile.kp-day-tile-outside.kp-day-tile-grid { color: var(--bs-secondary-color); }

@@ -93,7 +93,7 @@ const meta = {
   argTypes: {
     showHeader: { name: 'Show Header', description: 'Intestazione con titolo (e icona).', control: 'boolean' },
     title: { name: 'Title', description: 'Titolo della card.', control: 'text', table: header },
-    showIcon: { name: 'Show Icon', description: 'Icona prima del titolo, color primary.', control: 'boolean', table: header },
+    showIcon: { name: 'Show Icon', description: 'Icona prima del titolo, 16 px.', control: 'boolean', table: header },
     icon: { name: 'Icon', description: 'Icona Lucide (con Show Icon acceso).', options: Object.keys(icons), mapping: icons, control: { type: 'select' }, table: header },
     showSubtitle: { name: 'Show Subtitle', description: 'Sottotitolo sopra il testo.', control: 'boolean' },
     subtitle: { name: 'Subtitle', description: 'Testo del sottotitolo.', control: 'text' },
@@ -120,6 +120,8 @@ const meta = {
         ['subtitle, text', 'Sottotitolo e testo del contenuto (Show Subtitle, Show Text). Si mostrano solo se hanno un valore.'],
         ['children', 'Altro contenuto sotto il testo, a 24 px (Show Form): un form, una tabella, una lista...'],
         ['infoText, actions', 'Piede (Card Footer): testo informativo a sinistra e bottoni a destra (`IconButton` e fino a 3 `Button`). Senza tutti e due il piede non si mostra (Show Footer spento).'],
+        ['tone', '`neutral` (predefinito, sfondo bianco) o `primary`: azzurro tenue, per mettere una card in evidenza (es. "Oggi").'],
+        ['headerAction', 'Elemento a destra del titolo, es. un `Badge` ("2 nuove") o una data.'],
         ['titleAs', 'Tag del titolo secondo la gerarchia della pagina (predefinito `h3`); l\'aspetto non cambia.'],
         ['className, ...', 'Classe CSS in più e gli altri attributi di `<div>`.'],
       ],
@@ -150,6 +152,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** Card azzurra con un bottone, come "Oggi" nella Dashboard. */
+export const InEvidenza: Story = {
+  tags: ['!dev'],
+  name: 'In evidenza (primary)',
+  render: () => (
+    <div style={{ width: 340, maxWidth: '100%' }}>
+      <Card tone="primary" icon={CalendarDays} title="Oggi" text="Giovedì 26 novembre · Da giustificare" actions={<Button iconRight={ArrowRight}>Giustifica oggi</Button>} />
+    </div>
+  ),
+};
 
 /** Intestazione con icona, sottotitolo e tutti i bottoni del piede. */
 export const Completa: Story = {

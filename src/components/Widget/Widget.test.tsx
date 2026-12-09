@@ -70,7 +70,7 @@ test('toni: neutral e warning', async () => {
   act(() => root!.render(<Widget tone="warning" icon={TrendingUp} value="1" title="T" description="x" />));
   const icon = host!.querySelector('.kp-widget__icon')!;
   expect(css(icon).backgroundColor).toBe('rgb(255, 243, 205)');
-  expect(css(icon).color).toBe('rgb(102, 77, 3)');
+  expect(css(icon).color).toBe('rgb(153, 116, 4)'); // yellow-700: l'icona è più chiara del testo (yellow-800)
 });
 
 test('larghezza minima di 320 px, qualunque sia il contenitore; si allunga con il contenuto invece di andare a capo', async () => {

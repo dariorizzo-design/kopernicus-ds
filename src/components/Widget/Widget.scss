@@ -69,3 +69,6 @@
   .kp-widget-#{$c} .kp-widget__icon { color: var(--kp-event-#{$c}-text); background-color: var(--kp-event-#{$c}-bg); }
 }
 .kp-widget-gray .kp-widget__icon { color: var(--bs-secondary-color); background-color: var(--bs-secondary-bg); }
+
+// l'icona gialla è un po' più chiara del testo (yellow-800 sembrava nero)
+.kp-widget-warning .kp-widget__icon, .kp-widget-yellow .kp-widget__icon { color: var(--kp-event-yellow-icon); }

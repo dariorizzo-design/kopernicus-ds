@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { AlertCircle, ArrowRight, CalendarDays, CheckCircle2, ChevronRight, CircleAlert, CircleCheck, CircleX, FilePen, ListChecks, Megaphone, type LucideIcon } from 'lucide-react';
+import { AlertCircle, ArrowRight, CalendarDays, CalendarRange, CheckCircle2, CircleAlert, CircleCheck, CircleX, FilePen, ListChecks, Megaphone, type LucideIcon } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Badge } from '@ds/components/Badge/Badge';
 import { Button } from '@ds/components/Button/Button';
+import { Card } from '@ds/components/Card/Card';
 import { ABSENCE_TYPES } from '@ds/components/AbsenceChip/absences';
+import { ListGroup, ListGroupItem } from '@ds/components/ListGroup/ListGroup';
 import { Modal } from '@ds/components/Modal/Modal';
 import { ABSENCES, COMMUNICATIONS, EXPENSES, HOLIDAYS, TODAY, type Communication } from '../data/mock';
 import { useRequests } from '../data/requests';
@@ -94,12 +96,11 @@ export function Dashboard() {
   const todayLabel = cap(fmt(TODAY, { weekday: 'long', day: 'numeric', month: 'long' }));
   const todayInner = (
     <>
-      <span className="dash-tile__label"><CalendarDays size={16} aria-hidden="true" />Oggi</span>
       <span className="dash__today-date">{todayLabel}</span>
       {todayToJustify
         ? <span className="dash__today-state">Da giustificare</span>
         : <span className="dash__today-state">{todayType ? ABSENCE_TYPES[todayType].label : 'Nessuna presenza registrata'}</span>}
-      {todayToJustify && <span className="dash__today-cta">Giustifica oggi<ArrowRight size={16} aria-hidden="true" /></span>}
+      {todayToJustify && <Button className="dash__today-cta" iconRight={ArrowRight} onClick={go('/cartellino', [TODAY])}>Giustifica oggi</Button>}
     </>
   );
 
@@ -107,15 +108,11 @@ export function Dashboard() {
     <div className="page">
       <PageHeader title="Dashboard" description="Il riepilogo di quello che ti riguarda." />
       <div className="dash">
-        {todayToJustify
-          ? <button type="button" className="dash-tile dash__today dash__today-link" onClick={go('/cartellino', [TODAY])}>{todayInner}</button>
-          : <div className="dash-tile dash__today">{todayInner}</div>}
+        <Card className="dash__today" tone="primary" icon={CalendarDays} title="Oggi">
+          {todayInner}
+        </Card>
 
-        <section className="dash-tile dash__week" aria-label="Questa settimana">
-          <div className="dash-tile__label dash__week-head">
-            <span>Questa settimana</span>
-            <span>{fmt(week[0], { day: 'numeric' })}–{fmt(week[6], { day: 'numeric', month: 'long' })}</span>
-          </div>
+        <Card className="dash__week" role="region" aria-label="Questa settimana" titleAs="h2" title="Questa settimana" icon={CalendarRange} headerAction={<span className="dash__week-range">{fmt(week[0], { day: 'numeric' })}–{fmt(week[6], { day: 'numeric', month: 'long' })}</span>}>
           <ul className="dash__days">
             {week.map(d => {
               const state = dayState(d);
@@ -136,11 +133,10 @@ export function Dashboard() {
             <li><StateIcon state="todo" />Da giustificare</li>
             <li><StateIcon state="ok" />Registrato</li>
           </ul>
-        </section>
+        </Card>
 
         <div className="dash__pair">
-        <section className="dash-tile dash__actions" aria-label="Cosa devi fare">
-          <h2 className="dash__title"><ListChecks size={16} aria-hidden="true" />Cosa devi fare</h2>
+        <Card className="dash__actions" role="region" aria-label="Cosa devi fare" titleAs="h2" title="Cosa devi fare" icon={ListChecks}>
           {actions.length === 0 ? (
             <div className="dash__empty">
               <span className="dash__empty-icon is-success" aria-hidden="true"><CheckCircle2 size={24} /></span>
@@ -148,28 +144,15 @@ export function Dashboard() {
               <p className="dash__empty-detail">Non hai niente da fare.</p>
             </div>
           ) : (
-            <ul className="dash__list">
+            <ListGroup flush label="Cosa devi fare">
               {actions.map(a => (
-                <li key={a.title}>
-                  <button type="button" className="dash__action" onClick={a.onClick}>
-                    <span className={`dash__action-icon is-${a.tone}`} aria-hidden="true"><a.icon size={18} /></span>
-                    <span className="dash__action-text">
-                      <span className="dash__action-title">{a.title}</span>
-                      <span className="dash__action-detail">{a.detail}</span>
-                    </span>
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </button>
-                </li>
+                <ListGroupItem key={a.title} icon={a.icon} iconTone={a.tone === 'secondary' ? 'neutral' : a.tone} title={a.title} description={a.detail} chevron onClick={a.onClick} />
               ))}
-            </ul>
+            </ListGroup>
           )}
-        </section>
+        </Card>
 
-        <section className="dash-tile dash__comms" aria-label="Comunicazioni">
-          <div className="dash__comms-head">
-            <h2 className="dash__title"><Megaphone size={16} aria-hidden="true" />Comunicazioni</h2>
-            {unread > 0 && <Badge color="primary">{unread === 1 ? '1 nuova' : `${unread} nuove`}</Badge>}
-          </div>
+        <Card className="dash__comms" role="region" aria-label="Comunicazioni" titleAs="h2" title="Comunicazioni" icon={Megaphone} headerAction={unread > 0 ? <Badge color="primary">{unread === 1 ? '1 nuova' : `${unread} nuove`}</Badge> : undefined}>
           {comms.length === 0 ? (
             <div className="dash__empty">
               <span className="dash__empty-icon" aria-hidden="true"><Megaphone size={24} /></span>
@@ -177,22 +160,13 @@ export function Dashboard() {
               <p className="dash__empty-detail">Qui trovi gli avvisi di Risorse umane.</p>
             </div>
           ) : (
-          <ul className="dash__list">
+          <ListGroup flush label="Comunicazioni">
             {comms.map(c => (
-              <li key={c.id}>
-                <button type="button" className="dash__comm" onClick={() => open(c)}>
-                  <span className={`dash__comm-dot${isUnread(c) ? ' is-unread' : ''}`} aria-hidden="true" />
-                  <span className="dash__comm-text">
-                    <span className="dash__comm-title">{isUnread(c) && <span className="visually-hidden">Da leggere: </span>}{c.title}</span>
-                    <span className="dash__comm-meta">Risorse umane · {fmt(c.date, { day: 'numeric', month: 'short' })}</span>
-                  </span>
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-              </li>
+              <ListGroupItem key={c.id} unread={Boolean(isUnread(c))} title={c.title} description={`Risorse umane · ${fmt(c.date, { day: 'numeric', month: 'short' })}`} chevron onClick={() => open(c)} />
             ))}
-          </ul>
+          </ListGroup>
           )}
-        </section>
+        </Card>
         </div>
 
       </div>

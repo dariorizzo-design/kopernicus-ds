@@ -120,3 +120,41 @@ test('colori in Dark: sfondo gray/900, titolo gray/300', async () => {
   // l'ultimo elemento: il mouse dei test precedenti può essere ancora sopra il primo (hover)
   expect([css(items(el)[2]).backgroundColor, css(items(el)[2].querySelector('.kp-list-group__title')!).color]).toEqual(['rgb(33, 37, 41)', 'rgb(222, 226, 230)']);
 });
+
+test('riga d\'azione: riquadro 32 px con raggio 8, icona gialla yellow-700, chevron a destra e hover come le altre righe', async () => {
+  const { CalendarX } = await import('lucide-react');
+  const el = await mount(
+    <ListGroup flush label="Azioni">
+      <ListGroupItem icon={CalendarX} iconTone="warning" title="Da giustificare" description="16 e 24" chevron onClick={() => {}} />
+    </ListGroup>,
+  );
+  const tile = el.querySelector<HTMLElement>('.kp-list-group__icon')!;
+  expect(css(tile).width).toBe('32px');
+  expect(css(tile).height).toBe('32px');
+  expect(css(tile).borderTopLeftRadius).toBe('8px');
+  const probe = document.createElement('span');
+  probe.style.color = 'var(--kp-color-yellow-700)';
+  el.appendChild(probe);
+  expect(css(tile).color).toBe(css(probe).color);
+  expect(el.querySelector('.kp-list-group__avatar')).toBeNull();
+  const chevron = el.querySelector<SVGElement>('.kp-list-group__chevron')!;
+  expect(chevron.getAttribute('aria-hidden')).toBe('true');
+  expect(chevron.getBoundingClientRect().right).toBeGreaterThan(tile.getBoundingClientRect().right);
+});
+
+test('unread: pallino blu 8 px prima del testo, con testo nascosto "Da leggere"; con false lascia lo spazio', async () => {
+  const el = await mount(
+    <ListGroup flush label="Comunicazioni">
+      <ListGroupItem unread title="A" description="x" chevron onClick={() => {}} />
+      <ListGroupItem unread={false} title="B" description="x" chevron onClick={() => {}} />
+    </ListGroup>,
+  );
+  const dots = [...el.querySelectorAll<HTMLElement>('.kp-list-group__dot')];
+  expect(dots).toHaveLength(2);
+  expect([css(dots[0]).width, css(dots[0]).height]).toEqual(['8px', '8px']);
+  expect(css(dots[0]).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+  expect(css(dots[1]).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  const titles = [...el.querySelectorAll<HTMLElement>('.kp-list-group__title')];
+  expect(titles[0].getBoundingClientRect().left).toBe(titles[1].getBoundingClientRect().left);
+  expect(el.querySelector('.visually-hidden')!.textContent).toBe('Da leggere: ');
+});

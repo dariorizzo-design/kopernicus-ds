@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { ListGroup, ListGroupItem } from './ListGroup';
+import { AlertTriangle, CalendarX, Receipt } from 'lucide-react';
 import { Avatar } from '../Avatar/Avatar';
 import { devDocs } from '../../storybook/devDocs';
 
@@ -83,6 +84,8 @@ const meta = {
       [
         ['ListGroup label', 'Nome della lista per gli screen reader, es. "Conversazioni".'],
         ['avatar', 'Di solito `<Avatar size="md" initials="GB" />` (taglia md, 40 px); con `status` mostra il pallino dello stato.'],
+        ['icon, iconTone, chevron', 'Riga d\'azione: icona Lucide su riquadro 32 px (neutral, warning, success, danger) al posto dell\'avatar, e chevron a destra.'],
+        ['unread', 'Pallino blu "da leggere" a sinistra (comunicazioni); con `false` lascia lo spazio, così i titoli restano allineati.'],
         ['badge, badgeLabel', 'Numero nel badge (con 0 non si mostra) e testo letto dopo il numero (predefinito "non letti").'],
         ['onClick', 'L\'elemento diventa un bottone: si raggiunge con Tab e ha hover e focus.'],
         ['href', 'L\'elemento diventa un link. Senza `onClick` né `href` è una riga di testo, senza hover né focus.'],
@@ -151,6 +154,32 @@ export const Chat: Story = {
       <ListGroupItem avatar={<Avatar size="md" initials="GB" status="online" />} title="Giulia Bianchi" description="Perfetto, ci sentiamo domani!" time="12:30" badge={3} onClick={() => {}} />
       <ListGroupItem avatar={<Avatar size="md" initials="MR" color="green" />} title="Marco Rossi" description="Ti ho inviato il file aggiornato" time="11:05" active onClick={() => {}} />
       <ListGroupItem avatar={<Avatar size="md" initials="TD" color="purple" />} title="Team Design" description="Laura: la review è confermata" time="Ieri" badge={12} onClick={() => {}} />
+    </ListGroup>
+  ),
+};
+
+/** Riga d'azione: icona su riquadro colorato e chevron, per elenchi come "Cosa devi fare". */
+export const RigheDAzione: Story = {
+  tags: ['!dev'],
+  name: 'Righe d\'azione',
+  parameters: { pseudo: { hover: ['.is-hover .kp-list-group__row:nth-child(2) .list-group-item-action'] } },
+  render: () => (
+    <ListGroup flush label="Cosa devi fare">
+      <ListGroupItem icon={CalendarX} iconTone="warning" title="2 giorni da giustificare" description="16 e 24 entro il 25 novembre" chevron onClick={() => {}} />
+      <ListGroupItem icon={AlertTriangle} iconTone="danger" title="1 richiesta rifiutata" description="Leggi il motivo e rimandala" chevron onClick={() => {}} />
+      <ListGroupItem icon={Receipt} title="1 nota spese in bozza" description="Completa e invia" chevron onClick={() => {}} />
+    </ListGroup>
+  ),
+};
+
+/** Comunicazioni: pallino blu sulle righe da leggere, spazio vuoto sulle altre. */
+export const Comunicazioni: Story = {
+  tags: ['!dev'],
+  render: () => (
+    <ListGroup flush label="Comunicazioni">
+      <ListGroupItem unread title="Chiusura aziendale per le feste" description="Risorse umane · 25 nov" chevron onClick={() => {}} />
+      <ListGroupItem unread title="Nuova polizza sanitaria dal 2027" description="Risorse umane · 20 nov" chevron onClick={() => {}} />
+      <ListGroupItem unread={false} title="Cena di Natale, 18 dicembre" description="Risorse umane · 12 nov" chevron onClick={() => {}} />
     </ListGroup>
   ),
 };

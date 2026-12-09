@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, MouseEventHandler, ReactNode } from 'react';
+import { ChevronRight, type LucideIcon } from 'lucide-react';
 import { NotificationBadge } from '../NotificationBadge/NotificationBadge';
 import './ListGroup.scss';
 
@@ -27,6 +28,8 @@ export function ListGroup({ flush = false, label, children, className, ...rest }
   );
 }
 
+export type ListGroupIconTone = 'neutral' | 'warning' | 'success' | 'danger';
+
 // Le prop Figma sono dichiarate per prime, nell'ordine del pannello Figma.
 export interface ListGroupItemProps {
   /** Titolo (Figma: Title). */
@@ -37,6 +40,14 @@ export interface ListGroupItemProps {
   time?: ReactNode;
   /** Avatar a sinistra: `<Avatar size="md" … />` (40 px, come in Figma; Figma: Show Avatar). */
   avatar?: ReactNode;
+  /** Icona su un riquadro colorato 32 px a sinistra, per le righe d'azione ("Cosa devi fare"). Al posto dell'avatar. */
+  icon?: LucideIcon;
+  /** Colore del riquadro dell'icona (predefinito neutral, grigio). */
+  iconTone?: ListGroupIconTone;
+  /** Pallino blu "da leggere" a sinistra (comunicazioni): `true` lo mostra, `false` lascia lo spazio vuoto così i titoli restano allineati. Senza la prop non c'è. */
+  unread?: boolean;
+  /** Chevron a destra, per dire che la riga apre qualcosa. Con `onClick` o `href`. */
+  chevron?: boolean;
   /** Numero nel badge rosso sotto l'ora, es. i messaggi non letti (Figma: Show Badge). Con 0 non si mostra. */
   badge?: number;
   /** Elemento selezionato, es. la conversazione aperta (Figma: State = active). Letto come "corrente". */
@@ -63,6 +74,10 @@ export function ListGroupItem({
   description,
   time,
   avatar,
+  icon: Icon,
+  iconTone = 'neutral',
+  chevron = false,
+  unread,
   badge,
   active = false,
   disabled = false,
@@ -82,9 +97,13 @@ export function ListGroupItem({
 
   const content = (
     <>
-      {avatar && <span className="kp-list-group__avatar">{avatar}</span>}
+      {Icon && (
+        <span className={`kp-list-group__icon kp-list-group__icon-${iconTone}`} aria-hidden="true"><Icon size={18} /></span>
+      )}
+      {unread !== undefined && <span className={`kp-list-group__dot${unread ? ' is-unread' : ''}`} aria-hidden="true" />}
+      {!Icon && avatar && <span className="kp-list-group__avatar">{avatar}</span>}
       <span className="kp-list-group__content">
-        <span className="kp-list-group__title">{title}</span>
+        <span className="kp-list-group__title">{unread && <span className="visually-hidden">Da leggere: </span>}{title}</span>
         {description && <span className="kp-list-group__description">{description}</span>}
       </span>
       {(time || (badge !== undefined && badge > 0)) && (
@@ -93,6 +112,7 @@ export function ListGroupItem({
           <NotificationBadge count={badge} label={badgeLabel} />
         </span>
       )}
+      {chevron && <ChevronRight className="kp-list-group__chevron" size={16} aria-hidden="true" />}
     </>
   );
 

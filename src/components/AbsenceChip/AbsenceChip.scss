@@ -41,12 +41,17 @@
   .kp-absence-chip.kp-absence-chip-#{$c}.kp-absence-chip-subtle { color: var(--kp-event-#{$c}-text); background-color: var(--kp-event-#{$c}-bg); }
   .kp-absence-chip.kp-absence-chip-#{$c}.kp-absence-chip-ghost { color: var(--kp-event-#{$c}-text); background-color: transparent; }
 }
+// L'icona gialla è un po' più chiara del testo (yellow-800 sembrava nero): event/yellow/icon
+.kp-absence-chip.kp-absence-chip-yellow .kp-absence-chip__icon { color: var(--kp-event-yellow-icon); }
 // Malattia: grigio, senza colore evento
 .kp-absence-chip.kp-absence-chip-gray.kp-absence-chip-subtle { color: var(--bs-secondary-color); background-color: var(--bs-secondary-bg); }
 .kp-absence-chip.kp-absence-chip-dashed { color: var(--bs-secondary-color); background-color: transparent; border-style: dashed; border-color: var(--bs-border-color); }
 .kp-absence-chip.kp-absence-chip-rejected { color: var(--bs-secondary-color); background-color: transparent; }
 .kp-absence-chip.kp-absence-chip-rejected .kp-absence-chip__title { text-decoration: line-through; }
 .kp-absence-chip.kp-absence-chip-rejected .kp-absence-chip__icon { color: var(--kp-event-red-text); }
+
+// Richiesta rifiutata in una colonna gialla: anche l'icona è gialla
+.kp-absence-chip-in-unjustified.kp-absence-chip.kp-absence-chip-rejected .kp-absence-chip__icon { color: var(--kp-event-yellow-icon); }
 
 // ---- Versione block (Figma: Attendance Block), la versione espansa del chip per le griglie orarie ----
 // Padding 8 sopra, 4 sotto, 8 ai lati; prende l'altezza del contenitore (48 px per ora); il testo va a capo, non si accorcia.

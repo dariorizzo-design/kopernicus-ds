@@ -185,6 +185,7 @@
   --bs-warning: var(--kp-color-yellow-500);
   --bs-warning-rgb: 255, 193, 7;
   --bs-warning-text-emphasis: var(--kp-color-yellow-800);
+  --bs-warning-icon: var(--kp-color-yellow-700);
   --bs-warning-bg-subtle: var(--kp-color-yellow-100);
   --bs-warning-border-subtle: var(--kp-color-yellow-300);
   --bs-danger: var(--kp-color-red-500);
@@ -256,6 +257,7 @@
   --bs-info-bg-subtle: var(--bs-secondary-bg-subtle);
   --bs-info-border-subtle: var(--bs-secondary-border-subtle);
   --bs-warning-text-emphasis: var(--kp-color-yellow-300);
+  --bs-warning-icon: var(--kp-color-yellow-300);
   --bs-warning-bg-subtle: var(--kp-color-yellow-900);
   --bs-warning-border-subtle: var(--kp-color-yellow-700);
   --bs-danger-text-emphasis: var(--kp-color-red-300);
@@ -350,7 +352,7 @@
   --kp-avatar-cyan-bg: var(--kp-cyan-bg-subtle);
   --kp-avatar-cyan-border: var(--kp-cyan-border-subtle);
   --kp-avatar-cyan-text: var(--kp-cyan-text-emphasis);
-  --kp-card-border-radius: var(--kp-border-radius-lg);
+  --kp-card-border-radius: var(--kp-border-radius-xl);
   --kp-modal-border-radius: var(--kp-border-radius-lg);
   --kp-alert-border-radius: var(--kp-border-radius-lg);
   --kp-pagination-border-radius: var(--kp-border-radius-lg);
@@ -378,6 +380,7 @@
   --kp-event-yellow-bg: var(--bs-warning-bg-subtle);
   --kp-event-yellow-border: var(--bs-warning-border-subtle);
   --kp-event-yellow-text: var(--bs-warning-text-emphasis);
+  --kp-event-yellow-icon: var(--bs-warning-icon); /* icona gialla: più chiara del testo (yellow-800 sembrava nero), 3:1 sul fondo giallo */
   --kp-event-yellow-solid: var(--bs-warning);
   --kp-event-yellow-hover: var(--kp-color-yellow-600);
   --kp-event-red-bg: var(--bs-danger-bg-subtle);
