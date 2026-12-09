@@ -46,9 +46,9 @@ function View(a: Args) {
   const actions = footer && (a.showIconButton || a.showButton1 || a.showButton2 || a.showButton3) && (
     <>
       {a.showIconButton && <IconButton icon={ArrowRight} label="Apri" color="secondary" variant="subtle" />}
-      {a.showButton1 && <Button>Button</Button>}
-      {a.showButton2 && <Button variant="subtle">Button</Button>}
-      {a.showButton3 && <Button color="danger">Button</Button>}
+      {a.showButton1 && <Button color="secondary" variant="subtle">Annulla</Button>}
+      {a.showButton2 && <Button>Conferma</Button>}
+      {a.showButton3 && <Button color="danger">Elimina</Button>}
     </>
   );
   return (
@@ -87,7 +87,7 @@ const meta = {
     infoText: 'Informative text',
     showIconButton: false,
     showButton1: true,
-    showButton2: false,
+    showButton2: true,
     showButton3: false,
   },
   argTypes: {
@@ -104,8 +104,8 @@ const meta = {
     showInfoText: { name: 'Show Info text', description: 'Testo informativo a sinistra.', control: 'boolean', table: footer },
     infoText: { name: 'Info text', description: 'Testo informativo.', control: 'text', table: footer },
     showIconButton: { name: 'Show Icon button', description: 'Icon Button prima dei bottoni.', control: 'boolean', table: footer },
-    showButton1: { name: 'Show Button 1', description: 'Bottone primary pieno.', control: 'boolean', table: footer },
-    showButton2: { name: 'Show Button 2', description: 'Bottone primary a contorno.', control: 'boolean', table: footer },
+    showButton1: { name: 'Show Button 1', description: 'Bottone secondario subtle ("Annulla"), come nel piede della Modal.', control: 'boolean', table: footer },
+    showButton2: { name: 'Show Button 2', description: 'Bottone primary pieno ("Conferma").', control: 'boolean', table: footer },
     showButton3: { name: 'Show Button 3', description: 'Bottone danger pieno.', control: 'boolean', table: footer },
   },
   render: args => (
@@ -130,7 +130,12 @@ const meta = {
   icon={CircleUser}
   text="Controlla i dati prima di inviare la richiesta."
   infoText="Ultima modifica: 12/10/2026"
-  actions={<Button onClick={salva}>Salva</Button>}
+  actions={(
+    <>
+      <Button color="secondary" variant="subtle" onClick={annulla}>Annulla</Button>
+      <Button onClick={salva}>Salva</Button>
+    </>
+  )}
 >
   <InputText label="Nome" />
 </Card>`,
@@ -167,7 +172,7 @@ export const InEvidenza: Story = {
 /** Intestazione con icona, sottotitolo e tutti i bottoni del piede. */
 export const Completa: Story = {
   tags: ['!dev'],
-  args: { showIcon: true, showSubtitle: true, showIconButton: true, showButton2: true, showButton3: true },
+  args: { showIcon: true, showSubtitle: true, showIconButton: true, showButton3: true },
 };
 
 /** Solo testo, senza intestazione né piede. */
@@ -197,6 +202,7 @@ export const TestStruttura: Story = {
     await expect(canvas.getByRole('heading', { level: 3, name: 'Card title' })).toBeVisible();
     await expect(canvas.getByRole('textbox', { name: 'Nome' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Apri' })).toBeVisible();
-    await expect(canvas.getByRole('button', { name: 'Button' })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Annulla' })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Conferma' })).toBeVisible();
   },
 };

@@ -4,7 +4,7 @@
 // - intestazione: padding 24 (16 sotto, verso il contenuto), nessuna linea; icona 16 px nel colore del testo, 8 px dal titolo;
 //   titolo h6 (16 px, medium); a destra, se c'è, headerAction (es. un Badge);
 // - contenuto: padding 24; sottotitolo (16 px medium, grigio secondario) e testo (16/24) a 8 px; altro contenuto a 24 px;
-// - piede: padding 16/24, bordo sopra; testo informativo small (14/21, grigio secondario) a sinistra,
+// - piede: padding 16/24, nessuna linea; testo informativo small (14/21, grigio secondario) a sinistra,
 //   bottoni a destra con 8 px tra l'uno e l'altro, 16 px tra testo e bottoni.
 // Tono primary: vedi in fondo.
 // Nessun overflow nascosto: i menu dei campi (Select, Date Picker) possono uscire dalla card.
@@ -78,7 +78,6 @@
   gap: var(--kp-spacer-3);
   align-items: center;
   padding: var(--kp-spacer-3) var(--kp-spacer-4);
-  border-top: var(--kp-border-width-default) solid var(--bs-border-color-translucent);
 }
 
 .kp-card .kp-card__info {
