@@ -17,6 +17,8 @@ export const EXPENSE_STATUS = {
   rejected: { label: 'Rifiutata', color: 'danger' },
 } as const satisfies Record<ExpenseStatus, { label: string; color: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' }>;
 
+const fmt = (iso: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
+
 /** Ricevuta di esempio (nel prototipo non c'è un file vero): "Scarica" ne genera una al volo. */
 const RECEIPT = 'ricevuta.pdf';
 function download() {
@@ -35,7 +37,9 @@ export function ExpenseDetailModal({ expense, onClose }: { expense: Expense; onC
   return (
     <Modal open title="Dettaglio nota spesa" size="md" onClose={onClose} footer={<Button variant="subtle" color="secondary" onClick={onClose}>Chiudi</Button>}>
       <form className="d-flex flex-column gap-3" onSubmit={e => e.preventDefault()}>
-        <div className="d-flex justify-content-end">
+        {/* Come nel dettaglio dei giustificativi: giorno di invio a sinistra (non c'è per una bozza), stato a destra */}
+        <div className="d-flex align-items-center justify-content-between gap-3">
+          {expense.sentOn ? <div className="small text-secondary">Inviata il {fmt(expense.sentOn)}</div> : <span />}
           <Badge color={status.color}>{status.label}</Badge>
         </div>
         <div className="justify-time">

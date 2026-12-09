@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CalendarClock, Plus } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@ds/components/Button/Button';
 import { EmployeeCalendar } from '@ds/components/EmployeeCalendar/EmployeeCalendar';
 import { SelectionBar } from '@ds/components/SelectionBar/SelectionBar';
@@ -19,18 +20,24 @@ const MONTH = new Intl.DateTimeFormat('it-IT', { month: 'long' }).format(new Dat
 /** Il mio cartellino: riepiloghi e calendario delle presenze del dipendente. */
 export function Cartellino() {
   const toast = useToast();
+  // Dalla Dashboard si arriva con i giorni da giustificare già scelti: la modale si apre subito (come dal widget "Da giustificare")
+  const location = useLocation();
+  const navigate = useNavigate();
+  const incoming = (location.state as { justifyDays?: string[] } | null)?.justifyDays;
   // Le assenze sono nello stato: inviando un giustificativo i giorni diventano richieste in attesa
   const [absences, setAbsences] = useState(ABSENCES);
   const s = summary(absences);
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(incoming ?? []);
   // Giorni scelti dal widget "da giustificare": si vedono scelti nel calendario, ma senza Selection Bar, e la scelta finisce con la modale
-  const [fromWidget, setFromWidget] = useState(false);
+  const [fromWidget, setFromWidget] = useState(Boolean(incoming));
   const [lastDay, setLastDay] = useState<string>();
   // Giorno già giustificato: se ne vede il dettaglio (modale Giustifica in sola lettura).
   const [detailDay, setDetailDay] = useState<string>();
   const detailItems = absences.filter(a => a.date === detailDay);
   // Modale Giustifica: si apre dalla Selection Bar con i giorni scelti
-  const [justifyDays, setJustifyDays] = useState<string[]>();
+  const [justifyDays, setJustifyDays] = useState<string[] | undefined>(incoming);
+  // Il messaggio della Dashboard si consuma: tornando indietro o ricaricando la modale non si riapre
+  useEffect(() => { if (incoming) navigate(location.pathname, { replace: true, state: null }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Intestazione: apre la modale Giustifica con un selettore di più date, vuoto (nessun giorno scelto da solo)
   const [pickOpen, setPickOpen] = useState(false);
   // Widget "da giustificare": si apre la modale con tutti i giorni da giustificare già scelti (si vedono scelti anche nel calendario)

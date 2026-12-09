@@ -50,8 +50,8 @@ export function NoteSpese() {
   const reimbursed = sum(reimbursedList);
 
   const save = (n: NewExpense, status: 'draft' | 'pending') => {
-    if (editing) setExpenses(list => list.map(e => (e.id === editing.id ? { ...e, ...n, status } : e)));
-    else setExpenses(list => [{ ...n, id: `N-${313 + list.length - EXPENSES.length}`, status }, ...list]);
+    if (editing) setExpenses(list => list.map(e => (e.id === editing.id ? { ...e, ...n, status, sentOn: status === 'pending' ? TODAY : e.sentOn } : e)));
+    else setExpenses(list => [{ ...n, id: `N-${313 + list.length - EXPENSES.length}`, status, sentOn: status === 'pending' ? TODAY : undefined }, ...list]);
     setCreating(false);
     setEditing(undefined);
     setYear(Number(n.date.slice(0, 4)));

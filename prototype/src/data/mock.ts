@@ -28,7 +28,7 @@ export const ABSENCES: Absence[] = [
   { date: '2026-11-24', type: 'daGiustificare' },
   { date: '2026-11-25', type: 'smart' },
   { date: '2026-11-25', type: 'permesso', hours: '15–18', status: 'pending' },
-  { date: '2026-11-26', type: 'sede' },
+  { date: '2026-11-26', type: 'daGiustificare' },
 ];
 
 export const HOLIDAYS = [
@@ -151,22 +151,36 @@ export interface Expense {
   refund?: number;
   /** Ricevuta (obbligatoria per inviare; una bozza può non averla ancora). */
   file?: File;
+  /** Giorno di invio; manca finché è una bozza. */
+  sentOn?: string;
   status: ExpenseStatus;
 }
 
 export const EXPENSES: Expense[] = [
-  { id: 'N-0312', date: '2026-11-24', description: 'Pranzo con il cliente, Trattoria Da Mario', category: 'pasti', project: 'PRJ-0142', amount: 42.5, status: 'pending' },
-  { id: 'N-0309', date: '2026-11-19', description: 'Autostrada Milano–Bologna', category: 'trasporti', project: 'PRJ-0187', amount: 18.3, status: 'approved' },
-  { id: 'N-0301', date: '2026-11-12', description: 'Hotel Centrale, 2 notti', category: 'hotel', project: 'PRJ-0142', amount: 210, status: 'reimbursed' },
-  { id: 'N-0298', date: '2026-11-05', description: 'Parcheggio stazione', category: 'parcheggio', amount: 12, status: 'rejected' },
+  { id: 'N-0312', date: '2026-11-24', description: 'Pranzo con il cliente, Trattoria Da Mario', category: 'pasti', project: 'PRJ-0142', amount: 42.5, sentOn: '2026-11-25', status: 'pending' },
+  { id: 'N-0309', date: '2026-11-19', description: 'Autostrada Milano–Bologna', category: 'trasporti', project: 'PRJ-0187', amount: 18.3, sentOn: '2026-11-20', status: 'approved' },
+  { id: 'N-0301', date: '2026-11-12', description: 'Hotel Centrale, 2 notti', category: 'hotel', project: 'PRJ-0142', amount: 210, sentOn: '2026-11-13', status: 'reimbursed' },
+  { id: 'N-0298', date: '2026-11-05', description: 'Parcheggio stazione', category: 'parcheggio', amount: 12, sentOn: '2026-11-06', status: 'rejected' },
   { id: 'N-0295', date: '2026-11-02', description: 'Carburante', category: 'carburante', project: 'PRJ-0187', amount: 65, status: 'draft' },
-  { id: 'N-0290', date: '2026-10-28', description: 'Taxi aeroporto', category: 'trasporti', amount: 38, status: 'reimbursed' },
-  { id: 'N-0284', date: '2026-10-21', description: 'Cena di lavoro', category: 'pasti', project: 'INT-0001', amount: 54.8, status: 'reimbursed' },
-  { id: 'N-0271', date: '2026-10-09', description: 'Treno Roma–Milano', category: 'trasporti', project: 'PRJ-0142', amount: 89, status: 'approved' },
-  { id: 'N-0266', date: '2026-10-02', description: 'Taxi a Londra', category: 'trasporti', amount: 45, currency: 'GBP', status: 'pending' },
-  { id: 'N-0240', date: '2026-09-05', description: 'Cena a New York', category: 'pasti', project: 'PRJ-0142', amount: 60, currency: 'USD', refund: 55.2, status: 'reimbursed' },
-  { id: 'N-0188', date: '2025-12-11', description: 'Cena con il team', category: 'pasti', project: 'INT-0001', amount: 96.4, status: 'reimbursed' },
-  { id: 'N-0171', date: '2025-10-23', description: 'Hotel a Torino, 1 notte', category: 'hotel', project: 'PRJ-0142', amount: 128, status: 'reimbursed' },
-  { id: 'N-0150', date: '2025-07-08', description: 'Biglietto aereo Milano–Parigi', category: 'trasporti', amount: 142, status: 'reimbursed' },
-  { id: 'N-0250', date: '2026-09-18', description: 'Materiale per workshop', category: 'altro', project: 'INT-0001', amount: 76.2, status: 'reimbursed' },
+  { id: 'N-0290', date: '2026-10-28', description: 'Taxi aeroporto', category: 'trasporti', amount: 38, sentOn: '2026-10-29', status: 'reimbursed' },
+  { id: 'N-0284', date: '2026-10-21', description: 'Cena di lavoro', category: 'pasti', project: 'INT-0001', amount: 54.8, sentOn: '2026-10-22', status: 'reimbursed' },
+  { id: 'N-0271', date: '2026-10-09', description: 'Treno Roma–Milano', category: 'trasporti', project: 'PRJ-0142', amount: 89, sentOn: '2026-10-12', status: 'approved' },
+  { id: 'N-0266', date: '2026-10-02', description: 'Taxi a Londra', category: 'trasporti', amount: 45, currency: 'GBP', sentOn: '2026-10-03', status: 'pending' },
+  { id: 'N-0240', date: '2026-09-05', description: 'Cena a New York', category: 'pasti', project: 'PRJ-0142', amount: 60, currency: 'USD', refund: 55.2, sentOn: '2026-09-07', status: 'reimbursed' },
+  { id: 'N-0188', date: '2025-12-11', description: 'Cena con il team', category: 'pasti', project: 'INT-0001', amount: 96.4, sentOn: '2025-12-12', status: 'reimbursed' },
+  { id: 'N-0171', date: '2025-10-23', description: 'Hotel a Torino, 1 notte', category: 'hotel', project: 'PRJ-0142', amount: 128, sentOn: '2025-10-24', status: 'reimbursed' },
+  { id: 'N-0150', date: '2025-07-08', description: 'Biglietto aereo Milano–Parigi', category: 'trasporti', amount: 142, sentOn: '2025-07-09', status: 'reimbursed' },
+  { id: 'N-0250', date: '2026-09-18', description: 'Materiale per workshop', category: 'altro', project: 'INT-0001', amount: 76.2, sentOn: '2026-09-21', status: 'reimbursed' },
 ];
+
+/** Comunicazione dell'HR ai dipendenti (dati finti). */
+export interface Communication { id: string; title: string; body: string; date: string; unread?: boolean }
+export const COMMUNICATIONS: Communication[] = [
+  { id: 'C-31', title: 'Chiusura aziendale per le feste', date: '2026-11-25', unread: true, body: "Gli uffici resteranno chiusi dal 24 dicembre al 1° gennaio. Per quei giorni non serve inviare nessuna richiesta di ferie: la chiusura è già nel calendario e viene scalata dal monte ore collettivo. Per qualsiasi dubbio scrivi alle Risorse umane." },
+  { id: 'C-30', title: 'Nuova polizza sanitaria dal 2027', date: '2026-11-20', unread: true, body: "Dal 1° gennaio 2027 cambia il fornitore della polizza sanitaria integrativa. Le coperture restano le stesse e le nuove tessere arriveranno entro dicembre. Il riepilogo completo è disponibile nella sezione Documenti." },
+  { id: 'C-28', title: 'Cena di Natale, 18 dicembre', date: '2026-11-12', body: "Ci vediamo giovedì 18 dicembre alle 20:00 per la cena di Natale aziendale. Conferma la tua presenza entro il 5 dicembre rispondendo a questa comunicazione." },
+];
+
+/** Posizione e meteo: dati finti, da sostituire con un servizio (geolocalizzazione e previsioni). */
+export interface Weather { city: string; temperature: number; min: number; max: number; condition: 'sereno' | 'nuvoloso' | 'pioggia'; label: string }
+export const WEATHER: Weather = { city: 'Roma', temperature: 14, min: 9, max: 16, condition: 'nuvoloso', label: 'Parzialmente nuvoloso' };
