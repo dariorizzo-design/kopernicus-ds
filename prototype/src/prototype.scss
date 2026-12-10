@@ -149,12 +149,6 @@ html[data-bs-theme="dark"] .dash__day-name { font-size: var(--kp-font-size-sm); 
 // Calendario delle presenze: 8 px tra l'intestazione e i giorni della settimana (nel DS sono 16)
 .page__calendar .kp-emp-cal.kp-emp-cal-fit { gap: var(--kp-spacer-2); }
 
-// PROVA dark mode: chip e icone verde (teal) e viola un po' più chiari, a metà tra -900 e -800. Gli altri colori restano com'erano.
-html[data-bs-theme="dark"] {
-  --kp-event-teal-bg: #093c2b;
-  --kp-event-purple-bg: #211340;
-}
-
 // PROVA card "Oggi": 4 px tra la data e "Da giustificare" (il gap del DS, 24, vinceva sul nostro) e data in bianco in dark mode.
 .card.dash__today .kp-card__body { gap: var(--kp-spacer-1); }
 html[data-bs-theme="dark"] .dash__today-date { color: var(--bs-emphasis-color); }

@@ -1,0 +1,10 @@
+/* Valori scelti nel DS che non sono (ancora) nelle variabili di Figma.
+ * tokens.css è generato da Figma e non va modificato a mano: i ritocchi stanno qui, caricati dopo di lui.
+ * Quando Figma verrà aggiornato, si toglie la regola da qui. */
+
+/* Chip e icone verde (teal) e viola in dark mode: fondo a metà tra -900 e -800 (prima -900, quasi nero). Il testo resta -300.
+ * Solo i token event/*: gli avatar (--kp-avatar-*) e gli altri colori non cambiano. */
+[data-bs-theme="dark"] {
+  --kp-event-teal-bg: #093c2b;
+  --kp-event-purple-bg: #211340;
+}
