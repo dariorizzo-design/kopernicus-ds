@@ -33,3 +33,4 @@ coverage
 # Build per la pubblicazione online
 site
 prototype/dist
+*.zip
