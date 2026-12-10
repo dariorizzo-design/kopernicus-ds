@@ -24,6 +24,8 @@
   }
 }
 
+.kp-table.kp-table-sticky .kp-table__scroll { overflow: visible; } // sticky si aggancia alla pagina, non a un contenitore che scorre
+
 .kp-table .kp-table__table {
   width: 100%;
   border-collapse: collapse;
@@ -115,4 +117,12 @@
 .kp-table .kp-table__footer {
   display: flex;
   justify-content: flex-end;
+}
+
+// Intestazione ferma (stickyHeader): resta agganciata in alto, con una linea sotto per staccarla dalle righe che scorrono.
+.kp-table.kp-table-sticky .kp-table__table thead th {
+  position: sticky;
+  top: var(--kp-table-sticky-top, 0);
+  z-index: 2;
+  box-shadow: inset 0 -1px 0 var(--bs-border-color);
 }

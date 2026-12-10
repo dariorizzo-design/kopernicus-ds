@@ -138,3 +138,6 @@
 .dash__empty-title { margin: 0; font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); }
 .dash__empty-detail { margin: 0; font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
 
+
+// Tabelle con l'intestazione ferma (stickyHeader del DS): si aggancia sotto la barra in alto (64 px). Sul telefono la barra non c'è.
+@media (max-width: 767.98px) { .kp-table.kp-table-sticky { --kp-table-sticky-top: 0px !important; } }

@@ -94,6 +94,13 @@ export interface TableProps<T> {
   /** Lingua per numeri, importi e confronti (predefinita italiano) e simbolo della valuta (predefinito €). */
   locale?: string;
   currency?: string;
+  /**
+   * Intestazione ferma: quando la pagina scorre in verticale i titoli restano in vista, agganciati in alto.
+   * Con l'intestazione ferma la tabella non scorre in orizzontale: le colonne devono stare nello spazio.
+   */
+  stickyHeader?: boolean;
+  /** Distanza dall'alto a cui si ferma l'intestazione (lunghezza CSS, predefinita 0): serve se sopra c'è una barra fissa, per esempio `64px`. */
+  stickyTop?: string;
   className?: string;
 }
 
@@ -134,6 +141,8 @@ export function Table<T>({
   emptyText = 'Nessun risultato',
   locale = 'it-IT',
   currency = '€',
+  stickyHeader = false,
+  stickyTop,
   className,
 }: TableProps<T>) {
   const serverMode = total !== undefined;
@@ -246,7 +255,10 @@ export function Table<T>({
   }, []);
 
   return (
-    <div className={['kp-table', className].filter(Boolean).join(' ')}>
+    <div
+      className={['kp-table', stickyHeader && 'kp-table-sticky', className].filter(Boolean).join(' ')}
+      style={stickyHeader && stickyTop ? ({ '--kp-table-sticky-top': stickyTop } as React.CSSProperties) : undefined}
+    >
       <div
         ref={scrollRef}
         className="kp-table__scroll"

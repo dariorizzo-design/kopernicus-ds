@@ -97,7 +97,7 @@ export function Giustificativi() {
           <Button iconLeft={Plus} onClick={() => setCreating(true)}>Nuovo giustificativo</Button>
         </div>
       </div>
-      <Table caption="Richieste" columns={columns} rows={rows} defaultSort={{ key: 'sentOn', direction: 'descending' }} defaultPageSize={10} showPagination={rows.length > 0} onRowClick={setDetail} emptyText={emptyMessage({
+      <Table stickyHeader stickyTop="64px" caption="Richieste" columns={columns} rows={rows} defaultSort={{ key: 'sentOn', direction: 'descending' }} defaultPageSize={10} showPagination={rows.length > 0} onRowClick={setDetail} emptyText={emptyMessage({
         query, year, yearEmpty: inYear.length === 0, tab: tab === 'all' ? undefined : tab, none: 'Nessuna richiesta',
         perTab: { pending: 'Nessuna richiesta in attesa', approved: 'Nessuna richiesta approvata', rejected: 'Nessuna richiesta rifiutata' },
         within: { pending: 'tra le richieste in attesa', approved: 'tra le richieste approvate', rejected: 'tra le richieste rifiutate' },

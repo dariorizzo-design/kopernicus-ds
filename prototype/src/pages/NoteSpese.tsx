@@ -138,7 +138,7 @@ export function NoteSpese() {
           <Button iconLeft={Plus} onClick={() => setCreating(true)}>Nuova nota spesa</Button>
         </div>
       </div>
-      <Table caption="Note spese" columns={columns} rows={rows} defaultSort={{ key: 'date', direction: 'descending' }} defaultPageSize={10} showPagination={rows.length > 0} onRowClick={open} emptyText={emptyMessage({
+      <Table stickyHeader stickyTop="64px" caption="Note spese" columns={columns} rows={rows} defaultSort={{ key: 'date', direction: 'descending' }} defaultPageSize={10} showPagination={rows.length > 0} onRowClick={open} emptyText={emptyMessage({
         query, year, yearEmpty: inYear.length === 0, tab: tab === 'all' ? undefined : tab, none: 'Nessuna nota spesa',
         perTab: { draft: 'Nessuna bozza', pending: 'Nessuna nota spesa in attesa', approved: 'Nessuna nota spesa approvata', reimbursed: 'Nessuna nota spesa rimborsata', rejected: 'Nessuna nota spesa rifiutata' },
         within: { draft: 'tra le bozze', pending: 'tra le note in attesa', approved: 'tra le note approvate', reimbursed: 'tra le note rimborsate', rejected: 'tra le note rifiutate' },

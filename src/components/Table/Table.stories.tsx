@@ -69,6 +69,7 @@ interface Args {
   showPagination: boolean;
   showCheckbox: boolean;
   showSort: boolean;
+  stickyHeader: boolean;
   columns: number;
   rows: number;
 }
@@ -81,6 +82,7 @@ const meta = {
     showPagination: true,
     showCheckbox: true,
     showSort: true,
+    stickyHeader: false,
     columns: 6,
     rows: 10,
   },
@@ -88,10 +90,11 @@ const meta = {
     showPagination: { name: 'Show Pagination', description: 'Paginazione sotto la tabella, a destra.', control: 'boolean' },
     showCheckbox: { name: 'Show Checkbox', description: 'Colonna di checkbox per scegliere le righe (Table Column Type = checkbox).', control: 'boolean' },
     showSort: { name: 'Show Sort', description: 'Titoli delle colonne ordinabili, con l\'icona di ordinamento.', control: 'boolean' },
+    stickyHeader: { name: 'Sticky Header', description: 'Intestazione ferma: i titoli restano in alto quando la pagina scorre. Senza scroll orizzontale.', control: 'boolean' },
     columns: { name: 'Columns', description: `Numero di colonne dei dati di esempio (da ${MIN_COLUMNS} a ${MAX_COLUMNS}, Azioni sempre in fondo; la checkbox non conta). Con molte colonne la tabella scorre in orizzontale.`, control: { type: 'range', min: MIN_COLUMNS, max: MAX_COLUMNS, step: 1 } },
     rows: { name: 'Rows', description: 'Numero di righe dei dati di esempio.', control: { type: 'number', min: 0, max: 200 } },
   },
-  render: ({ showPagination, showCheckbox, showSort, columns: columnCount, rows }) => (
+  render: ({ showPagination, showCheckbox, showSort, stickyHeader, columns: columnCount, rows }) => (
     <Table
       key={`${rows}-${showPagination}`}
       caption="Tabella di esempio"
@@ -99,6 +102,7 @@ const meta = {
       rows={makeRows(rows)}
       selectable={showCheckbox}
       showPagination={showPagination}
+      stickyHeader={stickyHeader}
       defaultPageSize={10}
     />
   ),
@@ -124,6 +128,7 @@ const meta = {
         ['sort, defaultSort, onSortChange', 'Ordinamento `{ key, direction: "ascending" | "descending" }`. Il click sul titolo ordina in modo crescente, il secondo decrescente.'],
         ['total', 'Dati dal server: con `total` le righe sono già la pagina da mostrare; la tabella segnala ordine e pagina con `onSortChange` e `onPageChange`.'],
         ['page, pageSize, pageSizeOptions, onPageChange, onPageSizeChange', 'Come nella Pagination.'],
+        ['stickyHeader, stickyTop', 'Intestazione ferma quando la pagina scorre; `stickyTop` è la distanza dall\'alto (per esempio `64px` sotto una barra fissa). Senza scroll orizzontale.'],
         ['emptyText, locale, currency', 'Testo senza righe (predefinito "Nessun risultato"), lingua (it-IT) e simbolo della valuta (€).'],
       ],
       `<Table
@@ -185,6 +190,12 @@ export const MolteColonne: Story = {
   tags: ['!dev'],
   name: 'Molte colonne',
   args: { columns: MAX_COLUMNS, rows: 5, showPagination: false },
+};
+
+export const IntestazioneFerma: Story = {
+  tags: ['!dev'],
+  name: 'Intestazione ferma',
+  args: { stickyHeader: true, rows: 40, showPagination: false, columns: 4, showCheckbox: false },
 };
 
 export const Vuota: Story = {

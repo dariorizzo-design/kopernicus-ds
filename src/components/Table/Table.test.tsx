@@ -138,3 +138,17 @@ test('senza onRowClick le righe non sono cliccabili né focalizzabili', async ()
   expect(tr.getAttribute('tabindex')).toBeNull();
   expect(getComputedStyle(tr).cursor).not.toBe('pointer');
 });
+
+test('intestazione ferma: i titoli si agganciano in alto (con la distanza data) e la tabella non scorre di lato', async () => {
+  const el = await mount(<Table caption="T" columns={COLS} rows={ROWS} stickyHeader stickyTop="64px" defaultPageSize={5} />);
+  const th = el.querySelector<HTMLElement>('thead th')!;
+  expect(getComputedStyle(th).position).toBe('sticky');
+  expect(getComputedStyle(th).top).toBe('64px');
+  expect(getComputedStyle(el.querySelector('.kp-table__scroll')!).overflowX).toBe('visible');
+});
+
+test('senza stickyHeader i titoli non sono agganciati e la tabella può scorrere di lato', async () => {
+  const el = await mount(<Table caption="T" columns={COLS} rows={ROWS} defaultPageSize={5} />);
+  expect(getComputedStyle(el.querySelector('thead th')!).position).not.toBe('sticky');
+  expect(getComputedStyle(el.querySelector('.kp-table__scroll')!).overflowX).toBe('auto');
+});
