@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './layout/AppShell';
 import { Cartellino } from './pages/Cartellino';
 import { Profilo } from './pages/Profilo';
+import { Preferenze } from './pages/Preferenze';
 import { Calendar, Chat, Dotazioni, CentroAssistenza } from './pages/Segnaposto';
 import { Dashboard } from './pages/Dashboard';
 import { Giustificativi } from './pages/Giustificativi';
@@ -22,6 +23,7 @@ export function App() {
         <Route path="/giustificativi" element={<Giustificativi />} />
         <Route path="/note-spese" element={<NoteSpese />} />
         <Route path="/profilo" element={<Profilo />} />
+        <Route path="/preferenze" element={<Preferenze />} />
         <Route path="*" element={<Navigate to="/cartellino" replace />} />
       </Route>
     </Routes>

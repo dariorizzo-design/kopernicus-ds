@@ -10,7 +10,7 @@ import { UserMenu } from './UserMenu';
 import { useShell } from './useShell';
 
 /**
- * Struttura comune a tutte le pagine: menu laterale (desktop e tablet) oppure Tab Bar (telefono), più la zona principale.
+ * Struttura comune a tutte le pagine: menu laterale (desktop e tablet) oppure Tab Bar (telefono), più la zona principale. Su desktop e tablet in alto c'è una barra con la persona a destra.
  * Le voci sono link veri (`href`) e il click cambia pagina senza ricaricare.
  */
 export function AppShell() {
@@ -33,7 +33,7 @@ export function AppShell() {
     <div className={['app', shell !== 'mobile' && 'app-with-menu', shell !== 'mobile' && collapsed && 'app-menu-collapsed'].filter(Boolean).join(' ')}>
       {shell !== 'mobile' && (
         <div className="app__menu">
-          <SideMenu collapsed={collapsed} onCollapsedChange={setCollapsed} footer={<UserMenu onProfile={() => navigate('/profilo')} />}>
+          <SideMenu collapsed={collapsed} onCollapsedChange={setCollapsed}>
             <MenuItem icon={DASHBOARD.icon} label={DASHBOARD.label} href={DASHBOARD.path} active={isActive(DASHBOARD.path)} onClick={go(DASHBOARD.path)} />
             {BEFORE_GROUP.map(entry)}
             <MenuItem
@@ -53,9 +53,16 @@ export function AppShell() {
         </div>
       )}
 
-      <main className="app__main">
-        <Outlet context={{ shell }} />
-      </main>
+      <div className="app__body">
+        {shell !== 'mobile' && (
+          <header className="app__topbar">
+            <UserMenu onProfile={() => navigate('/profilo')} onPreferences={() => navigate('/preferenze')} />
+          </header>
+        )}
+        <main className="app__main">
+          <Outlet context={{ shell }} />
+        </main>
+      </div>
 
       {shell === 'mobile' && (
         <div className="app__tabbar">
