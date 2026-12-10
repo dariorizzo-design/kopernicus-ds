@@ -30,10 +30,10 @@ function workWeek(today: string): string[] {
 const isWeekend = (day: string) => [0, 6].includes(date(day).getDay());
 
 type DayState = 'todo' | 'ok' | 'none';
-const STATE_LABEL: Record<DayState, string> = { todo: 'Da giustificare', ok: 'Registrato', none: '' };
+const STATE_LABEL: Record<DayState, string> = { todo: 'Da giustificare', ok: 'Giustificato', none: '' };
 
 /**
- * Stato di un giorno nella striscia: "da giustificare" (anche una richiesta rifiutata, perché c'è qualcosa da fare) o "registrato" (anche una
+ * Stato di un giorno nella striscia: "da giustificare" (anche una richiesta rifiutata, perché c'è qualcosa da fare) o "giustificato" (anche una
  * richiesta in attesa: da parte tua non c'è altro da fare). Anche un giorno lavorativo passato senza nessuna voce è da giustificare; un giorno
  * futuro, oggi senza voci, il weekend e le festività non hanno stato.
  */
@@ -122,10 +122,10 @@ export function Dashboard() {
               const toJustify = state === 'todo';
               return (
                 <li key={d}>
-                  <button type="button" className={`dash__day${state === 'todo' ? ' is-todo' : ''}${d === TODAY ? ' is-today' : ''}${isWeekend(d) ? ' is-weekend' : ''}`} aria-label={label} aria-current={d === TODAY ? 'date' : undefined} onClick={toJustify ? go('/cartellino', [d]) : go('/cartellino')}>
+                  <button type="button" className={`dash__day${state === 'todo' && d !== TODAY ? ' is-todo' : ''}${d === TODAY ? ' is-today' : ''}${isWeekend(d) ? ' is-weekend' : ''}`} aria-label={label} aria-current={d === TODAY ? 'date' : undefined} onClick={toJustify ? go('/cartellino', [d]) : go('/cartellino')}>
                     <span className="dash__day-name">{fmt(d, { weekday: 'short' }).replace('.', '')}</span>
                     <span className="dash__day-num">{fmt(d, { day: 'numeric' })}</span>
-                    <span className="dash__day-icon">{state !== 'none' && <StateIcon state={state} />}</span>
+                    <span className="dash__day-icon">{state !== 'none' && !(state === 'todo' && d === TODAY) && <StateIcon state={state} />}</span>
                   </button>
                 </li>
               );
@@ -133,7 +133,7 @@ export function Dashboard() {
           </ul>
           <ul className="dash__legend" aria-hidden="true">
             <li><StateIcon state="todo" />Da giustificare</li>
-            <li><StateIcon state="ok" />Registrato</li>
+            <li><StateIcon state="ok" />Giustificato</li>
           </ul>
         </Card>
         </div>

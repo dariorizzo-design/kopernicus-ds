@@ -144,15 +144,14 @@ export const balanceLeft = (b: YearBalance) => b.carry + b.accrued - b.used;
 export type ExpenseStatus = 'draft' | 'pending' | 'approved' | 'reimbursed' | 'rejected';
 
 /** Categorie di spesa (provvisorie, da confermare), con icona e colore (il colore acceso delle presenze). */
-export interface ExpenseCategory { value: string; label: string; icon: LucideIcon; iconColor: string }
-const solid = (color: string) => `var(--kp-event-${color}-solid)`;
+export interface ExpenseCategory { value: string; label: string; icon: LucideIcon }
 export const EXPENSE_CATEGORIES: ExpenseCategory[] = [
-  { value: 'pasti', label: 'Pasti', icon: Utensils, iconColor: solid('orange') },
-  { value: 'trasporti', label: 'Trasporti', icon: Train, iconColor: solid('blue') },
-  { value: 'carburante', label: 'Carburante', icon: Fuel, iconColor: solid('purple') },
-  { value: 'hotel', label: 'Hotel', icon: BedDouble, iconColor: solid('teal') },
-  { value: 'parcheggio', label: 'Parcheggio', icon: ParkingCircle, iconColor: solid('pink') },
-  { value: 'altro', label: 'Altro', icon: Receipt, iconColor: 'var(--bs-secondary)' },
+  { value: 'pasti', label: 'Pasti', icon: Utensils },
+  { value: 'trasporti', label: 'Trasporti', icon: Train },
+  { value: 'carburante', label: 'Carburante', icon: Fuel },
+  { value: 'hotel', label: 'Hotel', icon: BedDouble },
+  { value: 'parcheggio', label: 'Parcheggio', icon: ParkingCircle },
+  { value: 'altro', label: 'Altro', icon: Receipt },
 ];
 
 /** Nota spesa: una spesa con la sua ricevuta (dati finti). */

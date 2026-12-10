@@ -66,7 +66,7 @@ export function Cartellino() {
   return (
     <>
     <div className="page">
-      <PageHeader title="Il mio cartellino" description="Le tue presenze e le giornate da giustificare." />
+      <PageHeader title="Presenze" />
       <section className="row gy-3 gy-lg-4" aria-label="Riepilogo">
         <div className="col-auto"><Widget tone="yellow" icon={CalendarClock} title="Da giustificare" description={`nel mese di ${MONTH}`} value={s.toJustify} unit="gg" onClick={justifyToDo} /></div>
         <div className="col-auto"><BalanceWidget kind="rol" /></div>

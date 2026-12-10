@@ -26,9 +26,9 @@
 @media (min-width: 992px) {
   .app__main { padding-right: var(--kp-spacer-4); padding-left: var(--kp-spacer-4); }
 }
-// Schermi grandi (da 1400 px di finestra, menu compreso): 24 px sotto la barra in alto e 40 px in fondo; i lati restano a 24 px
+// Schermi grandi (da 1400 px di finestra, menu compreso): 24 px sotto la barra in alto e 24 px in fondo (come i lati)
 @media (min-width: 1400px) {
-  .app__main { padding-top: var(--kp-spacer-4); padding-bottom: 40px; }
+  .app__main { padding-top: var(--kp-spacer-4); padding-bottom: var(--kp-spacer-4); }
 }
 .app__tabbar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 10; }
 
@@ -120,10 +120,10 @@
 .dash__day:hover { background-image: linear-gradient(var(--kp-hover-bg), var(--kp-hover-bg)); } // come l'hover del calendario: un velo sopra lo sfondo, qualunque sia
 // Da giustificare: fondo giallo come la cella del calendario (event/yellow/bg)
 .dash__day.is-todo { background-color: var(--kp-event-yellow-bg); } // solo il colore: il velo dell'hover (background-image) deve restare
+.dash__day.is-today { border-color: var(--bs-primary); }
 .dash__day:focus-visible { outline: 2px solid var(--kp-focus-ring-color); outline-offset: 2px; }
 .dash__day.is-weekend .dash__day-num { color: var(--bs-secondary-color); font-weight: var(--kp-font-weight-normal, 400); }
-.dash__day.is-today { border-color: var(--bs-primary); }
-.dash__day-name { font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); text-transform: capitalize; }
+html[data-bs-theme="dark"] .dash__day-name { font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); text-transform: capitalize; }
 .dash__day-num { font-size: var(--kp-font-size-h5); font-weight: var(--kp-font-weight-medium); line-height: 1.2; }
 .dash__legend { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); margin-top: var(--kp-spacer-3); font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
 .dash__legend li { display: flex; gap: var(--kp-spacer-1); align-items: center; }
@@ -141,3 +141,24 @@
 
 // Tabelle con l'intestazione ferma (stickyHeader del DS): si aggancia sotto la barra in alto (64 px). Sul telefono la barra non c'è.
 @media (max-width: 767.98px) { .kp-table.kp-table-sticky { --kp-table-sticky-top: 0px !important; } }
+
+// Calendario delle presenze: sta nell'altezza della finestra (niente scroll del calendario). Tessere con 8 px di padding su tutti i lati;
+// quando i chip non entrano si vedono quanti ci stanno e il resto diventa "+N altri".
+.page__calendar .kp-emp-cal.kp-emp-cal-fit .kp-day-tile-tile { padding-block: var(--kp-spacer-2); }
+
+// Calendario delle presenze: 8 px tra l'intestazione e i giorni della settimana (nel DS sono 16)
+.page__calendar .kp-emp-cal.kp-emp-cal-fit { gap: var(--kp-spacer-2); }
+
+// PROVA dark mode: chip e icone verde (teal) e viola un po' più chiari, a metà tra -900 e -800. Gli altri colori restano com'erano.
+html[data-bs-theme="dark"] {
+  --kp-event-teal-bg: #093c2b;
+  --kp-event-purple-bg: #211340;
+}
+
+// PROVA card "Oggi": 4 px tra la data e "Da giustificare" (il gap del DS, 24, vinceva sul nostro) e data in bianco in dark mode.
+.card.dash__today .kp-card__body { gap: var(--kp-spacer-1); }
+html[data-bs-theme="dark"] .dash__today-date { color: var(--bs-emphasis-color); }
+
+// Oggi è ancora da giustificare ma non è in giallo: ingiallisce solo da mezzanotte, quando diventa un giorno passato.
+.page__calendar .kp-day-tile.kp-day-tile-unjustified.kp-day-tile-tile:has(.kp-day-tile__num-today) { background-color: transparent; }
+

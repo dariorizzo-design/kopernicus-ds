@@ -14,6 +14,8 @@
   // Anche la seconda riga della richiesta rifiutata si nasconde (resta per gli screen reader e nel tooltip)
   .kp-emp-cal .kp-absence-chip__detail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .kp-emp-cal .kp-absence-chip { justify-content: center; padding: 2px; }
+  // L'orario a destra ("10–12") ha interlinea 14 px come l'icona: il chip resta alto 20 px, come quelli senza orario (con l'interlinea 1,5 sarebbe 27)
+  .kp-emp-cal .kp-absence-chip__trailing { line-height: 14px; }
 }
 
 

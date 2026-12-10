@@ -123,7 +123,6 @@ export function ExpenseModal({ open, onClose, onSubmit, initial, onDelete }: { o
               placeholder="Scegli la categoria"
               options={EXPENSE_CATEGORIES}
               icon={EXPENSE_CATEGORIES.find(c => c.value === category)?.icon}
-              iconColor={EXPENSE_CATEGORIES.find(c => c.value === category)?.iconColor}
               value={category}
               onChange={v => { setCategory(v); setErrors(x => ({ ...x, category: undefined })); }}
               validation={errors.category ? 'invalid' : undefined}

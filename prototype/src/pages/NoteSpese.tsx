@@ -84,7 +84,7 @@ export function NoteSpese() {
         const Icon = c.icon;
         return (
           <span className="d-inline-flex align-items-center gap-2">
-            <Icon size={16} color={c.iconColor} aria-hidden="true" />
+            <Icon size={16} aria-hidden="true" />
             {c.label}
           </span>
         );
@@ -124,7 +124,6 @@ export function NoteSpese() {
           onChange={v => setTab(v as 'all' | ExpenseStatus)}
           items={[
             { value: 'all', label: `Tutte (${count('all')})` },
-            { value: 'draft', label: `Bozze (${count('draft')})` },
             { value: 'pending', label: `In attesa (${count('pending')})` },
             { value: 'approved', label: `Approvate (${count('approved')})` },
             { value: 'reimbursed', label: `Rimborsate (${count('reimbursed')})` },
@@ -140,8 +139,8 @@ export function NoteSpese() {
       </div>
       <Table stickyHeader stickyTop="64px" caption="Note spese" columns={columns} rows={rows} defaultSort={{ key: 'date', direction: 'descending' }} defaultPageSize={10} showPagination={rows.length > 0} onRowClick={open} emptyText={emptyMessage({
         query, year, yearEmpty: inYear.length === 0, tab: tab === 'all' ? undefined : tab, none: 'Nessuna nota spesa',
-        perTab: { draft: 'Nessuna bozza', pending: 'Nessuna nota spesa in attesa', approved: 'Nessuna nota spesa approvata', reimbursed: 'Nessuna nota spesa rimborsata', rejected: 'Nessuna nota spesa rifiutata' },
-        within: { draft: 'tra le bozze', pending: 'tra le note in attesa', approved: 'tra le note approvate', reimbursed: 'tra le note rimborsate', rejected: 'tra le note rifiutate' },
+        perTab: { pending: 'Nessuna nota spesa in attesa', approved: 'Nessuna nota spesa approvata', reimbursed: 'Nessuna nota spesa rimborsata', rejected: 'Nessuna nota spesa rifiutata' },
+        within: { pending: 'tra le note in attesa', approved: 'tra le note approvate', reimbursed: 'tra le note rimborsate', rejected: 'tra le note rifiutate' },
       })} />
       {(creating || editing) && <ExpenseModal key={editing?.id ?? 'new'} open initial={editing} onClose={() => { setCreating(false); setEditing(undefined); }} onSubmit={save} onDelete={editing ? () => remove(editing) : undefined} />}
       {detail && <ExpenseDetailModal expense={detail} onClose={() => setDetail(undefined)} />}

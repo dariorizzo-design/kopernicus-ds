@@ -48,7 +48,7 @@ export function ExpenseDetailModal({ expense, onClose }: { expense: Expense; onC
         </div>
         <div className="row g-3">
           <div className="col-auto"><DatePicker label="Data" value={expense.date} readOnly /></div>
-          <div className="col" style={{ minWidth: 0 }}><Select label="Categoria" options={EXPENSE_CATEGORIES} value={expense.category} icon={EXPENSE_CATEGORIES.find(c => c.value === expense.category)?.icon} iconColor={EXPENSE_CATEGORIES.find(c => c.value === expense.category)?.iconColor} readOnly /></div>
+          <div className="col" style={{ minWidth: 0 }}><Select label="Categoria" options={EXPENSE_CATEGORIES} value={expense.category} icon={EXPENSE_CATEGORIES.find(c => c.value === expense.category)?.icon} readOnly /></div>
         </div>
         <InputText label="Descrizione" defaultValue={expense.description} readOnly />
         <div className="row g-3">
