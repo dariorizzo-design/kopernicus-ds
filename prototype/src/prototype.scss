@@ -38,18 +38,13 @@
 }
 
 .page { display: flex; flex-direction: column; gap: var(--kp-spacer-4); }
-.page__widgets { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); }
 .page__placeholder { color: var(--bs-secondary-color); }
 
 .page-header { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); align-items: flex-start; justify-content: space-between; }
 .page-header__title { margin: 0; font-size: var(--kp-font-size-h3); line-height: 1.2; }
 .page-header__desc { margin: var(--kp-spacer-1) 0 0; font-size: var(--kp-font-size-sm); line-height: 1.5; color: var(--bs-secondary-color); }
 
-// Desktop (da 992 px): i widget (larghi 240 px fissi) vanno uno accanto all'altro con 24 px tra loro e a capo quando non c'è più posto.
 // Spazio tra i blocchi (deciso): 24 px tra intestazione, riepiloghi e calendario (è già il gap di .page, come i margini)
-@media (min-width: 992px) {
-  .page__widgets { gap: var(--kp-spacer-4); }
-}
 
 // Desktop: il calendario prende tutto lo spazio rimasto in altezza (decisione: scorre tutta la pagina, ogni riga alta almeno 75 px)
 @media (min-width: 992px) {
@@ -66,9 +61,10 @@
 
 .requests__year { width: 76px; }
 
-// Giustificativi, ricerca: larga 2 colonne su 12 (con un minimo per far stare la lente e il testo); su mobile tutta la riga
-.requests__search { width: 100%; }
-@media (min-width: 768px) { .requests__search { width: calc(100% / 6); min-width: 220px; } }
+// A destra delle schede: ricerca e azione principale sulla stessa linea. Se non c'è posto vanno a capo insieme (allineate a destra) e la ricerca si allunga.
+.requests__tools { display: flex; flex: 1 1 auto; gap: var(--kp-spacer-3); align-items: center; justify-content: flex-end; }
+.requests__search { flex: 1 1 220px; max-width: 280px; min-width: 180px; }
+@media (max-width: 575.98px) { .requests__search { max-width: none; } }
 
 // Selection Bar: posizionata dal componente FloatingBar vicino all'ultimo giorno cliccato
 .floating-bar { position: fixed; z-index: 20; }
@@ -109,16 +105,9 @@
 // Voci del menu a 14 px (come quelle del menu laterale): interlinea 20 px e padding 8 px, quindi altezza sempre 36 px
 .user-menu__popover .kp-dropdown-item { padding-block: 8px; font-size: var(--kp-font-size-sm); line-height: 20px; }
 
-// Dashboard (bento): oggi + settimana in alto, poi cosa devi fare e comunicazioni. Le tessere hanno raggio xl, bordo leggero e padding di 24 px su tutti i lati.
-.dash { display: grid; gap: var(--kp-spacer-3); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 992px) {
-  // La data di oggi sta sempre su una riga: la colonna non scende sotto 340 px (la data più lunga, "Mercoledì 30 settembre", con i margini)
-  .dash { grid-template-columns: minmax(340px, 1fr) minmax(0, 1fr); gap: var(--kp-spacer-4); }
-  .dash__pair { grid-column: 1 / -1; }
-}
-
-.dash__today { height: 100%; } // la card di oggi è alta quanto la settimana
-.dash .dash__today .kp-card__body { flex: 1; gap: var(--kp-spacer-1); align-items: flex-start; }
+// Dashboard: griglia a 12 colonne di Bootstrap (row + col-*, 24 px tra le colonne, breakpoint del DS). Oggi e settimana: tutta la riga fino a 1199 px, metà e metà da xl,
+// 4 e 8 colonne da xxl (la data di oggi sta su una riga solo se la colonna è larga almeno 340 px); cosa devi fare e comunicazioni: metà e metà da lg.
+.dash__today .kp-card__body { flex: 1; gap: var(--kp-spacer-1); align-items: flex-start; }
 .dash__today-date { white-space: nowrap; font-size: var(--kp-font-size-h3); font-weight: var(--kp-font-weight-medium); line-height: 1.2; }
 .dash__today-state { margin-bottom: var(--kp-spacer-3); font-size: var(--kp-font-size-sm); } // spazio minimo sopra il bottone, che sta in fondo alla tessera
 
@@ -149,11 +138,3 @@
 .dash__empty-title { margin: 0; font-size: var(--kp-font-size-sm); font-weight: var(--kp-font-weight-medium); }
 .dash__empty-detail { margin: 0; font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
 
-// Schermi grandi (da 1400 px): "oggi" occupa 3 colonne su 12 (ma non meno di 340 px), la settimana le altre 9
-@media (min-width: 1400px) {
-  .dash { grid-template-columns: minmax(340px, 3fr) minmax(0, 9fr); }
-}
-
-// Cosa devi fare + Comunicazioni dell'HR, affiancate (una sopra l'altra sotto i 992 px)
-.dash__pair { display: grid; gap: inherit; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 992px) { .dash__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

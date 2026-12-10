@@ -105,13 +105,16 @@ export function Dashboard() {
 
   return (
     <div className="page">
-      <PageHeader title="Dashboard" description="Il riepilogo di quello che ti riguarda." />
-      <div className="dash">
-        <Card className="dash__today" tone="primary" icon={CalendarDays} title="Oggi" actionsAlign="start" actions={todayToJustify ? <Button iconRight={ArrowRight} onClick={go('/cartellino', [TODAY])}>Giustifica oggi</Button> : undefined}>
+      <PageHeader title="Dashboard" />
+      <div className="row gy-3 gy-lg-4">
+        <div className="col-12 col-xl-6 col-xxl-4">
+<Card className="h-100 dash__today" tone="primary" icon={CalendarDays} title="Oggi" actionsAlign="start" actions={todayToJustify ? <Button iconRight={ArrowRight} onClick={go('/cartellino', [TODAY])}>Giustifica oggi</Button> : undefined}>
           {todayInner}
         </Card>
+        </div>
 
-        <Card className="dash__week" role="region" aria-label="Questa settimana" titleAs="h2" title="Questa settimana" icon={CalendarRange} headerAction={<span className="dash__week-range">{fmt(week[0], { day: 'numeric' })}–{fmt(week[6], { day: 'numeric', month: 'long' })}</span>}>
+        <div className="col-12 col-xl-6 col-xxl-8">
+<Card className="h-100 dash__week" role="region" aria-label="Questa settimana" titleAs="h2" title="Questa settimana" icon={CalendarRange} headerAction={<span className="dash__week-range">{fmt(week[0], { day: 'numeric' })}–{fmt(week[6], { day: 'numeric', month: 'long' })}</span>}>
           <ul className="dash__days">
             {week.map(d => {
               const state = dayState(d);
@@ -133,9 +136,10 @@ export function Dashboard() {
             <li><StateIcon state="ok" />Registrato</li>
           </ul>
         </Card>
+        </div>
 
-        <div className="dash__pair">
-        <Card className="dash__actions" role="region" aria-label="Cosa devi fare" titleAs="h2" title="Cosa devi fare" icon={ListChecks}>
+        <div className="col-12 col-lg-6">
+<Card className="h-100 dash__actions" role="region" aria-label="Cosa devi fare" titleAs="h2" title="Cosa devi fare" icon={ListChecks}>
           {actions.length === 0 ? (
             <div className="dash__empty">
               <span className="dash__empty-icon is-success" aria-hidden="true"><CheckCircle2 size={24} /></span>
@@ -150,8 +154,10 @@ export function Dashboard() {
             </ListGroup>
           )}
         </Card>
+        </div>
 
-        <Card className="dash__comms" role="region" aria-label="Comunicazioni" titleAs="h2" title="Comunicazioni" icon={Megaphone} headerAction={unread > 0 ? <Badge color="primary">{unread === 1 ? '1 nuova' : `${unread} nuove`}</Badge> : undefined}>
+        <div className="col-12 col-lg-6">
+<Card className="h-100 dash__comms" role="region" aria-label="Comunicazioni" titleAs="h2" title="Comunicazioni" icon={Megaphone} headerAction={unread > 0 ? <Badge color="primary">{unread === 1 ? '1 nuova' : `${unread} nuove`}</Badge> : undefined}>
           {comms.length === 0 ? (
             <div className="dash__empty">
               <span className="dash__empty-icon" aria-hidden="true"><Megaphone size={24} /></span>
@@ -167,7 +173,6 @@ export function Dashboard() {
           )}
         </Card>
         </div>
-
       </div>
       {opened && (
         <Modal open title={opened.title} size="md" onClose={() => setOpened(undefined)} footer={<Button variant="subtle" color="secondary" onClick={() => setOpened(undefined)}>Chiudi</Button>}>

@@ -4,7 +4,7 @@ import { PageHeader } from '../layout/PageHeader';
 export function Preferenze() {
   return (
     <div className="page">
-      <PageHeader title="Preferenze" description="Come vuoi usare Kopernicus." />
+      <PageHeader title="Preferenze" />
       <p className="page__placeholder">Pagina da progettare.</p>
     </div>
   );

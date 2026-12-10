@@ -66,11 +66,11 @@ export function Cartellino() {
   return (
     <>
     <div className="page">
-      <PageHeader title="Il mio cartellino" description="Consulta le tue presenze e giustifica le giornate mancanti." />
-      <section className="page__widgets" aria-label="Riepilogo">
-        <Widget tone="yellow" icon={CalendarClock} title="Da giustificare" description={`nel mese di ${MONTH}`} value={s.toJustify} unit="gg" onClick={justifyToDo} />
-        <BalanceWidget kind="rol" />
-        <BalanceWidget kind="ferie" />
+      <PageHeader title="Il mio cartellino" description="Le tue presenze e le giornate da giustificare." />
+      <section className="row gy-3 gy-lg-4" aria-label="Riepilogo">
+        <div className="col-auto"><Widget tone="yellow" icon={CalendarClock} title="Da giustificare" description={`nel mese di ${MONTH}`} value={s.toJustify} unit="gg" onClick={justifyToDo} /></div>
+        <div className="col-auto"><BalanceWidget kind="rol" /></div>
+        <div className="col-auto"><BalanceWidget kind="ferie" /></div>
       </section>
       <section className="page__calendar" aria-label="Calendario">
         <EmployeeCalendar absences={absences} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" selectionMode="multiple" onDetailRequest={setDetailDay} selectedDates={selected} onSelectedDatesChange={setSelected} onDayClick={setLastDay} headerAction={<Button iconLeft={Plus} onClick={() => setPickOpen(true)}>Nuova richiesta</Button>} />

@@ -1,16 +1,16 @@
 import { PageHeader } from '../layout/PageHeader';
 
 /** Segnaposto: le pagine verranno progettate dopo. */
-function Segnaposto({ title, description }: { title: string; description: string }) {
+function Segnaposto({ title }: { title: string }) {
   return (
     <div className="page">
-      <PageHeader title={title} description={description} />
+      <PageHeader title={title} />
       <p className="page__placeholder">Pagina da progettare.</p>
     </div>
   );
 }
 
-export const Chat = () => <Segnaposto title="Chat" description="Le conversazioni con i colleghi." />;
-export const Calendar = () => <Segnaposto title="Calendario" description="Il calendario degli appuntamenti." />;
-export const Dotazioni = () => <Segnaposto title="Dotazioni" description="Le attrezzature che ti sono state assegnate." />;
-export const CentroAssistenza = () => <Segnaposto title="Centro assistenza" description="Le risposte alle domande più frequenti e come contattarci." />;
+export const Chat = () => <Segnaposto title="Chat" />;
+export const Calendar = () => <Segnaposto title="Calendario" />;
+export const Dotazioni = () => <Segnaposto title="Dotazioni" />;
+export const CentroAssistenza = () => <Segnaposto title="Centro assistenza" />;

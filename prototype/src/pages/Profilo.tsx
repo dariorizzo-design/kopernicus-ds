@@ -4,7 +4,7 @@ import { PageHeader } from '../layout/PageHeader';
 export function Profilo() {
   return (
     <div className="page">
-      <PageHeader title="Profilo" description="I tuoi dati e le impostazioni." />
+      <PageHeader title="Profilo" />
       <p className="page__placeholder">Pagina da progettare.</p>
     </div>
   );

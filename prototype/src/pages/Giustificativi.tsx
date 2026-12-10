@@ -12,6 +12,7 @@ import { JustifyModal, type JustifyRequest } from '../features/JustifyModal';
 import { RequestDetailModal } from '../features/RequestDetailModal';
 import { addRequests, toRanges, useRequests } from '../data/requests';
 import { PageHeader } from '../layout/PageHeader';
+import { emptyMessage, matchesQuery } from '../features/search';
 
 const STATUS_LABEL: Record<RequestStatus, string> = { pending: 'In attesa', approved: 'Approvato', rejected: 'Rifiutato' };
 const STATUS_COLOR = { pending: 'warning', approved: 'success', rejected: 'danger' } as const;
@@ -44,8 +45,8 @@ export function Giustificativi() {
 
   const count = (s: 'all' | RequestStatus) => (s === 'all' ? inYear.length : inYear.filter(r => r.status === s).length);
   const rows = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return inYear.filter(r => (tab === 'all' || r.status === tab) && (!q || r.causale.toLowerCase().includes(q)));
+    // La ricerca guarda tutte le colonne, con i testi come li legge l'utente in tabella
+    return inYear.filter(r => (tab === 'all' || r.status === tab) && matchesQuery(query, [r.causale, period(r), r.hours, fmt(r.sentOn, true), STATUS_LABEL[r.status]]));
   }, [inYear, tab, query]);
 
   const submitNew = (r: JustifyRequest) => {
@@ -69,14 +70,14 @@ export function Giustificativi() {
     <div className="page">
       <PageHeader
         title="Giustificativi"
-        description="Tutte le tue richieste: ferie, ROL, permessi e le altre causali."
+        description="Ferie, ROL, permessi e le altre richieste."
         action={<div className="requests__year"><Select label="Anno" size="sm" showLabel={false} value={String(year)} onChange={v => setYear(Number(v))} options={YEARS.map(y => ({ value: String(y), label: String(y) }))} /></div>}
       />
-      <section className="page__widgets" aria-label="Residui">
-        <BalanceWidget kind="rol" year={year} />
-        <BalanceWidget kind="ferie" year={year} />
+      <section className="row gy-3 gy-lg-4" aria-label="Residui">
+        <div className="col-auto"><BalanceWidget kind="rol" year={year} /></div>
+        <div className="col-auto"><BalanceWidget kind="ferie" year={year} /></div>
       </section>
-      {/* Sulla stessa linea: schede dello stato a sinistra, azione principale a destra */}
+      {/* Sulla stessa linea: schede dello stato a sinistra; a destra la ricerca e l'azione principale */}
       <div className="requests__bar">
         <Tabs
           label="Stato della richiesta"
@@ -89,13 +90,18 @@ export function Giustificativi() {
             { value: 'rejected', label: `Rifiutati (${count('rejected')})` },
           ]}
         />
-        <Button iconLeft={Plus} onClick={() => setCreating(true)}>Nuovo giustificativo</Button>
+        <div className="requests__tools">
+          <div className="requests__search">
+            <SearchBar label="Cerca nella tabella" placeholder="Cerca…" value={query} onValueChange={setQuery} />
+          </div>
+          <Button iconLeft={Plus} onClick={() => setCreating(true)}>Nuovo giustificativo</Button>
+        </div>
       </div>
-      {/* La ricerca è larga 2 colonne su 12; sotto i 768 px tutta la riga */}
-      <div className="requests__search">
-        <SearchBar label="Cerca per causale" placeholder="Cerca per causale…" value={query} onValueChange={setQuery} />
-      </div>
-      <Table caption="Richieste" columns={columns} rows={rows} defaultSort={{ key: 'sentOn', direction: 'descending' }} defaultPageSize={10} onRowClick={setDetail} emptyText="Nessuna richiesta" />
+      <Table caption="Richieste" columns={columns} rows={rows} defaultSort={{ key: 'sentOn', direction: 'descending' }} defaultPageSize={10} showPagination={rows.length > 0} onRowClick={setDetail} emptyText={emptyMessage({
+        query, year, yearEmpty: inYear.length === 0, tab: tab === 'all' ? undefined : tab, none: 'Nessuna richiesta',
+        perTab: { pending: 'Nessuna richiesta in attesa', approved: 'Nessuna richiesta approvata', rejected: 'Nessuna richiesta rifiutata' },
+        within: { pending: 'tra le richieste in attesa', approved: 'tra le richieste approvate', rejected: 'tra le richieste rifiutate' },
+      })} />
       {detail && <RequestDetailModal request={detail} onClose={() => setDetail(undefined)} />}
       {creating && <JustifyModal days={[]} pickDates presences={false} title="Nuovo giustificativo" open onClose={() => setCreating(false)} onSubmit={submitNew} />}
     </div>

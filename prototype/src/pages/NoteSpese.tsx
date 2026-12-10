@@ -11,12 +11,15 @@ import { EXPENSES, EXPENSE_CATEGORIES, PROJECTS, TODAY, type Expense, type Expen
 import { ExpenseDetailModal, EXPENSE_STATUS } from '../features/ExpenseDetailModal';
 import { ExpenseModal, type NewExpense } from '../features/ExpenseModal';
 import { PageHeader } from '../layout/PageHeader';
+import { emptyMessage, matchesQuery } from '../features/search';
 
 const categoryOf = (value: string) => EXPENSE_CATEGORIES.find(c => c.value === value);
 const fmtDate = (iso: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${iso}T12:00:00`)).replace('.', '');
 const euro = (n: number) => n.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /** Importo in euro da rimborsare: quello della spesa, o per una spesa in valuta il rimborso calcolato (0 finché non c'è). */
 const euros = (e: Expense) => (e.currency ? e.refund ?? 0 : e.amount ?? 0);
+/** L'importo come si legge in tabella (per la ricerca). */
+const amountText = (e: Expense) => (e.currency ? (e.refund === undefined ? 'Da calcolare' : `€ ${euro(e.refund)}`) : e.amount === undefined ? '—' : `€ ${euro(e.amount)}`);
 const sum = (list: Expense[]) => list.reduce((total, e) => total + euros(e), 0);
 
 /** Note spese: elenco delle spese con la loro ricevuta, riepiloghi, schede per stato, ricerca e modulo per aggiungerne una. */
@@ -41,8 +44,8 @@ export function NoteSpese() {
 
   const count = (s: 'all' | ExpenseStatus) => (s === 'all' ? inYear.length : inYear.filter(e => e.status === s).length);
   const rows = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return inYear.filter(e => (tab === 'all' || e.status === tab) && (!q || e.description.toLowerCase().includes(q)));
+    // La ricerca guarda tutte le colonne, con i testi come li legge l'utente in tabella
+    return inYear.filter(e => (tab === 'all' || e.status === tab) && matchesQuery(query, [fmtDate(e.date), e.description, categoryOf(e.category)?.label ?? e.category, e.project, amountText(e), EXPENSE_STATUS[e.status].label]));
   }, [inYear, tab, query]);
 
   const toReimburse = sum(inYear.filter(e => e.status === 'approved'));
@@ -107,12 +110,12 @@ export function NoteSpese() {
     <div className="page">
       <PageHeader
         title="Note spese"
-        description="Le tue spese da rimborsare, con la ricevuta."
+        description="Le spese da rimborsare e le ricevute."
         action={<div className="requests__year"><Select label="Anno" size="sm" showLabel={false} value={String(year)} onChange={v => setYear(Number(v))} options={years.map(y => ({ value: String(y), label: String(y) }))} /></div>}
       />
-      <section className="page__widgets" aria-label="Riepilogo">
-        <Widget tone="info" icon={Wallet} title={titled('Da rimborsare')} description="note approvate" value={euro(toReimburse)} unit="€" />
-        <Widget tone="success" icon={CircleCheck} title={titled('Rimborsate')} description={`${reimbursedList.length} ${reimbursedList.length === 1 ? 'nota' : 'note'}`} value={euro(reimbursed)} unit="€" />
+      <section className="row gy-3 gy-lg-4" aria-label="Riepilogo">
+        <div className="col-auto"><Widget tone="info" icon={Wallet} title={titled('Da rimborsare')} description="note approvate" value={euro(toReimburse)} unit="€" /></div>
+        <div className="col-auto"><Widget tone="success" icon={CircleCheck} title={titled('Rimborsate')} description={`${reimbursedList.length} ${reimbursedList.length === 1 ? 'nota' : 'note'}`} value={euro(reimbursed)} unit="€" /></div>
       </section>
       <div className="requests__bar">
         <Tabs
@@ -128,12 +131,18 @@ export function NoteSpese() {
             { value: 'rejected', label: `Rifiutate (${count('rejected')})` },
           ]}
         />
-        <Button iconLeft={Plus} onClick={() => setCreating(true)}>Nuova nota spesa</Button>
+        <div className="requests__tools">
+          <div className="requests__search">
+            <SearchBar label="Cerca nella tabella" placeholder="Cerca…" value={query} onValueChange={setQuery} />
+          </div>
+          <Button iconLeft={Plus} onClick={() => setCreating(true)}>Nuova nota spesa</Button>
+        </div>
       </div>
-      <div className="requests__search">
-        <SearchBar label="Cerca per descrizione" placeholder="Cerca per descrizione…" value={query} onValueChange={setQuery} />
-      </div>
-      <Table caption="Note spese" columns={columns} rows={rows} defaultSort={{ key: 'date', direction: 'descending' }} defaultPageSize={10} onRowClick={open} emptyText="Nessuna nota spesa" />
+      <Table caption="Note spese" columns={columns} rows={rows} defaultSort={{ key: 'date', direction: 'descending' }} defaultPageSize={10} showPagination={rows.length > 0} onRowClick={open} emptyText={emptyMessage({
+        query, year, yearEmpty: inYear.length === 0, tab: tab === 'all' ? undefined : tab, none: 'Nessuna nota spesa',
+        perTab: { draft: 'Nessuna bozza', pending: 'Nessuna nota spesa in attesa', approved: 'Nessuna nota spesa approvata', reimbursed: 'Nessuna nota spesa rimborsata', rejected: 'Nessuna nota spesa rifiutata' },
+        within: { draft: 'tra le bozze', pending: 'tra le note in attesa', approved: 'tra le note approvate', reimbursed: 'tra le note rimborsate', rejected: 'tra le note rifiutate' },
+      })} />
       {(creating || editing) && <ExpenseModal key={editing?.id ?? 'new'} open initial={editing} onClose={() => { setCreating(false); setEditing(undefined); }} onSubmit={save} onDelete={editing ? () => remove(editing) : undefined} />}
       {detail && <ExpenseDetailModal expense={detail} onClose={() => setDetail(undefined)} />}
     </div>
