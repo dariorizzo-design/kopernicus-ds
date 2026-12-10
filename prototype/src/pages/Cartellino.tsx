@@ -26,7 +26,9 @@ export function Cartellino() {
   const incoming = (location.state as { justifyDays?: string[] } | null)?.justifyDays;
   // Le assenze sono nello stato: inviando un giustificativo i giorni diventano richieste in attesa
   const [absences, setAbsences] = useState(ABSENCES);
-  const s = summary(absences);
+  // Oggi non è "da giustificare" nel calendario e nel riepilogo: lo diventa dopo la mezzanotte (nella Dashboard resta il bottone "Giustifica oggi")
+  const pastAbsences = absences.filter(a => !(a.date === TODAY && a.type === 'daGiustificare'));
+  const s = summary(pastAbsences);
   const [selected, setSelected] = useState<string[]>(incoming ?? []);
   // Giorni scelti dal widget "da giustificare": si vedono scelti nel calendario, ma senza Selection Bar, e la scelta finisce con la modale
   const [fromWidget, setFromWidget] = useState(Boolean(incoming));
@@ -42,7 +44,7 @@ export function Cartellino() {
   const [pickOpen, setPickOpen] = useState(false);
   // Widget "da giustificare": si apre la modale con tutti i giorni da giustificare già scelti (si vedono scelti anche nel calendario)
   const justifyToDo = () => {
-    const days = [...new Set(absences.filter(a => a.type === 'daGiustificare').map(a => a.date))].sort();
+    const days = [...new Set(pastAbsences.filter(a => a.type === 'daGiustificare').map(a => a.date))].sort();
     if (days.length === 0) { setPickOpen(true); return; }
     setSelected(days);
     setFromWidget(true);
@@ -73,7 +75,7 @@ export function Cartellino() {
         <div className="col-auto"><BalanceWidget kind="ferie" /></div>
       </section>
       <section className="page__calendar" aria-label="Calendario">
-        <EmployeeCalendar absences={absences} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" selectionMode="multiple" onDetailRequest={setDetailDay} selectedDates={selected} onSelectedDatesChange={setSelected} onDayClick={setLastDay} headerAction={<Button iconLeft={Plus} onClick={() => setPickOpen(true)}>Nuova richiesta</Button>} />
+        <EmployeeCalendar absences={pastAbsences} holidays={HOLIDAYS} defaultDate={TODAY} today={TODAY} overflow="more" selectionMode="multiple" onDetailRequest={setDetailDay} selectedDates={selected} onSelectedDatesChange={setSelected} onDayClick={setLastDay} headerAction={<Button iconLeft={Plus} onClick={() => setPickOpen(true)}>Nuova richiesta</Button>} />
       </section>
     </div>
       {/* Barra della selezione: compare vicino all'ultimo giorno cliccato (sotto, o sopra se manca posto) */}

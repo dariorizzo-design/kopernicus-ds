@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "storybook": "storybook dev -p 6006",
     "prototype": "vite --config prototype/vite.config.ts",
+    "build-prototype": "vite build --config prototype/vite.config.ts",
     "build-storybook": "storybook build",
     "tokens": "node scripts/build-tokens.mjs",
     "test": "vitest run"

@@ -9,6 +9,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   root: here,
+  // Online sta in una sottocartella (es. GitHub Pages: /kopernicus-ds/prototype/): la imposta la build con PROTOTYPE_BASE
+  base: process.env.PROTOTYPE_BASE ?? '/',
+  build: { outDir: path.resolve(here, 'dist'), emptyOutDir: true },
   plugins: [react()],
   resolve: { alias: { '@ds': path.resolve(here, '../src') } },
   server: { port: 5174, strictPort: true },

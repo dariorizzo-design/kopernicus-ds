@@ -29,3 +29,7 @@ storybook-static
 # Test
 .vitest
 coverage
+
+# Build per la pubblicazione online
+site
+prototype/dist

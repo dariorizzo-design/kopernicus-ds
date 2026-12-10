@@ -6,6 +6,13 @@
     <title>Kopernicus · Prototipo</title>
   </head>
   <body>
+    <script>
+      // Link diretto su GitHub Pages (vedi scripts/assemble-site.mjs): il 404.html rimanda qui con ?p=<percorso>, che si rimette nell'indirizzo
+      (function () {
+        var q = new URLSearchParams(location.search).get('p');
+        if (q !== null) history.replaceState(null, '', location.pathname + q);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
