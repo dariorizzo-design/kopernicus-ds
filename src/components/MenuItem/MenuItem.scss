@@ -8,7 +8,10 @@
 // Sottovoci: il contenitore animato cambia altezza con grid-template-rows (da 0fr a 1fr e ritorno), così l'altezza è sempre quella vera.
 // A riposo non taglia nulla (l'anello di focus resta intero); durante l'animazione la lista è tagliata (overflow hidden).
 .kp-menu-entry__subwrap { display: grid; grid-template-rows: 1fr; }
-.kp-menu-entry__sub { display: flex; flex-direction: column; gap: var(--kp-spacer-1); margin: 0; padding: var(--kp-spacer-1) 0 0; list-style: none; }
+// I 4 px sopra la prima sottovoce sono il margine della voce e non il padding della lista: con 0fr il padding resterebbe (4 px) e al termine
+// della chiusura (o all'inizio dell'apertura) la voce sotto salterebbe di 4 px; il margine invece si chiude insieme alla lista.
+.kp-menu-entry__sub { display: flex; flex-direction: column; gap: var(--kp-spacer-1); margin: 0; padding: 0; list-style: none; }
+.kp-menu-entry__sub > :first-child { margin-top: var(--kp-spacer-1); }
 .kp-menu-entry__subwrap.is-opening, .kp-menu-entry__subwrap.is-closing { overflow: hidden; }
 .kp-menu-entry__subwrap.is-opening > .kp-menu-entry__sub, .kp-menu-entry__subwrap.is-closing > .kp-menu-entry__sub { min-height: 0; overflow: hidden; }
 .kp-menu-entry__subwrap.is-opening { animation: kp-menu-sub-open 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
