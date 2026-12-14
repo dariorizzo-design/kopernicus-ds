@@ -9,15 +9,17 @@
 | **Prototipo** dell'app (dati finti) | https://dariorizzo-design.github.io/kopernicus-ds/prototype/ |
 | Codice | https://github.com/dariorizzo-design/kopernicus-ds |
 
-Le pagine si aggiornano da sole a ogni push su `main` (workflow GitHub Actions, in `docs/pages-workflow.yml`: va copiato in `.github/workflows/pages.yml`).
+Le pagine si aggiornano da sole a ogni push su `main` (workflow GitHub Actions in `.github/workflows/pages.yml`).
 Nel prototipo, in **Preferenze**, c'è un interruttore "Tema scuro" per vedere la dark mode.
 
 ## Cosa contiene il repository
 
 - **Il design system** (`src/`): componenti React 19 + TypeScript sopra Bootstrap 5.3, icone Lucide, font Roboto. Ogni componente ha la sua cartella
   `src/components/<Componente>/` con il codice, gli stili (`.scss`), le storie Storybook e, dove servono, i test.
-- **I token** (`tokens/figma-variables.json` → `src/styles/tokens.css`): sono l'export delle variabili del file Figma "Kopernicus Design system".
-  `tokens.css` è **generato** (`npm run tokens`) e non si modifica a mano. Tema chiaro e scuro con `data-bs-theme="light|dark"` su `<html>`.
+- **I token** (colori, spaziature, raggi, ombre): stanno in `src/styles/tokens.css`, con tema chiaro e scuro tramite `data-bs-theme="light|dark"` su `<html>`.
+  I ritocchi successivi sono in `src/styles/tokens-overrides.css`, caricato dopo `tokens.css`. `scripts/build-tokens.mjs` (`npm run tokens`) rigenera
+  `tokens.css` da `tokens/figma-variables.json`, ma **oggi non va lanciato**: cancellerebbe alcuni ritocchi fatti direttamente in `tokens.css`
+  (`--bs-warning-icon`, `--kp-event-yellow-icon`, `--kp-hover-bg`, `--kp-card-border-radius`).
 - **Il prototipo** (`prototype/`): un'app a parte che usa i componenti veri del DS (importati da `src/`, non copiati). Serve a provare le schermate
   (Dashboard, Presenze, Giustificativi, Note spese, Preferenze) prima di portarle nella piattaforma. **Non è codice di produzione**: dati finti
   (`prototype/src/data/mock.ts`), nessun backend.
@@ -39,10 +41,9 @@ Serve Node 22 o più recente.
 
 ## Cose da sapere
 
-- **Figma è la fonte dei token.** Il DS ha però due valori che in Figma **non ci sono ancora**, tenuti in `src/styles/tokens-overrides.css`
-  (caricato dopo `tokens.css`): il fondo dei chip verde (`event/teal/bg`) e viola (`event/purple/bg`) in dark mode (`#093c2b` e `#211340`,
-  a metà tra le sfumature 900 e 800). Quando Figma si aggiorna, la regola si toglie da lì.
-- **Aggiunte al DS fatte durante il prototipo** (da riportare in Figma se si vuole che coincidano): `Table` con intestazione ferma
+- **Chip verde e viola in dark mode:** il fondo (`--kp-event-teal-bg` `#093c2b`, `--kp-event-purple-bg` `#211340`) è definito in
+  `src/styles/tokens-overrides.css`, non in `tokens.css`. Gli avatar e gli altri colori non cambiano.
+- **Aggiunte al DS fatte durante il prototipo:** `Table` con intestazione ferma
   (`stickyHeader`, `stickyTop`), `Card` con `actionsAlign` e piede senza linea, `EmployeeCalendar` con "+N" al posto dello scroll e chip con orario
   alto 20 px nella vista stretta, `MenuItem` senza salto di 4 px a fine animazione.
 - **Il numero di giorni "da giustificare" non include oggi**: un giorno diventa da giustificare dopo la mezzanotte (la Dashboard mantiene il
@@ -60,4 +61,4 @@ Serve Node 22 o più recente.
 ## Dove guardare per le scelte di design
 
 La cronologia dei commit (`git log`) racconta passo per passo cosa è stato cambiato e perché. Per i componenti, i commenti in cima ai file
-`.scss` riportano i valori presi da Figma (padding, raggi, altezze).
+`.scss` riportano i valori usati (padding, raggi, altezze).

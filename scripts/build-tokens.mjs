@@ -7,7 +7,8 @@
 //                        altrimenti --kp-<nome>                   es. body-bg -> --bs-body-bg, primary-text -> --kp-primary-text
 // - Components        -> --kp-<nome>                              es. event/teal/bg -> --kp-event-teal-bg
 // Light va su :root e [data-bs-theme=light], Dark su [data-bs-theme=dark].
-// Solo la collezione Semantic cambia tra Light e Dark: Components punta sempre a Semantic.
+// Di norma solo Semantic cambia tra Light e Dark: Components punta a Semantic. Eccezione: i token Components con un
+// valore diverso in Dark (es. event/teal/bg) vanno in un blocco [data-bs-theme=dark] dopo quello dei Components.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -79,7 +80,7 @@ function resolveRgb(name, mode) {
   return v.slice(0, 3).join(', ');
 }
 
-const lines = { prim: [], light: [], dark: [], comp: [] };
+const lines = { prim: [], light: [], dark: [], comp: [], compDark: [] };
 for (const [name, e] of Object.entries(Primitives.vars)) lines.prim.push(`  ${cssName('Primitives', name)}: ${literal(name, e.t, e.v)};`);
 for (const [name, e] of Object.entries(Semantic.vars)) {
   const css = cssName('Semantic', name);
@@ -99,7 +100,6 @@ for (const [name, e] of Object.entries(Semantic.vars)) {
 const declared = new Map(); // nome CSS -> token Figma, per intercettare collisioni
 for (const [col, vars] of [['Primitives', Primitives.vars], ['Semantic', Semantic.vars]]) for (const n of Object.keys(vars)) declared.set(cssName(col, n), `${col}:${n}`);
 for (const [name, e] of Object.entries(Components.vars)) {
-  if (isPerMode(e)) throw new Error(`${name}: i token Components non devono cambiare tra Light e Dark (va creato in Semantic)`);
   const css = cssName('Components', name);
   // Es. Components "focus/ring-color" -> Semantic "focus-ring-color": stesso nome CSS, è già dichiarato.
   // Riscriverlo creerebbe un riferimento a se stesso (variabile non valida).
@@ -107,6 +107,7 @@ for (const [name, e] of Object.entries(Components.vars)) {
   if (declared.has(css)) throw new Error(`Collisione: ${name} e ${declared.get(css)} producono entrambi ${css}`);
   declared.set(css, `Components:${name}`);
   lines.comp.push(`  ${css}: ${value('Components', name, e, 0)};`);
+  if (isPerMode(e)) lines.compDark.push(`  ${css}: ${value('Components', name, e, 1)};`);
   if (BS_COMPONENT_ALIAS[name]) lines.comp.push(`  --bs-${BS_COMPONENT_ALIAS[name]}: var(${cssName('Components', name)});`);
 }
 for (const s of data.effectStyles) {
@@ -135,11 +136,16 @@ ${lines.light.join('\n')}
 ${lines.dark.join('\n')}
 }
 
-/* Components (puntano sempre a Semantic: valgono per Light e Dark) */
+/* Components (puntano a Semantic: valgono per Light e Dark) */
 :root,
 [data-bs-theme] {
 ${lines.comp.join('\n')}
 }
+
+/* Components · Dark (solo i token con un valore diverso in Dark) */
+[data-bs-theme="dark"] {
+${lines.compDark.join('\n')}
+}
 `;
 writeFileSync(path.join(root, 'src/styles/tokens.css'), css);
-console.log(`tokens.css: ${lines.prim.length} primitivi, ${lines.light.length} light, ${lines.dark.length} dark, ${lines.comp.length} componenti`);
+console.log(`tokens.css: ${lines.prim.length} primitivi, ${lines.light.length} light, ${lines.dark.length} dark, ${lines.comp.length} componenti, ${lines.compDark.length} componenti dark`);
