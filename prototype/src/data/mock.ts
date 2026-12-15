@@ -203,3 +203,75 @@ export const COMMUNICATIONS: Communication[] = [
 /** Posizione e meteo: dati finti, da sostituire con un servizio (geolocalizzazione e previsioni). */
 export interface Weather { city: string; temperature: number; min: number; max: number; condition: 'sereno' | 'nuvoloso' | 'pioggia'; label: string }
 export const WEATHER: Weather = { city: 'Roma', temperature: 14, min: 9, max: 16, condition: 'nuvoloso', label: 'Parzialmente nuvoloso' };
+
+/** Il dipendente del prototipo (dati inventati: il prototipo è pubblico). */
+export const EMPLOYEE = {
+  name: 'Mario Rossi',
+  role: 'Sviluppatore',
+  department: 'Sviluppo prodotto',
+  matricola: '0155',
+  hireDate: '2023-03-10',
+  contract: 'Tempo indeterminato',
+  workload: 'Tempo pieno',
+  site: 'Filiale Roma',
+  identity: { cognome: 'Rossi', nome: 'Mario', codiceFiscale: 'RSSMRA85T10H501Z', dataNascita: '10/12/1985', luogoNascita: 'Roma', sesso: 'Maschile' },
+  contacts: { emailAziendale: 'mario.rossi@esempio.it', telefono: '+39 333 000 0000', emailPersonale: '' },
+  residenza: '',
+};
+
+/** Rapporto di lavoro e retribuzione del dipendente del prototipo (tutti dati inventati). Stringa vuota = campo non compilato. */
+export const EMPLOYMENT = {
+  steps: [
+    { title: 'Assunzione', date: '10/03/2023' },
+    { title: 'Fine apprendistato', date: '09/03/2026' },
+  ],
+  contract: { tipo: 'Tempo indeterminato', stato: 'In forza', matricola: '0155', preavviso: '' },
+  grading: { ccnl: 'CCNL Commercio e Terziario (Confcommercio)', livello: '4 — Impiegato', qualifica: 'Impiegato', mansione: 'Sviluppatore', famiglia: '', seniority: '', serviceLine: '', offering: 'Prodotto digitale' },
+  schedule: { rapporto: 'Tempo pieno', schema: 'Tempo pieno, 40 ore settimanali', smartDays: '2', smartAgreement: '', week: [8, 8, 8, 8, 8, 0, 0] },
+  pay: { ral: '€ 28.000,00', variabile: '', minimo: '€ 1.700,00' },
+  refunds: { trasferta: '', telefono: '', altri: '', buonoPasto: '€ 5,00', cartaBuoni: '00001234' },
+  payment: { iban: 'IT60X0542811101000000123456', codicePaghe: '', tfr: 'In azienda', quinto: 'No' },
+  education: { titolo: 'Laurea magistrale', ambito: 'Ingegneria informatica' },
+};
+
+/** Collocazione del dipendente in azienda (dati inventati). Stringa vuota = campo non compilato. */
+export const ORGANIZATION = { dipartimento: 'Sviluppo prodotto', divisione: '', ufficio: '', team: '', responsabile: 'Giulia Bianchi' };
+
+export interface EmployeeDocument { id: string; name: string; type: string; by: 'Azienda' | 'Tu'; date: string }
+/** Documenti del dipendente (dati inventati): quelli dell'azienda e quelli caricati da lui. Date in formato ISO. */
+export const DOCUMENTS: EmployeeDocument[] = [
+  { id: 'd1', name: 'Contratto di assunzione.pdf', type: 'Contratto di assunzione', by: 'Azienda', date: '2023-03-10' },
+  { id: 'd2', name: 'Lettera di assunzione.pdf', type: 'Proposta di assunzione', by: 'Azienda', date: '2023-03-10' },
+  { id: 'd3', name: 'Carta d\'identità.pdf', type: 'Documento d\'identità', by: 'Tu', date: '2024-05-02' },
+  { id: 'd4', name: 'Attestato sicurezza.pdf', type: 'Titolo di studio', by: 'Tu', date: '2025-09-18' },
+];
+
+/** Tipi di documento tra cui scegliere quando si carica un file dal profilo. */
+export const DOCUMENT_TYPES = [
+  'Contratto firmato',
+  'Documento d\'identità',
+  'Codice fiscale / tessera sanitaria',
+  'Coordinate bancarie (IBAN)',
+  'Titolo di studio',
+  'Modulo detrazioni fiscali',
+  'Verbale di consegna dotazione aziendale',
+  'Informativa privacy e policy aziendali',
+  'Contratto di assunzione',
+  'Curriculum vitae',
+  'Proposta di assunzione',
+  'Ricevuta — nota spese',
+  'Allegato — giustificativo di assenza',
+  'Cedolino',
+  'Certificazione Unica (CU)',
+  'Altro documento del personale',
+];
+
+export interface Certification { id: string; name: string; issuer: string; expires: string }
+/** Certificazioni del dipendente (dati inventati). `expires` in formato ISO; lo stato si ricava dalla data. */
+export const CERTIFICATIONS: Certification[] = [
+  { id: 'c1', name: 'Formazione sicurezza (D.Lgs. 81/08)', issuer: '', expires: '2028-12-31' },
+  { id: 'c2', name: 'Primo soccorso', issuer: 'Croce Rossa Italiana', expires: '2027-01-15' },
+  { id: 'c3', name: 'Idoneità alla mansione', issuer: 'Medico competente', expires: '2027-09-30' },
+  { id: 'c4', name: 'Antincendio', issuer: 'Vigili del fuoco', expires: '2026-10-31' },
+];
+

@@ -157,3 +157,32 @@ html[data-bs-theme="dark"] .dash__today-date { color: var(--bs-emphasis-color); 
 // Oggi è ancora da giustificare ma non è in giallo: ingiallisce solo da mezzanotte, quando diventa un giorno passato.
 .page__calendar .kp-day-tile.kp-day-tile-unjustified.kp-day-tile-tile:has(.kp-day-tile__num-today) { background-color: transparent; }
 
+
+// Profilo: testata minima (avatar con cambio foto, nome, ruolo), schede e card a righe (etichetta | valore | azione a destra).
+.profile__who { display: flex; gap: var(--kp-spacer-4); align-items: center; }
+.profile__avatar { position: relative; display: inline-flex; }
+.profile__avatar .kp-avatar.kp-avatar-lg { --kp-avatar-size: 5rem; font-size: var(--kp-font-size-h3); } // avatar grande (80 px) solo nel profilo
+.profile__photo-btn { position: absolute; right: 0; bottom: 0; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; color: var(--bs-body-color); background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 50%; cursor: pointer; }
+.profile__photo-btn:hover { background: var(--bs-secondary-bg); }
+.profile__name { margin: 0; font-size: var(--kp-font-size-h4); line-height: 1.2; }
+.profile__role { margin: var(--kp-spacer-1) 0 0; font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
+.profile__sections { display: flex; flex-direction: column; gap: var(--kp-spacer-3); }
+.profile__rows { margin: 0; }
+.profile__row { display: grid; grid-template-columns: minmax(120px, 240px) minmax(0, 1fr); gap: var(--kp-spacer-3); align-items: center; min-height: 56px; padding: var(--kp-spacer-2) 0; border-top: 1px solid var(--bs-border-color); }
+.profile__row:first-child { border-top: 0; } // niente linea tra il titolo e la prima riga
+.profile__row dt { font-weight: var(--kp-font-weight-medium); }
+.profile__row dd { margin: 0; min-width: 0; }
+.profile__value { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-4); align-items: center; } // la matita sta a 24 px dal valore
+.profile__input { flex: 0 1 320px; min-width: 0; }
+.profile__prefix { flex: 0 0 120px; }
+.profile__row-actions { display: flex; gap: var(--kp-spacer-2); }
+.profile__add { margin-left: calc(var(--bs-btn-padding-x) * -1); } // l'icona parte dove partono gli altri valori
+@media (max-width: 575.98px) { .profile__row { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+// Profilo · Rapporto di lavoro: "settimana tipo" (giorni con le ore).
+.profile__week { display: flex; gap: var(--kp-spacer-2); margin: 0; padding: 0; list-style: none; }
+.profile__week li { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 40px; padding: var(--kp-spacer-1) 0; font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); border: 1px solid var(--bs-border-color); border-radius: var(--kp-border-radius-lg); }
+.profile__week li.is-work { color: var(--bs-primary-text-emphasis); background: var(--bs-primary-bg-subtle); border-color: var(--bs-primary-border-subtle); }
+.profile__week strong { font-weight: var(--kp-font-weight-medium); }
+.profile__week-total { margin: var(--kp-spacer-1) 0 0; font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
+.profile__toolbar { display: flex; justify-content: flex-end; }
