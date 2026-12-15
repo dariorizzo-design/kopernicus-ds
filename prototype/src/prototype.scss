@@ -1,6 +1,9 @@
 // Stili del prototipo (non fanno parte della libreria). I valori provvisori sono quelli delle schermate del Figma:
 // zona principale con 12 px ai lati e 24 px sopra e sotto; da decidere insieme.
 
+// Niente effetto elastico quando si scorre oltre l'inizio o la fine della pagina (altrimenti la barra in alto "rimbalza")
+html { overscroll-behavior-y: none; }
+
 .app { --app-menu-width: 260px; display: flex; min-height: 100vh; background-color: var(--bs-body-bg); color: var(--bs-body-color); }
 .app-menu-collapsed { --app-menu-width: 64px; }
 // Menu laterale fisso: sta sempre sul lato sinistro (anche quando la pagina scorre) e il contenuto parte dopo la sua larghezza.
@@ -186,3 +189,30 @@ html[data-bs-theme="dark"] .dash__today-date { color: var(--bs-emphasis-color); 
 .profile__week strong { font-weight: var(--kp-font-weight-medium); }
 .profile__week-total { margin: var(--kp-spacer-1) 0 0; font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
 .profile__toolbar { display: flex; justify-content: flex-end; }
+
+// Centro assistenza: ricerca e domande frequenti a fisarmonica, per argomento.
+.faq__search { max-width: 480px; }
+.faq__group { display: flex; flex-direction: column; gap: var(--kp-spacer-2); }
+.faq__title { margin: 0; font-size: var(--kp-font-size-h5); }
+.faq__answer { margin: 0; font-weight: var(--kp-font-weight-light); }
+.faq__links { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); margin: var(--kp-spacer-2) 0 0; }
+// Fisarmonica: fondo grigio per dare profondità (anche aperta) e freccia secondary, non blu.
+.faq__group .accordion {
+  --bs-accordion-bg: var(--bs-tertiary-bg);
+  --bs-accordion-active-bg: var(--bs-tertiary-bg);
+  --bs-accordion-active-color: var(--bs-body-color);
+  --bs-accordion-btn-focus-box-shadow: none;
+}
+.faq__group .accordion .accordion-button::after {
+  background-color: var(--bs-secondary-color);
+  background-image: none;
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e") center / 1rem no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e") center / 1rem no-repeat;
+}
+
+// Domanda aperta: nessuna linea tra titolo e risposta (Bootstrap la disegna con un'ombra interna, e la toglie solo col focus).
+.faq__group .accordion .accordion-button:not(.collapsed),
+.faq__group .accordion .accordion-button:not(.collapsed):focus { box-shadow: none; }
+
+// Card del profilo: stesso fondo grigio della fisarmonica del Centro assistenza.
+.profile__sections .kp-card.card { --bs-card-bg: var(--bs-tertiary-bg); }

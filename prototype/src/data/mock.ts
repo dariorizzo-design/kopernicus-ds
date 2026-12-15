@@ -275,3 +275,47 @@ export const CERTIFICATIONS: Certification[] = [
   { id: 'c4', name: 'Antincendio', issuer: 'Vigili del fuoco', expires: '2026-10-31' },
 ];
 
+export interface Asset { id: string; name: string; serial: string; delivered: string; returned: string; status: 'Assegnata' | 'Riconsegnata' }
+/** Dotazioni aziendali del dipendente (dati inventati). Date in formato ISO; stringa vuota = non compilato. */
+export const ASSETS: Asset[] = [
+  { id: 'a1', name: 'Portatile', serial: 'LT-48213', delivered: '2023-03-10', returned: '', status: 'Assegnata' },
+  { id: 'a2', name: 'Monitor', serial: 'MN-90377', delivered: '2023-03-10', returned: '', status: 'Assegnata' },
+  { id: 'a3', name: 'Credenziali ufficio', serial: '', delivered: '2026-10-12', returned: '', status: 'Assegnata' },
+  { id: 'a4', name: 'Telefono aziendale', serial: 'PH-55120', delivered: '2023-03-10', returned: '2025-06-30', status: 'Riconsegnata' },
+];
+
+export interface FaqLink { label: string; to: string }
+export interface FaqItem { id: string; question: string; answer: string; links?: FaqLink[] }
+export interface FaqGroup { title: string; items: FaqItem[] }
+/** Domande frequenti del Centro assistenza (testi inventati, da sostituire). */
+export const FAQ: FaqGroup[] = [
+  {
+    title: 'Presenze e cartellino',
+    items: [
+      { id: 'f1', question: 'Come correggo una timbratura sbagliata?', answer: 'Apri la pagina Presenze, scegli il giorno e invia la correzione indicando l\'orario corretto. Il tuo responsabile la riceve e la approva.', links: [{ label: 'Vai a Presenze', to: '/cartellino' }] },
+      { id: 'f2', question: 'Dove vedo le ore lavorate nel mese?', answer: 'Nella pagina Presenze trovi il riepilogo del mese con le ore lavorate, gli straordinari e le assenze.', links: [{ label: 'Vai a Presenze', to: '/cartellino' }] },
+    ],
+  },
+  {
+    title: 'Giustificativi',
+    items: [
+      { id: 'f3', question: 'Come chiedo ferie o permessi?', answer: 'Dalla pagina Giustificativi scegli "Nuovo giustificativo", indica la causale e il periodo e invia la richiesta. Vedrai subito lo stato: in attesa, approvata o rifiutata.', links: [{ label: 'Vai a Giustificativi', to: '/giustificativi' }] },
+      { id: 'f4', question: 'Quante ferie e ROL mi restano?', answer: 'I residui sono in alto nella pagina Giustificativi, divisi per anno. Cambiando l\'anno vedi quelli maturati e già usati.', links: [{ label: 'Vai a Giustificativi', to: '/giustificativi' }] },
+    ],
+  },
+  {
+    title: 'Note spese',
+    items: [
+      { id: 'f5', question: 'Come faccio una nota spese?', answer: 'Dalla pagina Note spese scegli "Nuova nota spesa", carica la ricevuta e controlla i dati letti. Puoi salvarla come bozza o inviarla subito.', links: [{ label: 'Vai a Note spese', to: '/note-spese' }] },
+      { id: 'f6', question: 'Quando vengo rimborsato?', answer: 'Le note approvate vengono rimborsate con la busta paga del mese successivo. Nella pagina Note spese vedi la somma ancora da rimborsare.' },
+    ],
+  },
+  {
+    title: 'Profilo e documenti',
+    items: [
+      { id: 'f7', question: 'Come aggiorno telefono, email o indirizzo?', answer: 'Dal tuo Profilo, nella scheda Anagrafica, usa la matita accanto al dato da cambiare. Il codice fiscale e gli altri dati anagrafici li modifica l\'azienda.', links: [{ label: 'Vai al Profilo', to: '/profilo' }] },
+      { id: 'f8', question: 'Dove trovo il mio contratto e il cedolino?', answer: 'Nel Profilo, scheda Documenti, trovi i documenti che l\'azienda ha caricato e puoi scaricarli. Da lì puoi anche caricare i tuoi.', links: [{ label: 'Vai al Profilo', to: '/profilo' }] },
+    ],
+  },
+];
+

@@ -12,5 +12,3 @@ function Segnaposto({ title }: { title: string }) {
 
 export const Chat = () => <Segnaposto title="Chat" />;
 export const Calendar = () => <Segnaposto title="Calendario" />;
-export const Dotazioni = () => <Segnaposto title="Dotazioni" />;
-export const CentroAssistenza = () => <Segnaposto title="Centro assistenza" />;
