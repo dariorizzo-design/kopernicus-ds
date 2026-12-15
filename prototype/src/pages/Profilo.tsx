@@ -7,7 +7,6 @@ import { useToast } from '@ds/components/Toast/useToast';
 import { EMPLOYEE } from '../data/mock';
 import { EditRow, ReadRow } from '../features/ProfileRows';
 import { Certificazioni, Documenti, FormazioneCard, OrganizzazioneCard, RapportoDiLavoro, Retribuzione } from '../features/ProfileWork';
-import { PageHeader } from '../layout/PageHeader';
 
 /** Profilo del dipendente: testata minima (con cambio foto), schede e, in Anagrafica, due card a righe: Identità (sola lettura) e Recapiti e indirizzi (modificabili riga per riga). */
 export function Profilo() {
@@ -28,7 +27,6 @@ export function Profilo() {
 
   return (
     <div className="page">
-      <PageHeader title="Profilo" />
       <div className="profile__who">
         <span className="profile__avatar">
           {photo ? <Avatar type="image" src={photo} name={e.name} size="lg" /> : <Avatar name={e.name} size="lg" color="blue" />}
@@ -38,7 +36,7 @@ export function Profilo() {
           <input ref={fileRef} type="file" accept="image/*" hidden onChange={pickPhoto} />
         </span>
         <div>
-          <h2 className="profile__name">{e.name}</h2>
+          <h1 className="profile__name">{e.name}</h1>
           <p className="profile__role">{e.role} · {e.department}</p>
         </div>
       </div>

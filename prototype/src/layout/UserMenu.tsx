@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, LogOut, Settings, UserCircle } from 'lucide-react';
 import { Avatar } from '@ds/components/Avatar/Avatar';
 import { DropdownItem, DropdownMenu } from '@ds/components/Dropdown/Dropdown';
+import { Modal } from '@ds/components/Modal/Modal';
 import { useToast } from '@ds/components/Toast/useToast';
 
 /** Persona che ha fatto l'accesso (dati finti). */
@@ -18,6 +19,7 @@ interface UserMenuProps {
  */
 export function UserMenu({ onProfile, onPreferences }: UserMenuProps) {
   const [open, setOpen] = useState(false);
+  const [confirmExit, setConfirmExit] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const toast = useToast();
 
@@ -49,9 +51,20 @@ export function UserMenu({ onProfile, onPreferences }: UserMenuProps) {
         <DropdownMenu role="menu" aria-label="Account" className="user-menu__popover">
           {item('Profilo', UserCircle, onProfile)}
           {item('Preferenze', Settings, onPreferences)}
-          {item('Esci', LogOut, () => toast({ color: 'info', title: 'Uscita non disponibile', message: 'È un prototipo: non c’è un accesso vero.' }))}
+          {item('Esci', LogOut, () => setConfirmExit(true))}
         </DropdownMenu>
       )}
+      <Modal
+        open={confirmExit}
+        type="delete"
+        title="Vuoi uscire?"
+        size="md"
+        confirmLabel="Esci"
+        onClose={() => setConfirmExit(false)}
+        onConfirm={() => { setConfirmExit(false); toast({ color: 'info', title: 'Uscita non disponibile', message: 'È un prototipo: non c’è un accesso vero.' }); }}
+      >
+        Dovrai accedere di nuovo per usare Kopernicus.
+      </Modal>
     </div>
   );
 }

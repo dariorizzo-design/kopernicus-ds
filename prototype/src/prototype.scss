@@ -156,6 +156,8 @@ html[data-bs-theme="dark"] .dash__day-name { font-size: var(--kp-font-size-sm); 
 // PROVA card "Oggi": 4 px tra la data e "Da giustificare" (il gap del DS, 24, vinceva sul nostro) e data in bianco in dark mode.
 .card.dash__today .kp-card__body { gap: var(--kp-spacer-1); }
 html[data-bs-theme="dark"] .dash__today-date { color: var(--bs-emphasis-color); }
+// Card "Oggi": niente fondo blu (come le altre card) e testi neutri, in light e in dark
+.dash__today.kp-card.card.kp-card-primary { --bs-card-bg: var(--bs-body-bg); --bs-card-color: var(--bs-body-color); color: var(--bs-body-color); }
 
 // Oggi è ancora da giustificare ma non è in giallo: ingiallisce solo da mezzanotte, quando diventa un giorno passato.
 .page__calendar .kp-day-tile.kp-day-tile-unjustified.kp-day-tile-tile:has(.kp-day-tile__num-today) { background-color: transparent; }
@@ -196,10 +198,10 @@ html[data-bs-theme="dark"] .dash__today-date { color: var(--bs-emphasis-color); 
 .faq__title { margin: 0; font-size: var(--kp-font-size-h5); }
 .faq__answer { margin: 0; font-weight: var(--kp-font-weight-light); }
 .faq__links { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-3); margin: var(--kp-spacer-2) 0 0; }
-// Fisarmonica: fondo grigio per dare profondità (anche aperta) e freccia secondary, non blu.
+// Fisarmonica: freccia secondary (non blu); in dark ha il fondo grigio delle altre superfici, anche da aperta.
 .faq__group .accordion {
-  --bs-accordion-bg: var(--bs-tertiary-bg);
-  --bs-accordion-active-bg: var(--bs-tertiary-bg);
+  --bs-accordion-bg: var(--bs-body-bg);
+  --bs-accordion-active-bg: var(--bs-body-bg);
   --bs-accordion-active-color: var(--bs-body-color);
   --bs-accordion-btn-focus-box-shadow: none;
 }
@@ -214,5 +216,51 @@ html[data-bs-theme="dark"] .dash__today-date { color: var(--bs-emphasis-color); 
 .faq__group .accordion .accordion-button:not(.collapsed),
 .faq__group .accordion .accordion-button:not(.collapsed):focus { box-shadow: none; }
 
-// Card del profilo: stesso fondo grigio della fisarmonica del Centro assistenza.
-.profile__sections .kp-card.card { --bs-card-bg: var(--bs-tertiary-bg); }
+.prefs__select { max-width: 176px; }
+// Preferenze: canali di notifica con interruttore a destra, e elenco dei dispositivi sotto
+.prefs__channels { display: flex; flex-direction: column; }
+.prefs__channel { display: grid; grid-template-columns: minmax(0, 680px) auto; justify-content: start; gap: var(--kp-spacer-4); align-items: center; padding: var(--kp-spacer-3) 0; border-top: 1px solid var(--bs-border-color); }
+.prefs__channel:first-child { border-top: 0; }
+.prefs__channel-name { display: flex; flex-wrap: wrap; gap: var(--kp-spacer-1-5, 6px); align-items: center; font-weight: var(--kp-font-weight-medium); }
+.prefs__channel-desc { margin: var(--kp-spacer-1) 0 0; font-size: var(--kp-font-size-sm); color: var(--bs-secondary-color); }
+.prefs__devices { margin-top: var(--kp-spacer-3); }
+// Scelta del tema: tre schede con la miniatura dell'interfaccia e il radio sotto
+.prefs__theme-row { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--kp-spacer-2); padding-block: var(--kp-spacer-3); } // titolo sopra, schede sotto; 16 px dalle linee, come le righe del profilo
+.theme-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--kp-spacer-3); max-width: 720px; }
+.theme-card { display: flex; flex-direction: column; overflow: hidden; cursor: pointer; background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: var(--kp-border-radius-lg); }
+.theme-card:hover { border-color: var(--bs-secondary-color); }
+.theme-card--on, .theme-card--on:hover { border-color: var(--bs-primary); box-shadow: 0 0 0 1px var(--bs-primary); }
+.theme-card:has(:focus-visible) { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+.theme-card__preview { display: block; width: 100%; aspect-ratio: 268 / 166; border-bottom: 1px solid var(--bs-border-color); }
+.theme-card__foot { display: flex; gap: var(--kp-spacer-2); align-items: center; padding: var(--kp-spacer-2) var(--kp-spacer-2-5, 12px); font-weight: var(--kp-font-weight-medium); }
+.theme-card--on .theme-card__foot { background: var(--bs-primary-bg-subtle); }
+.theme-card .form-check-input { flex-shrink: 0; margin: 0; }
+@media (max-width: 575.98px) { .theme-cards { grid-template-columns: minmax(0, 1fr); } }
+.prefs__field-row { min-height: 0; padding-block: var(--kp-spacer-3); } // riga con un campo (più alto del testo): 16 px dalle linee, come le altre
+// Prova: interruttori più grandi nelle notifiche (48 × 24, pallino da 18 px). Se piace, va portato nel Toggle del DS.
+.prefs__channel .kp-check.form-check.kp-check-switch .kp-check__input {
+  width: 3rem;
+  height: 1.5rem;
+  background-image: radial-gradient(circle, var(--kp-switch-knob) 9px, transparent 9.5px);
+  background-size: calc(1.5rem - 2 * var(--kp-border-width-default)) calc(1.5rem - 2 * var(--kp-border-width-default));
+}
+.prefs__channel .kp-check.form-check.kp-check-switch .kp-check__input:checked {
+  background-image: radial-gradient(circle, var(--kp-switch-knob) 9px, transparent 9.5px);
+}
+// Prova: da spento il pallino è scuro (secondary), non quasi trasparente: così non sembra disabilitato (che resta a metà opacità)
+.prefs__channel .kp-check.form-check.kp-check-switch .kp-check__input:not(:checked):not(:focus-visible) { --kp-switch-knob: var(--bs-secondary-color); }
+
+// Dark mode: tutte le superfici (card, fisarmonica, schede del tema) hanno lo stesso fondo grigio, per dare profondità.
+html[data-bs-theme="dark"] {
+  .kp-card.card, .kp-card.card.kp-card-primary { --bs-card-bg: var(--bs-tertiary-bg); }
+  .kp-card.card.kp-card-primary { --bs-card-color: var(--bs-emphasis-color); color: var(--bs-emphasis-color); } // card "Oggi": testi bianchi, non azzurri
+  .kp-card.card .kp-list-group .kp-list-group__item.list-group-item { background-color: transparent; } // le righe seguono il fondo della card
+  .faq__group .accordion { --bs-accordion-bg: var(--bs-tertiary-bg); --bs-accordion-active-bg: var(--bs-tertiary-bg); }
+  .theme-card { background: var(--bs-tertiary-bg); }
+  .kp-widget { background-color: var(--bs-tertiary-bg); color: var(--bs-emphasis-color); } // widget: stesso fondo grigio e testi bianchi
+  .kp-widget .kp-widget__title, .kp-widget .kp-widget__value, .kp-widget .kp-widget__unit { color: var(--bs-emphasis-color); }
+  .kp-widget .kp-widget__description { color: color-mix(in srgb, var(--bs-emphasis-color) 75%, transparent); }
+  .dash__day:not(.is-todo) { background-color: var(--bs-body-bg); } // i giorni stanno dentro la card grigia: più scuri, per staccarsi (quello da giustificare resta giallo)
+}
+// Tutte le tabelle hanno la linea sotto l'intestazione (il DS la disegna solo con l'intestazione fissa), anche a pagina ferma
+.kp-table .kp-table__table thead th { box-shadow: inset 0 -1px 0 var(--bs-border-color); }
